@@ -1,0 +1,10 @@
+# env files
+.env*
+
+# Downloaded fonts; local-server/start.cmd regenerates these.
+# font-responses.json holds paths specific to this PC.
+/local-server/fonts/
+/local-server/font-responses.json
+
+# Claude Code personal settings
+.claude/settings.local.json

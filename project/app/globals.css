@@ -1,0 +1,239 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* 세로가 짧은 휴대폰: 주요 버튼이 스크롤 없이 보이도록 그림과 여백을 줄인다. */
+@custom-variant short (@media (max-height: 720px));
+@custom-variant tiny (@media (max-height: 600px));
+
+@theme inline {
+  --font-sans: var(--font-plex-kr), 'IBM Plex Sans KR', system-ui, sans-serif;
+  --font-display: var(--font-black-han), 'Black Han Sans', var(--font-plex-kr), sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-sky: var(--sky);
+  --color-road: var(--road);
+  --color-sidewalk: var(--sidewalk);
+  --color-signal: var(--signal);
+  --color-ink: var(--ink);
+  --color-deck: var(--deck);
+  --color-paper: var(--paper);
+  --color-night: var(--night);
+  --color-storm: var(--storm);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  --sky: #8fd6ff;
+  --road: #23262d;
+  --sidewalk: #d3d8df;
+  --signal: #ffd400;
+  --ink: #15171c;
+  --deck: #ff7a45;
+  --paper: #ffffff;
+  --night: #14213d;
+  --storm: #59616c;
+
+  --background: var(--sidewalk);
+  --foreground: var(--ink);
+  --primary: var(--signal);
+  --primary-foreground: var(--ink);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--ink);
+  --muted: var(--sidewalk);
+  --muted-foreground: var(--road);
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-ink font-sans text-ink;
+    word-break: keep-all;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* Speech bubble with a CSS tail pointing at Gilmak below */
+.bubble {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 8px 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ascii {
+  font-family: var(--font-mono);
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+/* Campus building windows */
+.windows-grid {
+  background-color: var(--sky);
+  background-image:
+    repeating-linear-gradient(90deg, var(--paper) 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(0deg, var(--paper) 0 6px, transparent 6px 16px);
+}
+
+.lane-dashes {
+  background-image: repeating-linear-gradient(90deg, var(--signal) 0 28px, transparent 28px 52px);
+}
+
+/* Night sky */
+.stars {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 34% 8%, var(--paper) 50%, transparent 51%),
+    radial-gradient(3px 3px at 58% 22%, var(--signal) 50%, transparent 51%),
+    radial-gradient(2px 2px at 76% 12%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 30%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 38%, var(--paper) 50%, transparent 51%),
+    radial-gradient(3px 3px at 46% 44%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 68% 52%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 8% 58%, var(--paper) 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 62%, var(--signal) 50%, transparent 51%);
+}
+
+/* Paper plane flight */
+.flight {
+  container-type: inline-size;
+}
+.plane {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  animation: fly 2.2s linear infinite;
+}
+@keyframes fly {
+  from {
+    transform: translate(-110%, -50%);
+  }
+  to {
+    transform: translate(100cqw, -50%);
+  }
+}
+
+/* Sunburst */
+.sunburst {
+  background: repeating-conic-gradient(from 0deg at 50% 38%, var(--signal) 0 9deg, #ffe566 9deg 18deg);
+}
+
+/* Sunglasses: three frames in 0.6s, rest on the last */
+.shade {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+.shade-1 {
+  animation: shade-1 0.6s steps(1, end) forwards;
+}
+.shade-2 {
+  opacity: 0;
+  animation: shade-2 0.6s steps(1, end) forwards;
+}
+.shade-3 {
+  opacity: 0;
+  animation: shade-3 0.6s steps(1, end) forwards;
+}
+@keyframes shade-1 {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes shade-2 {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes shade-3 {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Rain */
+.rain {
+  background-image: repeating-linear-gradient(
+    105deg,
+    transparent 0 18px,
+    rgb(255 255 255 / 0.4) 18px 20px
+  );
+  background-size: 100% 120px;
+  animation: rain 0.5s linear infinite;
+}
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: -32px 120px; }
+}
+.wet-road {
+  background-color: var(--road);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 22px,
+    rgb(211 216 223 / 0.18) 22px 26px,
+    transparent 26px 60px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane {
+    animation: none;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .shade-1,
+  .shade-2 {
+    display: none;
+  }
+  .shade-3 {
+    animation: none;
+    opacity: 1;
+  }
+  .rain {
+    animation: none;
+  }
+}
