@@ -1,5 +1,5 @@
 /** 한 번 보낸 뒤 이만큼은 다시 보내지 못한다. (R-26) */
-export const RESEND_WAIT_MS = 60_000
+export const RESEND_WAIT_MS = 30_000
 
 const KEY = 'ajugilmak:last-sent'
 

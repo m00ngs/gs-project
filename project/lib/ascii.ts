@@ -25,4 +25,5 @@ export const DECK_LINES = new Set([4, 5])
 
 export const PLANE = ['\\`-._', ' \\   `-._', '  )------->', " /   _.-'", "/_.-'"]
 
-export const SHADES = ['( •_•)', '( •_•)>⌐■-■', '(⌐■_■)'] as const
+/** 선글라스를 쓰는 세 컷. null 자리에는 선글라스 그림이 들어간다. */
+export const SHADES = [['( •_•)'], ['( •_•)>', null], ['(', null, ')']] as const
