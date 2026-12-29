@@ -1,0 +1,67 @@
+import 'server-only'
+import { SITE_URL } from './config'
+
+// 운영자의 연결 정보로 "나에게 보내기"를 보낸다. 서버에서만 쓴다.
+// 문서: https://developers.kakao.com/docs/latest/ko/kakaotalk-message/rest-api
+
+const TIMEOUT_MS = 8_000
+
+export type Report = { imageUrl: string; lat: number; lng: number; count: string; title: string; at: Date }
+
+async function getAccessToken() {
+  const { KAKAO_REST_API_KEY, KAKAO_CLIENT_SECRET, KAKAO_REFRESH_TOKEN } = process.env
+  if (!KAKAO_REST_API_KEY || !KAKAO_CLIENT_SECRET || !KAKAO_REFRESH_TOKEN) throw new Error('카카오 환경 변수가 빠졌어요')
+  const res = await fetch('https://kauth.kakao.com/oauth/token', {
+    method: 'POST',
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: KAKAO_REST_API_KEY,
+      client_secret: KAKAO_CLIENT_SECRET,
+      refresh_token: KAKAO_REFRESH_TOKEN,
+    }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const body = await res.json()
+  if (!res.ok) throw new Error(`토큰 오류 ${body.error_code ?? res.status}`)
+  return body.access_token as string
+}
+
+export function mapLink(lat: number, lng: number) {
+  return `${SITE_URL}/map?lat=${lat.toFixed(6)}&lng=${lng.toFixed(6)}`
+}
+
+const formatTime = (at: Date) =>
+  new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(at)
+
+export async function sendToOperator({ imageUrl, lat, lng, count, title, at }: Report) {
+  const url = mapLink(lat, lng)
+  const link = { web_url: url, mobile_web_url: url }
+  const template = {
+    object_type: 'feed',
+    content: {
+      title,
+      description: `대수: ${count}\n제보 시간: ${formatTime(at)}`,
+      image_url: imageUrl,
+      link,
+    },
+    buttons: [{ title: '지도 보기', link }],
+  }
+  const token = await getAccessToken()
+  const res = await fetch('https://kapi.kakao.com/v2/api/talk/memo/default/send', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: new URLSearchParams({ template_object: JSON.stringify(template) }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
+  const body = await res.json().catch(() => null)
+  if (!res.ok || body?.result_code !== 0) throw new Error(`메시지 오류 ${body?.code ?? res.status} ${body?.msg ?? ''}`.trim())
+}

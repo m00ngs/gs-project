@@ -1,7 +1,7 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Black_Han_Sans, IBM_Plex_Mono, IBM_Plex_Sans_KR } from 'next/font/google'
 import { AppShell } from '@/components/AppShell'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { AppStateProvider } from '@/lib/app-state'
 import './globals.css'
 
@@ -51,7 +51,7 @@ export default function RootLayout({
         <AppStateProvider>
           <AppShell>{children}</AppShell>
         </AppStateProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <SiteAnalytics />}
       </body>
     </html>
   )
