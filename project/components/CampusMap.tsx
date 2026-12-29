@@ -1,7 +1,10 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import type { Pin } from '@/lib/app-state'
+import { CAMPUS_CENTER } from '@/lib/config'
+import { type KakaoMap, type KakaoMaps, type KakaoMarker, loadKakaoMaps } from '@/lib/kakao-map'
 
 type CampusMapProps = {
   pin: Pin | null
@@ -11,84 +14,158 @@ type CampusMapProps = {
   children?: React.ReactNode
 }
 
-const clamp = (n: number) => Math.min(96, Math.max(4, n))
+/** 숫자가 작을수록 가깝다. */
+const CAMPUS_LEVEL = 4
+const PIN_LEVEL = 2
+/** 방향키를 한 번 누를 때 핀이 움직이는 거리. 위도 기준 약 5m. */
+const KEY_STEP = 0.00005
 
-function MapDrawing() {
-  return (
-    <div aria-hidden="true" className="absolute inset-0 bg-sidewalk">
-      <div className="absolute top-[58%] right-0 left-0 h-[13%] bg-road" />
-      <div className="absolute top-0 bottom-0 left-[30%] w-[11%] bg-road" />
-      <div className="absolute top-[63%] right-0 left-0 h-[2px] lane-dashes" />
-      <div className="windows-grid absolute top-[8%] left-[5%] h-[40%] w-[20%] rounded-md border-[3px] border-ink" />
-      <div className="windows-grid absolute top-[8%] left-[47%] h-[22%] w-[46%] rounded-md border-[3px] border-ink" />
-      <div className="absolute top-[36%] left-[47%] h-[16%] w-[26%] rounded-full border-[3px] border-ink bg-sky" />
-      <div className="windows-grid absolute top-[77%] left-[5%] h-[18%] w-[20%] rounded-md border-[3px] border-ink" />
-      <div className="windows-grid absolute top-[77%] left-[47%] h-[18%] w-[30%] rounded-md border-[3px] border-ink" />
-    </div>
-  )
-}
+const PIN_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="52" viewBox="0 0 44 52">' +
+  '<path d="M22 49C13 38 5 30 5 20a17 17 0 0 1 34 0c0 10-8 18-17 29Z" fill="#ff7a45" stroke="#15171c" stroke-width="3" stroke-linejoin="round"/>' +
+  '<circle cx="22" cy="20" r="6" fill="#fff" stroke="#15171c" stroke-width="2"/></svg>'
 
-function MapPin({ pin }: { pin: Pin }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute"
-      style={{ left: `${pin.x}%`, top: `${pin.y}%`, transform: 'translate(-50%, -100%)' }}
-    >
-      <div className="flex size-9 -rotate-45 items-center justify-center rounded-[50%_50%_50%_0] border-[3px] border-ink bg-deck">
-        <div className="size-3 rounded-full border-2 border-ink bg-paper" />
-      </div>
-    </div>
-  )
-}
+type View = { maps: KakaoMaps; map: KakaoMap; marker: KakaoMarker }
+
+const zoomButton =
+  'flex size-11 items-center justify-center rounded-lg border-[3px] border-ink bg-paper text-2xl leading-none font-bold text-ink'
 
 export function CampusMap({ pin, onPick, label, className, children }: CampusMapProps) {
-  const base = cn('relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border-[3px] border-ink', className)
+  const container = useRef<HTMLDivElement>(null)
+  const [view, setView] = useState<View | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const editable = Boolean(onPick)
 
-  if (!onPick) {
-    return (
-      <div className={base} role="img" aria-label={label}>
-        <MapDrawing />
-        {pin ? <MapPin pin={pin} /> : null}
-        {children}
-      </div>
-    )
+  const onPickRef = useRef(onPick)
+  /** 지도에서 직접 고른 핀이면 화면을 옮기거나 확대하지 않는다. */
+  const pickedHere = useRef<Pin | null>(null)
+  useEffect(() => {
+    onPickRef.current = onPick
+  })
+
+  const pick = (next: Pin) => {
+    pickedHere.current = next
+    onPickRef.current?.(next)
   }
+  const pickRef = useRef(pick)
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (e.detail === 0) {
-      if (!pin) onPick({ x: 50, y: 50 })
+  useEffect(() => {
+    let cancelled = false
+    const el = container.current
+    loadKakaoMaps()
+      .then((maps) => {
+        if (cancelled || !el) return
+        const center = new maps.LatLng(CAMPUS_CENTER.lat, CAMPUS_CENTER.lng)
+        const map = new maps.Map(el, { center, level: CAMPUS_LEVEL })
+        const image = new maps.MarkerImage(
+          `data:image/svg+xml,${encodeURIComponent(PIN_SVG)}`,
+          new maps.Size(44, 52),
+          { offset: new maps.Point(22, 49), alt: '' },
+        )
+        const marker = new maps.Marker({ position: center, image, draggable: editable })
+        if (editable) {
+          maps.event.addListener(map, 'click', (e) => pickRef.current({ lat: e.latLng.getLat(), lng: e.latLng.getLng() }))
+          maps.event.addListener(marker, 'dragend', () => {
+            const at = marker.getPosition()
+            pickRef.current({ lat: at.getLat(), lng: at.getLng() })
+          })
+        }
+        setView({ maps, map, marker })
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true)
+      })
+    return () => {
+      cancelled = true
+      el?.replaceChildren()
+      setView(null)
+    }
+  }, [attempt, editable])
+
+  useEffect(() => {
+    if (!view) return
+    const { maps, map, marker } = view
+    if (!pin) {
+      marker.setMap(null)
       return
     }
-    const rect = e.currentTarget.getBoundingClientRect()
-    onPick({
-      x: clamp(((e.clientX - rect.left) / rect.width) * 100),
-      y: clamp(((e.clientY - rect.top) / rect.height) * 100),
-    })
+    const at = new maps.LatLng(pin.lat, pin.lng)
+    marker.setPosition(at)
+    marker.setMap(map)
+    if (pickedHere.current !== pin) {
+      map.setLevel(PIN_LEVEL)
+      map.setCenter(at)
+    } else if (!map.getBounds().contain(at)) {
+      map.panTo(at)
+    }
+  }, [view, pin])
+
+  const zoom = (by: number) => view?.map.setLevel(Math.min(14, Math.max(1, view.map.getLevel() + by)))
+
+  const handleKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!view) return
+    if (!pin) {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      const center = view.map.getCenter()
+      pick({ lat: center.getLat(), lng: center.getLng() })
+      return
+    }
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [0, -KEY_STEP],
+      ArrowRight: [0, KEY_STEP],
+      ArrowUp: [KEY_STEP, 0],
+      ArrowDown: [-KEY_STEP, 0],
+    }
+    const move = moves[e.key]
+    if (!move) return
+    e.preventDefault()
+    pick({ lat: pin.lat + move[0], lng: pin.lng + move[1] })
   }
 
-  const handleKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    const step = 4
-    const from = pin ?? { x: 50, y: 50 }
-    const moves: Record<string, Pin> = {
-      ArrowLeft: { x: from.x - step, y: from.y },
-      ArrowRight: { x: from.x + step, y: from.y },
-      ArrowUp: { x: from.x, y: from.y - step },
-      ArrowDown: { x: from.x, y: from.y + step },
-    }
-    const next = moves[e.key]
-    if (!next) return
-    e.preventDefault()
-    onPick({ x: clamp(next.x), y: clamp(next.y) })
-  }
+  const interactive = editable && !failed
 
   return (
-    <div className="relative">
-      <button type="button" onClick={handleClick} onKeyDown={handleKey} aria-label={label} className={cn(base, 'cursor-crosshair')}>
-        <MapDrawing />
-        {pin ? <MapPin pin={pin} /> : null}
-      </button>
-      {children}
+    <div className={cn('relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-[3px] border-ink bg-paper', className)}>
+      <div
+        ref={container}
+        role={interactive ? 'application' : 'img'}
+        aria-label={label}
+        aria-hidden={failed || undefined}
+        tabIndex={interactive ? 0 : undefined}
+        onKeyDown={interactive ? handleKey : undefined}
+        className="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink"
+      />
+      {view ? (
+        <div className="absolute top-2 left-2 flex flex-col gap-2">
+          <button type="button" aria-label="지도 확대" onClick={() => zoom(-1)} className={zoomButton}>
+            +
+          </button>
+          <button type="button" aria-label="지도 축소" onClick={() => zoom(1)} className={zoomButton}>
+            −
+          </button>
+        </div>
+      ) : null}
+      {failed ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+          <p role="alert" className="text-lg font-bold text-ink">
+            지도를 불러오지 못했어요. 다시 시도해 주세요
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setFailed(false)
+              setAttempt((n) => n + 1)
+            }}
+            className="min-h-14 rounded-xl border-[3px] border-ink bg-signal px-5 text-lg font-bold"
+          >
+            다시 시도
+          </button>
+        </div>
+      ) : (
+        children
+      )}
     </div>
   )
 }

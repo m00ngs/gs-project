@@ -7,7 +7,7 @@ import { CampusMap } from '../CampusMap'
 import { BigButton } from '../scene'
 
 const SAMPLE = {
-  pin: { x: 36, y: 64 },
+  pin: { lat: 37.282913, lng: 127.04607 },
   count: '2~4대',
   time: '12월 28일 12:10',
 }

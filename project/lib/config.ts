@@ -8,3 +8,9 @@ export const SHOW_FORWARD_SCREEN = process.env.NODE_ENV !== 'production'
 export const SHOW_TESTING_NOTICE = true
 
 export const SEND_DURATION_MS = 2000
+
+/** 위치를 이만큼 찾지 못하면 지도를 눌러 찍는 방식으로 바꾼다. (R-09) */
+export const LOCATE_TIMEOUT_MS = 10_000
+
+/** 핀이 없을 때 지도가 보여줄 곳. 아주대 교내 가운데쯤이다. */
+export const CAMPUS_CENTER = { lat: 37.282913, lng: 127.04607 }

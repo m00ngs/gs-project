@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { FACES } from '@/lib/ascii'
 import { LINES } from '@/lib/lines'
@@ -35,9 +35,11 @@ function SectionTitle({ id, children }: { id: string; children: React.ReactNode 
 }
 
 export function ReportScreen() {
-  const { photoUrl, setPhoto, pin, setPin, count, setCount, locationMode, send } = useAppState()
+  const { photoUrl, setPhoto, pin, setPin, locate, count, setCount, locationMode, send } = useAppState()
   const [error, setError] = useState<Field | null>(null)
   const [cameraOpen, setCameraOpen] = useState(false)
+  useEffect(() => locate(), [locate])
+
   const sections = {
     photo: useRef<HTMLElement>(null),
     pin: useRef<HTMLElement>(null),

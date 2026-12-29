@@ -237,3 +237,8 @@
     animation: none;
   }
 }
+
+/* Tailwind 기본값(max-width: 100%)이 카카오맵의 지도 조각과 핀 크기를 바꾸지 않게 한다. */
+.kakao-map img {
+  max-width: none;
+}

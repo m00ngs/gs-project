@@ -109,7 +109,7 @@ export function ReviewPanel() {
         options={[
           { value: 'found', label: '찾음' },
           { value: 'locating', label: '찾는 중' },
-          { value: 'denied', label: '거부' },
+          { value: 'manual', label: '직접 찍기' },
         ]}
       />
       <Segmented<boolean>
