@@ -65,7 +65,7 @@ export function ReportScreen() {
   const searching = locationMode !== 'found'
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex flex-1 flex-col">
       <div className="bg-sky">
         <Skyline className="h-12" />
       </div>

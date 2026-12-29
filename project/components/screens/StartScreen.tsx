@@ -12,7 +12,7 @@ export function StartScreen() {
   const [lineIndex, setLineIndex] = useState(0)
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex flex-1 flex-col">
       <section className="relative flex flex-1 flex-col justify-between bg-sky pt-6 short:pt-4">
         <Clouds />
         <h1 className="relative px-6 text-center font-display text-5xl text-ink short:text-4xl">아주길막</h1>

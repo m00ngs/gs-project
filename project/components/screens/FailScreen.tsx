@@ -17,7 +17,7 @@ export function FailScreen() {
   ]
 
   return (
-    <div className="flex min-h-dvh flex-col bg-storm">
+    <div className="flex flex-1 flex-col bg-storm">
       <div className="rain flex flex-1 flex-col justify-end pt-10 short:pt-4">
         <div className="flex justify-center px-4 pb-4">
           <Gilmak face={FACES.fail} line={failCount >= 2 ? undefined : LINES.fail} size="md" tone="light" />

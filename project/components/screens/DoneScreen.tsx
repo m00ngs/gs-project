@@ -4,7 +4,7 @@ import { Gilmak } from '../Gilmak'
 
 export function DoneScreen() {
   return (
-    <div className="sunburst flex min-h-dvh flex-col items-center px-4 pt-16 pb-10">
+    <div className="sunburst flex flex-1 flex-col items-center px-4 pt-16 pb-10">
       <div className="flex flex-1 flex-col items-center justify-center gap-8">
         <div aria-hidden="true" className="grid text-[clamp(26px,9vw,36px)] leading-none font-semibold text-ink">
           {SHADES.map((frame, i) => (

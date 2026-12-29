@@ -16,7 +16,7 @@ export function ForwardScreen() {
   const { hasForwardData } = useAppState()
 
   return (
-    <div className="flex min-h-dvh flex-col gap-6 bg-sidewalk px-4 pt-8 pb-10">
+    <div className="flex flex-1 flex-col gap-6 bg-sidewalk px-4 pt-8 pb-10">
       <header className="flex flex-col gap-2">
         <h1 className="font-display text-4xl text-ink">전달할 제보</h1>
         <p className="flex items-center gap-2 text-ink">
