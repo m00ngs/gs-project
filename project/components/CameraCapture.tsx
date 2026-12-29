@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { takePhoto } from '@/lib/photo'
 import { BigButton } from './scene'
 
 type Status = 'starting' | 'ready' | 'denied' | 'unavailable'
-
-const MAX_SIDE = 1920
 
 const MESSAGES: Record<Exclude<Status, 'ready'>, string> = {
   starting: '카메라를 켜고 있어요',
@@ -67,23 +66,13 @@ export function CameraCapture({ onCapture, onClose }: { onCapture: (photo: File)
     setAttempt((n) => n + 1)
   }
 
-  const shoot = () => {
+  const shoot = async () => {
     const source = video.current
     if (!source?.videoWidth || capturing) return
-    const scale = Math.min(1, MAX_SIDE / Math.max(source.videoWidth, source.videoHeight))
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(source.videoWidth * scale)
-    canvas.height = Math.round(source.videoHeight * scale)
-    canvas.getContext('2d')?.drawImage(source, 0, 0, canvas.width, canvas.height)
     setCapturing(true)
-    canvas.toBlob(
-      (blob) => {
-        setCapturing(false)
-        if (blob) onCapture(new File([blob], 'report.jpg', { type: 'image/jpeg' }))
-      },
-      'image/jpeg',
-      0.85,
-    )
+    const photo = await takePhoto(source)
+    setCapturing(false)
+    if (photo) onCapture(photo)
   }
 
   return (

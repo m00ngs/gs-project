@@ -51,7 +51,6 @@ async function exchange(code) {
     throw new Error('"카카오톡 메시지 전송"에 동의하지 않았어요. 동의항목을 켠 뒤 다시 실행해 주세요.')
   }
   setEnv('KAKAO_REFRESH_TOKEN', body.refresh_token)
-  if (!getEnv('KAKAO_TEST_PASSWORD')) setEnv('KAKAO_TEST_PASSWORD', crypto.randomBytes(6).toString('hex'))
   return Math.floor(body.refresh_token_expires_in / 86400)
 }
 

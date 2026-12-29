@@ -1,20 +1,16 @@
 'use client'
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
-import { CAMPUS_CENTER, LOCATE_TIMEOUT_MS, SEND_DURATION_MS } from './config'
+import { CAMPUS_CENTER, FAKE_SEND_MS, LOCATE_TIMEOUT_MS, SHOW_REVIEW_PANEL } from './config'
+import type { Count } from './count'
+import { sendReport } from './send-report'
 
 export type Screen = 'start' | 'report' | 'sending' | 'done' | 'fail'
-export type SendResult = 'success' | 'fail'
+/** real만 카카오로 보낸다. 나머지는 개발 서버의 검토용 패널에서 화면만 볼 때 쓴다. */
+export type SendResult = 'real' | 'success' | 'fail'
 /** manual은 권한 거부, 시간 초과처럼 지도를 눌러 직접 찍어야 하는 상태다. */
 export type LocationMode = 'found' | 'locating' | 'manual'
-export type Count = 'one' | 'few' | 'many'
 export type Pin = { lat: number; lng: number }
-
-export const COUNT_LABELS: Record<Count, string> = {
-  one: '1대',
-  few: '2~4대',
-  many: '5대 이상',
-}
 
 type AppState = {
   screen: Screen
@@ -43,44 +39,51 @@ const AppStateContext = createContext<AppState | null>(null)
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [screen, setScreen] = useState<Screen>('start')
   const [failCount, setFailCount] = useState(0)
+  const [photo, setPhotoFile] = useState<File | null>(null)
   const [photoUrl, setPhotoUrl] = useState<string | null>(null)
   const [pin, setPin] = useState<Pin | null>(null)
   const [count, setCount] = useState<Count | null>(null)
-  const [sendResult, setSendResult] = useState<SendResult>('success')
+  const [sendResult, setSendResult] = useState<SendResult>(SHOW_REVIEW_PANEL ? 'success' : 'real')
   const [locationMode, setLocationModeState] = useState<LocationMode>('locating')
   const [hasForwardData, setHasForwardData] = useState(true)
   /** 위치 찾기는 한 번만 한다. 검토용 패널로 상태를 바꾸면 진행 중인 결과를 버린다. */
   const locateRun = useRef(0)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  const clearTimer = () => {
-    if (timer.current) clearTimeout(timer.current)
-    timer.current = null
-  }
+  /** 보내는 동안의 번호. 0이면 보내는 중이 아니다. 화면을 옮기면 진행 중인 결과를 버린다. */
+  const sendRun = useRef(0)
+  const sendCount = useRef(0)
 
   const goTo = useCallback((next: Screen) => {
-    clearTimer()
+    sendRun.current = 0
     setScreen(next)
     window.scrollTo({ top: 0 })
   }, [])
 
-  const send = useCallback(() => {
-    clearTimer()
+  const send = useCallback(async () => {
+    // 연달아 눌러도 한 번만 보낸다. (R-12)
+    if (sendRun.current) return
+    const run = ++sendCount.current
+    sendRun.current = run
     setScreen('sending')
     window.scrollTo({ top: 0 })
-    const result = sendResult
-    timer.current = setTimeout(() => {
-      timer.current = null
-      if (result === 'success') {
-        setScreen('done')
-      } else {
-        setFailCount((n) => n + 1)
-        setScreen('fail')
-      }
-    }, SEND_DURATION_MS)
-  }, [sendResult])
+
+    let ok = sendResult === 'success'
+    if (sendResult !== 'real') {
+      await new Promise((resolve) => setTimeout(resolve, FAKE_SEND_MS))
+    } else if (photo && pin && count) {
+      ok = await sendReport(photo, { ...pin, count }).then(
+        () => true,
+        () => false,
+      )
+    }
+
+    if (sendRun.current !== run) return
+    sendRun.current = 0
+    if (!ok) setFailCount((n) => n + 1)
+    setScreen(ok ? 'done' : 'fail')
+  }, [sendResult, photo, pin, count])
 
   const setPhoto = useCallback((file: File | null) => {
+    setPhotoFile(file)
     setPhotoUrl((prev) => {
       if (prev) URL.revokeObjectURL(prev)
       return file ? URL.createObjectURL(file) : null

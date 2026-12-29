@@ -6,7 +6,7 @@ import { SITE_URL } from './config'
 
 const TIMEOUT_MS = 8_000
 
-export type Report = { imageUrl: string; lat: number; lng: number; count: string; title: string; at: Date }
+export type Report = { imageUrl: string; lat: number; lng: number; count: string; at: Date }
 
 async function getAccessToken() {
   const { KAKAO_REST_API_KEY, KAKAO_CLIENT_SECRET, KAKAO_REFRESH_TOKEN } = process.env
@@ -41,13 +41,14 @@ const formatTime = (at: Date) =>
     hourCycle: 'h23',
   }).format(at)
 
-export async function sendToOperator({ imageUrl, lat, lng, count, title, at }: Report) {
+export async function sendToOperator({ imageUrl, lat, lng, count, at }: Report) {
   const url = mapLink(lat, lng)
   const link = { web_url: url, mobile_web_url: url }
   const template = {
     object_type: 'feed',
     content: {
-      title,
+      title: '교내 PM 제보',
+      // 설명은 두 줄까지만 보인다. 장소는 "지도 보기" 버튼으로 알린다.
       description: `대수: ${count}\n제보 시간: ${formatTime(at)}`,
       image_url: imageUrl,
       link,

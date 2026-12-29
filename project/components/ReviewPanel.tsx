@@ -98,8 +98,9 @@ export function ReviewPanel() {
         value={state.sendResult}
         onChange={state.setSendResult}
         options={[
-          { value: 'success', label: '성공' },
-          { value: 'fail', label: '실패' },
+          { value: 'success', label: '성공 흉내' },
+          { value: 'fail', label: '실패 흉내' },
+          { value: 'real', label: '진짜 전송' },
         ]}
       />
       <Segmented<LocationMode>
