@@ -6,9 +6,12 @@ import { FACES } from '@/lib/ascii'
 import { LINES } from '@/lib/lines'
 import { useAppState } from '@/lib/app-state'
 import { COUNT_LABELS, type Count } from '@/lib/count'
+import { sentRecently } from '@/lib/send-limit'
 import { Gilmak } from '../Gilmak'
+import { BackButton } from '../BackButton'
 import { CameraCapture } from '../CameraCapture'
 import { CampusMap } from '../CampusMap'
+import { OpenInBrowser } from '../OpenInBrowser'
 import { BigButton, Curb, Skyline } from '../scene'
 
 type Field = 'photo' | 'pin' | 'count'
@@ -36,9 +39,10 @@ function SectionTitle({ id, children }: { id: string; children: React.ReactNode 
 }
 
 export function ReportScreen() {
-  const { photoUrl, setPhoto, pin, setPin, locate, count, setCount, locationMode, send } = useAppState()
+  const { photoUrl, setPhoto, pin, setPin, locate, count, setCount, locationMode, send, goTo } = useAppState()
   const [error, setError] = useState<Field | null>(null)
   const [cameraOpen, setCameraOpen] = useState(false)
+  const [tooSoon, setTooSoon] = useState(false)
   useEffect(() => locate(), [locate])
 
   const sections = {
@@ -56,7 +60,9 @@ export function ReportScreen() {
     const missing: Field | null = !photoUrl ? 'photo' : !pin ? 'pin' : !count ? 'count' : null
     if (!missing) {
       setError(null)
-      send()
+      const blocked = sentRecently()
+      setTooSoon(blocked)
+      if (!blocked) send()
       return
     }
     setError(missing)
@@ -69,7 +75,11 @@ export function ReportScreen() {
 
   return (
     <div className="flex flex-1 flex-col">
+      <h1 tabIndex={-1} className="sr-only">
+        제보하기
+      </h1>
       <div className="bg-sky">
+        <BackButton onClick={() => goTo('start')} className="mt-3 ml-3" />
         <Skyline className="h-12" />
       </div>
       <Curb />
@@ -147,6 +157,7 @@ export function ReportScreen() {
                   : '지도에서 PM이 있는 곳을 눌러 주세요'}
             </p>
           )}
+          {locationMode === 'manual' && !pin ? <OpenInBrowser /> : null}
         </section>
 
         <section ref={sections.count} aria-labelledby="count-title" className="flex scroll-mt-4 flex-col gap-3">
@@ -181,6 +192,7 @@ export function ReportScreen() {
         <p className="leading-relaxed text-sidewalk">
           사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
         </p>
+        {tooSoon ? <Notice id="too-soon">방금 보냈어요. 잠시 뒤에 다시 보내 주세요</Notice> : null}
         <BigButton onClick={handleSubmit}>보내기</BigButton>
       </div>
     </div>

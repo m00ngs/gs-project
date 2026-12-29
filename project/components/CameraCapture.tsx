@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { takePhoto } from '@/lib/photo'
+import { OpenInBrowser } from './OpenInBrowser'
 import { BigButton } from './scene'
 
 type Status = 'starting' | 'ready' | 'denied' | 'unavailable'
@@ -96,7 +97,10 @@ export function CameraCapture({ onCapture, onClose }: { onCapture: (photo: File)
         </div>
         <div className="flex flex-col gap-4 bg-road px-4 pt-4 pb-8">
           {status === 'denied' || status === 'unavailable' ? (
-            <BigButton onClick={retry}>다시 시도</BigButton>
+            <>
+              <BigButton onClick={retry}>다시 시도</BigButton>
+              <OpenInBrowser className="pt-2" />
+            </>
           ) : (
             <BigButton onClick={shoot} disabled={status !== 'ready' || capturing} className="disabled:opacity-50">
               찍기

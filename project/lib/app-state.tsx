@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import { CAMPUS_CENTER, FAKE_SEND_MS, LOCATE_TIMEOUT_MS, SHOW_REVIEW_PANEL } from './config'
 import type { Count } from './count'
+import { markSent } from './send-limit'
 import { sendReport } from './send-report'
 
 export type Screen = 'start' | 'report' | 'sending' | 'done' | 'fail'
@@ -15,6 +16,8 @@ export type Pin = { lat: number; lng: number }
 type AppState = {
   screen: Screen
   goTo: (screen: Screen) => void
+  /** 입력을 모두 비우고 처음 화면으로 간다. */
+  restart: () => void
   send: () => void
   failCount: number
 
@@ -46,7 +49,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [sendResult, setSendResult] = useState<SendResult>(SHOW_REVIEW_PANEL ? 'success' : 'real')
   const [locationMode, setLocationModeState] = useState<LocationMode>('locating')
   const [hasForwardData, setHasForwardData] = useState(true)
-  /** 위치 찾기는 한 번만 한다. 검토용 패널로 상태를 바꾸면 진행 중인 결과를 버린다. */
+  /** 위치는 제보 한 건에 한 번만 찾는다. */
+  const locateStarted = useRef(false)
+  /** 번호가 바뀌면 진행 중인 위치 찾기의 결과를 버린다. */
   const locateRun = useRef(0)
   /** 보내는 동안의 번호. 0이면 보내는 중이 아니다. 화면을 옮기면 진행 중인 결과를 버린다. */
   const sendRun = useRef(0)
@@ -74,6 +79,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         () => true,
         () => false,
       )
+      if (ok) markSent()
     }
 
     if (sendRun.current !== run) return
@@ -91,7 +97,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const locate = useCallback(() => {
-    if (locateRun.current > 0) return
+    if (locateStarted.current) return
+    locateStarted.current = true
     const run = ++locateRun.current
     const isCurrent = () => locateRun.current === run
 
@@ -120,8 +127,21 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     )
   }, [])
 
+  const restart = useCallback(() => {
+    setPhoto(null)
+    setCount(null)
+    setPin(null)
+    setFailCount(0)
+    // 다음 제보는 다른 곳일 수 있으므로 위치를 새로 찾는다.
+    locateRun.current++
+    locateStarted.current = false
+    setLocationModeState('locating')
+    goTo('start')
+  }, [goTo, setPhoto])
+
   const setLocationMode = useCallback((mode: LocationMode) => {
     locateRun.current++
+    locateStarted.current = true
     setLocationModeState(mode)
     setPin(mode === 'found' ? { ...CAMPUS_CENTER } : null)
   }, [])
@@ -130,6 +150,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     () => ({
       screen,
       goTo,
+      restart,
       send,
       failCount,
       photoUrl,
@@ -146,7 +167,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       hasForwardData,
       setHasForwardData,
     }),
-    [screen, goTo, send, failCount, photoUrl, setPhoto, pin, locate, count, sendResult, locationMode, setLocationMode, hasForwardData],
+    [screen, goTo, restart, send, failCount, photoUrl, setPhoto, pin, locate, count, sendResult, locationMode, setLocationMode, hasForwardData],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

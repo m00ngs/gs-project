@@ -7,7 +7,7 @@ export function SendingScreen() {
   return (
     <div className="stars flex flex-1 flex-col">
       <div className="flex flex-1 flex-col justify-center gap-6 pt-10 short:gap-3 short:pt-4">
-        <h1 role="status" className="px-6 text-center font-display text-4xl text-paper">
+        <h1 tabIndex={-1} className="px-6 text-center font-display text-4xl text-paper">
           보내는 중이에요
         </h1>
         <div className="flight relative h-32 overflow-hidden">

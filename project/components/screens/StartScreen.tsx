@@ -15,7 +15,7 @@ export function StartScreen() {
     <div className="flex flex-1 flex-col">
       <section className="relative flex flex-1 flex-col justify-between bg-sky pt-6 short:pt-4">
         <Clouds />
-        <h1 className="relative px-6 text-center font-display text-5xl text-ink short:text-4xl">아주길막</h1>
+        <h1 tabIndex={-1} className="relative px-6 text-center font-display text-5xl text-ink short:text-4xl">아주길막</h1>
         <Skyline className="relative mt-4 h-20 short:mt-2 short:h-12 tiny:h-8" />
       </section>
 
