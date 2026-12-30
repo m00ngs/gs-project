@@ -8,6 +8,8 @@ export const LINES = {
   sending: '야 뭐 보내? 야 잠깐만',
   done: '...봤어?',
   fail: '중요한 건 꺾이지 않는 와이파이~',
+  /** 운영자가 제보 위치를 열었을 때 */
+  map: '또 나야',
   forward: '또 나야',
   count: {
     one: '나 혼자야',

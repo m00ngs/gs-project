@@ -238,6 +238,10 @@
     transform: translate(-13px, 60px);
   }
 }
+/* 카메라가 켜지지 않은 검은 화면에서 길막이를 비추는 빛 */
+.spotlight {
+  background: radial-gradient(closest-side at 50% 44%, #4a5468, var(--ink));
+}
 .sunburst {
   background: repeating-conic-gradient(from 0deg at 50% 25%, #ffce0a 0 15deg, #ffe98a 15deg 30deg);
 }

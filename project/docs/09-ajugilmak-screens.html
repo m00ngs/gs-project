@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>아주길막 전체 화면 시안</title>
+<meta name="claude:search" content="아주길막 웹앱의 전체 화면 시안. 시작, 제보, 보내기, 오류, 카메라, 운영자 지도, 두 번째 버전까지 27개 화면과 상태를 휴대폰 틀에 담아 번호순으로 보여준다. 노란 스쿠터 캐릭터와 3D 장난감 느낌의 디자인 보드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  아주길막 전체 화면 시안
+  규칙: 08-ajugilmak-design.md 4장
+  앱(project/)의 실제 화면을 상태마다 떠서 모았다. 2026-12-30 기준이고, 앱을 고쳐도 이 파일은 저절로 바뀌지 않는다.
+
+  고치는 곳
+  1. 색, 버튼, 글꼴, 움직임: 아래 "앱의 스타일"
+  2. 길막이의 모양과 표정: body 맨 위의 symbol 세 개 (gilmak-smug, gilmak-what, gilmak-sad)
+  3. 화면 하나: "1-1 시작"처럼 번호가 적힌 주석을 찾는다
+  지도와 사진은 직접 그린 예시다. 실제 앱에는 카카오맵과 찍은 사진이 들어간다.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* ===== 앱의 스타일 (app/globals.css에서 만들어진 것) ===== */
+.__className_fc0bfc { font-family: "Do Hyeon", "Do Hyeon Fallback"; font-weight: 400; font-style: normal; }
+.__variable_fc0bfc { --font-do-hyeon: 'Do Hyeon', 'Do Hyeon Fallback'; }
+.__className_b7210d { font-family: "IBM Plex Sans KR", "IBM Plex Sans KR Fallback"; font-style: normal; }
+.__variable_b7210d { --font-plex-kr: 'IBM Plex Sans KR', 'IBM Plex Sans KR Fallback'; }
+.__className_e18df1 { font-family: Jua, "Jua Fallback"; font-weight: 400; font-style: normal; }
+.__variable_e18df1 { --font-logo: 'Jua', 'Jua Fallback'; }
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host { --font-sans: var(--font-plex-kr), 'IBM Plex Sans KR', system-ui, sans-serif; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace; --spacing: 0.25rem; --text-xs: 0.75rem; --text-xs--line-height: calc(1 / 0.75); --text-sm: 0.875rem; --text-sm--line-height: calc(1.25 / 0.875); --text-base: 1rem; --text-base--line-height: calc(1.5 / 1); --text-lg: 1.125rem; --text-lg--line-height: calc(1.75 / 1.125); --text-xl: 1.25rem; --text-xl--line-height: calc(1.75 / 1.25); --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875); --text-4xl: 2.25rem; --text-4xl--line-height: calc(2.5 / 2.25); --text-5xl: 3rem; --text-5xl--line-height: 1; --font-weight-medium: 500; --font-weight-bold: 700; --leading-tight: 1.25; --leading-relaxed: 1.625; --radius-md: calc(var(--radius) * 0.8); --radius-3xl: 1.5rem; --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); --default-transition-duration: 150ms; --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); --default-font-family: var(--font-plex-kr), 'IBM Plex Sans KR', system-ui, sans-serif; --default-mono-font-family: var(--font-mono); --font-display: var(--font-do-hyeon), 'Do Hyeon', var(--font-plex-kr), sans-serif; }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { box-sizing: border-box; margin: 0px; padding: 0px; border: 0px solid; }
+  html, :host { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"); font-feature-settings: var(--default-font-feature-settings, normal); font-variation-settings: var(--default-font-variation-settings, normal); -webkit-tap-highlight-color: transparent; }
+  hr { height: 0px; color: inherit; border-top-width: 1px; }
+  abbr:where([title]) { text-decoration: underline dotted; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  a { color: inherit; text-decoration: inherit; }
+  b, strong { font-weight: bolder; }
+  code, kbd, samp, pre { font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace); font-feature-settings: var(--default-mono-font-feature-settings, normal); font-variation-settings: var(--default-mono-font-variation-settings, normal); font-size: 1em; }
+  small { font-size: 80%; }
+  sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+  sub { bottom: -0.25em; }
+  sup { top: -0.5em; }
+  table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+  progress { vertical-align: baseline; }
+  summary { display: list-item; }
+  ol, ul, menu { list-style: none; }
+  img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
+  img, video { max-width: 100%; height: auto; }
+  button, input, select, optgroup, textarea, ::file-selector-button { font: inherit; letter-spacing: inherit; color: inherit; border-radius: 0px; background-color: transparent; opacity: 1; }
+  :where(select:is([multiple], [size])) optgroup { font-weight: bolder; }
+  :where(select:is([multiple], [size])) optgroup option { padding-inline-start: 20px; }
+  ::file-selector-button { margin-inline-end: 4px; }
+  ::placeholder { opacity: 1; }
+  @supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+  color: currentcolor;
+  @supports (color: color-mix(in lab, red, red)) {
+  & { color: color-mix(in oklab, currentcolor, transparent); }
+}
+}
+}
+  textarea { resize: vertical; }
+  ::-webkit-search-decoration { appearance: none; }
+  ::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+  ::-webkit-datetime-edit { display: inline-flex; }
+  ::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+  ::-webkit-calendar-picker-indicator { line-height: 1; }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button { appearance: button; }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+}
+@layer utilities {
+  .pointer-events-none { pointer-events: none; }
+  .visible { visibility: visible; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border-width: 0px; }
+  .absolute { position: absolute; }
+  .relative { position: relative; }
+  .inset-0 { inset: 0px; }
+  .inset-x-0 { inset-inline: 0px; }
+  .-inset-y-16 { inset-block: calc(var(--spacing) * -16); }
+  .top-2 { top: calc(var(--spacing) * 2); }
+  .right-2 { right: calc(var(--spacing) * 2); }
+  .bottom-2 { bottom: calc(var(--spacing) * 2); }
+  .left-2 { left: calc(var(--spacing) * 2); }
+  .isolate { isolation: isolate; }
+  .-z-10 { z-index: calc(-10); }
+  .container {
+  width: 100%;
+  @media (width >= 40rem) {
+  & { max-width: 40rem; }
+}
+  @media (width >= 48rem) {
+  & { max-width: 48rem; }
+}
+  @media (width >= 64rem) {
+  & { max-width: 64rem; }
+}
+  @media (width >= 80rem) {
+  & { max-width: 80rem; }
+}
+  @media (width >= 96rem) {
+  & { max-width: 96rem; }
+}
+}
+  .m-auto { margin: auto; }
+  .mx-auto { margin-inline: auto; }
+  .mt-1 { margin-top: var(--spacing); }
+  .mt-2 { margin-top: calc(var(--spacing) * 2); }
+  .mt-3 { margin-top: calc(var(--spacing) * 3); }
+  .mt-4 { margin-top: calc(var(--spacing) * 4); }
+  .mt-6 { margin-top: calc(var(--spacing) * 6); }
+  .mt-12 { margin-top: calc(var(--spacing) * 12); }
+  .mt-auto { margin-top: auto; }
+  .mt-px { margin-top: 1px; }
+  .mb-2 { margin-bottom: calc(var(--spacing) * 2); }
+  .mb-3 { margin-bottom: calc(var(--spacing) * 3); }
+  .mb-5 { margin-bottom: calc(var(--spacing) * 5); }
+  .ml-4 { margin-left: calc(var(--spacing) * 4); }
+  .block { display: block; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .inline-block { display: inline-block; }
+  .inline-flex { display: inline-flex; }
+  .table { display: table; }
+  .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+  .aspect-\[32\/25\] { aspect-ratio: 32 / 25; }
+  .size-4 { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
+  .size-5 { width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 5); }
+  .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }
+  .size-7 { width: calc(var(--spacing) * 7); height: calc(var(--spacing) * 7); }
+  .size-8 { width: calc(var(--spacing) * 8); height: calc(var(--spacing) * 8); }
+  .size-9 { width: calc(var(--spacing) * 9); height: calc(var(--spacing) * 9); }
+  .size-11 { width: calc(var(--spacing) * 11); height: calc(var(--spacing) * 11); }
+  .size-\[22px\] { width: 22px; height: 22px; }
+  .size-full { width: 100%; height: 100%; }
+  .h-6 { height: calc(var(--spacing) * 6); }
+  .h-7 { height: calc(var(--spacing) * 7); }
+  .h-8 { height: calc(var(--spacing) * 8); }
+  .h-9 { height: calc(var(--spacing) * 9); }
+  .h-20 { height: calc(var(--spacing) * 20); }
+  .h-auto { height: auto; }
+  .h-dvh { height: 100dvh; }
+  .h-full { height: 100%; }
+  .max-h-none { max-height: none; }
+  .min-h-0 { min-height: 0px; }
+  .min-h-11 { min-height: calc(var(--spacing) * 11); }
+  .min-h-12 { min-height: calc(var(--spacing) * 12); }
+  .min-h-13 { min-height: calc(var(--spacing) * 13); }
+  .min-h-14 { min-height: calc(var(--spacing) * 14); }
+  .min-h-16 { min-height: calc(var(--spacing) * 16); }
+  .min-h-64 { min-height: calc(var(--spacing) * 64); }
+  .min-h-\[300px\] { min-height: 300px; }
+  .min-h-dvh { min-height: 100dvh; }
+  .w-12 { width: calc(var(--spacing) * 12); }
+  .w-24 { width: calc(var(--spacing) * 24); }
+  .w-26 { width: calc(var(--spacing) * 26); }
+  .w-28 { width: calc(var(--spacing) * 28); }
+  .w-44 { width: calc(var(--spacing) * 44); }
+  .w-56 { width: calc(var(--spacing) * 56); }
+  .w-full { width: 100%; }
+  .max-w-\[480px\] { max-width: 480px; }
+  .max-w-full { max-width: 100%; }
+  .min-w-11 { min-width: calc(var(--spacing) * 11); }
+  .flex-1 { flex: 1 1 0%; }
+  .flex-shrink { flex-shrink: 1; }
+  .shrink-0 { flex-shrink: 0; }
+  .border-collapse { border-collapse: collapse; }
+  .transform { transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,); }
+  .shimmer {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px)); --_base: currentColor; --_highlight: var(
+    --shimmer-color,
+    oklch(from currentColor l c h / calc(alpha* 0.2))
+  ); background-image: var( --shimmer-image, linear-gradient( calc(90deg + var(--shimmer-angle)), var(--_base) calc(50% - var(--_spread)), var(--_highlight) calc(50% - var(--_spread) * 0.5), var(--_highlight) 50%, var(--_highlight) calc(50% + var(--_spread) * 0.5), var(--_base) calc(50% + var(--_spread)) ) ); background-repeat: no-repeat; background-size: calc(200% + var(--_spread) * 2) 100%; background-position: 0px 0px; background-clip: text; -webkit-text-fill-color: var(--shimmer-text-fill, transparent); animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
+  @supports (color: color-mix(in lab, red, red)) {
+  & { background-image: var( --shimmer-image, linear-gradient( calc(90deg + var(--shimmer-angle)), var(--_base) calc(50% - var(--_spread)), color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% - var(--_spread) * 0.5), var(--_highlight) 50%, color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% + var(--_spread) * 0.5), var(--_base) calc(50% + var(--_spread)) ) ); }
+}
+  @media (prefers-color-scheme: dark) {
+  & { --_highlight: var(
+      --shimmer-color,
+      oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))
+    ); }
+}
+  &:where([dir="rtl"], [dir="rtl"] *) { animation-direction: reverse; }
+}
+  .cursor-pointer { cursor: pointer; }
+  .resize { resize: both; }
+  .scroll-mt-4 { scroll-margin-top: calc(var(--spacing) * 4); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .gap-1 { gap: var(--spacing); }
+  .gap-1\.5 { gap: calc(var(--spacing) * 1.5); }
+  .gap-2 { gap: calc(var(--spacing) * 2); }
+  .gap-2\.5 { gap: calc(var(--spacing) * 2.5); }
+  .gap-3 { gap: calc(var(--spacing) * 3); }
+  .gap-4 { gap: calc(var(--spacing) * 4); }
+  .gap-5 { gap: calc(var(--spacing) * 5); }
+  .gap-6 { gap: calc(var(--spacing) * 6); }
+  .gap-7 { gap: calc(var(--spacing) * 7); }
+  .gap-x-5 { column-gap: calc(var(--spacing) * 5); }
+  .gap-y-2 { row-gap: calc(var(--spacing) * 2); }
+  :where(.divide-y-2 > :not(:last-child)) { --tw-divide-y-reverse: 0; border-bottom-style: var(--tw-border-style); border-top-style: var(--tw-border-style); border-top-width: calc(2px * var(--tw-divide-y-reverse)); border-bottom-width: calc(2px * calc(1 - var(--tw-divide-y-reverse))); }
+  :where(.divide-sidewalk > :not(:last-child)) { border-color: var(--sidewalk); }
+  .self-start { align-self: flex-start; }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-x-clip { overflow-x: clip; }
+  .rounded-2xl { border-radius: calc(var(--radius) * 1.8); }
+  .rounded-3xl { border-radius: var(--radius-3xl); }
+  .rounded-\[18px\] { border-radius: 18px; }
+  .rounded-\[min\(var\(--radius-md\)\,10px\)\] { border-radius: min(var(--radius-md), 10px); }
+  .rounded-\[min\(var\(--radius-md\)\,12px\)\] { border-radius: min(var(--radius-md), 12px); }
+  .rounded-full { border-radius: calc(infinity * 1px); }
+  .rounded-lg { border-radius: var(--radius); }
+  .rounded-md { border-radius: calc(var(--radius) * 0.8); }
+  .rounded-xl { border-radius: calc(var(--radius) * 1.4); }
+  .border { border-style: var(--tw-border-style); border-width: 1px; }
+  .border-2 { border-style: var(--tw-border-style); border-width: 2px; }
+  .border-border { border-color: var(--border); }
+  .border-ink { border-color: var(--ink); }
+  .border-sidewalk { border-color: var(--sidewalk); }
+  .border-transparent { border-color: transparent; }
+  .bg-\[\#c8420d\] { background-color: rgb(200, 66, 13); }
+  .bg-\[\#ffe1d4\] { background-color: rgb(255, 225, 212); }
+  .bg-background { background-color: var(--background); }
+  .bg-ink { background-color: var(--ink); }
+  .bg-paper { background-color: var(--paper); }
+  .bg-primary { background-color: var(--primary); }
+  .bg-sidewalk { background-color: var(--sidewalk); }
+  .bg-signal { background-color: var(--signal); }
+  .bg-clip-padding { background-clip: padding-box; }
+  .object-contain { object-fit: contain; }
+  .object-cover { object-fit: cover; }
+  .p-1 { padding: var(--spacing); }
+  .p-5 { padding: calc(var(--spacing) * 5); }
+  .px-2 { padding-inline: calc(var(--spacing) * 2); }
+  .px-2\.5 { padding-inline: calc(var(--spacing) * 2.5); }
+  .px-3 { padding-inline: calc(var(--spacing) * 3); }
+  .px-3\.5 { padding-inline: calc(var(--spacing) * 3.5); }
+  .px-4 { padding-inline: calc(var(--spacing) * 4); }
+  .px-5 { padding-inline: calc(var(--spacing) * 5); }
+  .px-6 { padding-inline: calc(var(--spacing) * 6); }
+  .px-7 { padding-inline: calc(var(--spacing) * 7); }
+  .px-8 { padding-inline: calc(var(--spacing) * 8); }
+  .py-2 { padding-block: calc(var(--spacing) * 2); }
+  .py-2\.5 { padding-block: calc(var(--spacing) * 2.5); }
+  .py-5 { padding-block: calc(var(--spacing) * 5); }
+  .py-6 { padding-block: calc(var(--spacing) * 6); }
+  .pt-2 { padding-top: calc(var(--spacing) * 2); }
+  .pt-4 { padding-top: calc(var(--spacing) * 4); }
+  .pt-5 { padding-top: calc(var(--spacing) * 5); }
+  .pt-6 { padding-top: calc(var(--spacing) * 6); }
+  .pt-8 { padding-top: calc(var(--spacing) * 8); }
+  .pt-10 { padding-top: calc(var(--spacing) * 10); }
+  .pr-5 { padding-right: calc(var(--spacing) * 5); }
+  .pb-1 { padding-bottom: var(--spacing); }
+  .pb-5 { padding-bottom: calc(var(--spacing) * 5); }
+  .pb-6 { padding-bottom: calc(var(--spacing) * 6); }
+  .pb-7 { padding-bottom: calc(var(--spacing) * 7); }
+  .pb-8 { padding-bottom: calc(var(--spacing) * 8); }
+  .pb-10 { padding-bottom: calc(var(--spacing) * 10); }
+  .pl-3 { padding-left: calc(var(--spacing) * 3); }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .font-display { font-family: var(--font-do-hyeon), 'Do Hyeon', var(--font-plex-kr), sans-serif; }
+  .text-2xl { font-size: var(--text-2xl); line-height: var(--tw-leading, var(--text-2xl--line-height)); }
+  .text-4xl { font-size: var(--text-4xl); line-height: var(--tw-leading, var(--text-4xl--line-height)); }
+  .text-5xl { font-size: var(--text-5xl); line-height: var(--tw-leading, var(--text-5xl--line-height)); }
+  .text-base { font-size: var(--text-base); line-height: var(--tw-leading, var(--text-base--line-height)); }
+  .text-lg { font-size: var(--text-lg); line-height: var(--tw-leading, var(--text-lg--line-height)); }
+  .text-sm { font-size: var(--text-sm); line-height: var(--tw-leading, var(--text-sm--line-height)); }
+  .text-xl { font-size: var(--text-xl); line-height: var(--tw-leading, var(--text-xl--line-height)); }
+  .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
+  .text-\[0\.8rem\] { font-size: 0.8rem; }
+  .text-\[15px\] { font-size: 15px; }
+  .text-\[26px\] { font-size: 26px; }
+  .text-\[30px\] { font-size: 30px; }
+  .text-\[40px\] { font-size: 40px; }
+  .text-\[clamp\(52px\,17vw\,68px\)\] { font-size: clamp(52px, 17vw, 68px); }
+  .leading-none { --tw-leading: 1; line-height: 1; }
+  .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); }
+  .leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); }
+  .font-bold { --tw-font-weight: var(--font-weight-bold); font-weight: var(--font-weight-bold); }
+  .font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .text-wrap { text-wrap: wrap; }
+  .whitespace-nowrap { white-space: nowrap; }
+  .whitespace-pre-line { white-space: pre-line; }
+  .text-ink { color: var(--ink); }
+  .text-paper { color: var(--paper); }
+  .text-primary { color: var(--primary); }
+  .text-primary-foreground { color: var(--primary-foreground); }
+  .text-road { color: var(--road); }
+  .text-sidewalk { color: var(--sidewalk); }
+  .text-signal { color: var(--signal); }
+  .underline { text-decoration-line: underline; }
+  .underline-offset-4 { text-underline-offset: 4px; }
+  .antialiased { -webkit-font-smoothing: antialiased; }
+  .ring-4 { --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .ring-deck { --tw-ring-color: var(--deck); }
+  .ring-signal { --tw-ring-color: var(--signal); }
+  .outline { outline-style: var(--tw-outline-style); outline-width: 1px; }
+  .filter { filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,); }
+  .transition { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+  .transition-all { transition-property: all; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+  .ease-in { --tw-ease: var(--ease-in); transition-timing-function: var(--ease-in); }
+  .ease-in-out { --tw-ease: var(--ease-in-out); transition-timing-function: var(--ease-in-out); }
+  .outline-none { --tw-outline-style: none; outline-style: none; }
+  .select-none { user-select: none; }
+  .running { animation-play-state: running; }
+  @media (hover: hover) {
+  .hover\:bg-muted:hover { background-color: var(--muted); }
+  .hover\:bg-paper:hover { background-color: var(--paper); }
+  .hover\:bg-sidewalk:hover { background-color: var(--sidewalk); }
+  .hover\:text-foreground:hover { color: var(--foreground); }
+  .hover\:underline:hover { text-decoration-line: underline; }
+}
+  .focus-visible\:border-ring:focus-visible { border-color: var(--ring); }
+  .focus-visible\:ring-3:focus-visible { --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  .focus-visible\:ring-ring\/50:focus-visible {
+  --tw-ring-color: var(--ring);
+  @supports (color: color-mix(in lab, red, red)) {
+  & { --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent); }
+}
+}
+  .focus-visible\:outline-\[3px\]:focus-visible { outline-style: var(--tw-outline-style); outline-width: 3px; }
+  .focus-visible\:-outline-offset-4:focus-visible { outline-offset: calc(-4px); }
+  .focus-visible\:outline-ink:focus-visible { outline-color: var(--ink); }
+  .active\:translate-y-0\.5:active { --tw-translate-y: calc(var(--spacing) * 0.5); translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .active\:not-aria-\[haspopup\]\:translate-y-px:active:not([aria-haspopup]) { --tw-translate-y: 1px; translate: var(--tw-translate-x) var(--tw-translate-y); }
+  .disabled\:pointer-events-none:disabled { pointer-events: none; }
+  .disabled\:opacity-50:disabled { opacity: 0.5; }
+  :where([data-slot="button-group"]) .in-data-\[slot\=button-group\]\:rounded-lg { border-radius: var(--radius); }
+  .has-checked\:bg-ink:has(:checked) { background-color: var(--ink); }
+  .has-checked\:text-paper:has(:checked) { color: var(--paper); }
+  .has-focus-visible\:outline-\[3px\]:has(:focus-visible) { outline-style: var(--tw-outline-style); outline-width: 3px; }
+  .has-focus-visible\:-outline-offset-3:has(:focus-visible) { outline-offset: calc(-3px); }
+  .has-focus-visible\:outline-\[\#2467d6\]:has(:focus-visible) { outline-color: rgb(36, 103, 214); }
+  .has-data-\[icon\=inline-end\]\:pr-1\.5:has([data-icon="inline-end"]) { padding-right: calc(var(--spacing) * 1.5); }
+  .has-data-\[icon\=inline-end\]\:pr-2:has([data-icon="inline-end"]) { padding-right: calc(var(--spacing) * 2); }
+  .has-data-\[icon\=inline-start\]\:pl-1\.5:has([data-icon="inline-start"]) { padding-left: calc(var(--spacing) * 1.5); }
+  .has-data-\[icon\=inline-start\]\:pl-2:has([data-icon="inline-start"]) { padding-left: calc(var(--spacing) * 2); }
+  .aria-expanded\:bg-muted[aria-expanded="true"] { background-color: var(--muted); }
+  .aria-expanded\:text-foreground[aria-expanded="true"] { color: var(--foreground); }
+  .aria-invalid\:ring-3[aria-invalid="true"] { --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+  @media (width >= 64rem) {
+  .lg\:fixed { position: fixed; }
+  .lg\:top-6 { top: calc(var(--spacing) * 6); }
+  .lg\:left-6 { left: calc(var(--spacing) * 6); }
+  .lg\:max-h-\[calc\(100dvh-3rem\)\] { max-height: calc(-3rem + 100dvh); }
+  .lg\:w-72 { width: calc(var(--spacing) * 72); }
+  .lg\:max-w-\[390px\] { max-width: 390px; }
+  .lg\:overflow-y-auto { overflow-y: auto; }
+  .lg\:rounded-2xl { border-radius: calc(var(--radius) * 1.8); }
+  .lg\:shadow-\[0_0_0_3px_var\(--road\)\] { --tw-shadow: 0 0 0 3px var(--tw-shadow-color, var(--road)); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+}
+  @media (prefers-color-scheme: dark) {
+  .dark\:border-input { border-color: var(--input); }
+  .dark\:bg-input\/30 { background-color: var(--input); }
+  @supports (color: color-mix(in lab, red, red)) {
+  .dark\:bg-input\/30 { background-color: color-mix(in oklab, var(--input) 30%, transparent); }
+}
+  @media (hover: hover) {
+  .dark\:hover\:bg-input\/50:hover { background-color: var(--input); }
+  @supports (color: color-mix(in lab, red, red)) {
+  .dark\:hover\:bg-input\/50:hover { background-color: color-mix(in oklab, var(--input) 50%, transparent); }
+}
+  .dark\:hover\:bg-muted\/50:hover { background-color: var(--muted); }
+  @supports (color: color-mix(in lab, red, red)) {
+  .dark\:hover\:bg-muted\/50:hover { background-color: color-mix(in oklab, var(--muted) 50%, transparent); }
+}
+}
+}
+  @media (max-height: 720px) {
+  .short\:mt-3 { margin-top: calc(var(--spacing) * 3); }
+  .short\:mt-6 { margin-top: calc(var(--spacing) * 6); }
+  .short\:mb-4 { margin-bottom: calc(var(--spacing) * 4); }
+  .short\:h-10 { height: calc(var(--spacing) * 10); }
+  .short\:w-20 { width: calc(var(--spacing) * 20); }
+  .short\:w-32 { width: calc(var(--spacing) * 32); }
+  .short\:w-36 { width: calc(var(--spacing) * 36); }
+  .short\:w-44 { width: calc(var(--spacing) * 44); }
+  .short\:gap-3 { gap: calc(var(--spacing) * 3); }
+  .short\:pt-3 { padding-top: calc(var(--spacing) * 3); }
+  .short\:pt-4 { padding-top: calc(var(--spacing) * 4); }
+  .short\:pt-5 { padding-top: calc(var(--spacing) * 5); }
+  .short\:pb-5 { padding-bottom: calc(var(--spacing) * 5); }
+  .short\:text-3xl { font-size: var(--text-3xl); line-height: var(--tw-leading, var(--text-3xl--line-height)); }
+  .short\:text-4xl { font-size: var(--text-4xl); line-height: var(--tw-leading, var(--text-4xl--line-height)); }
+  .short\:text-\[26px\] { font-size: 26px; }
+  .short\:leading-tight { --tw-leading: var(--leading-tight); line-height: var(--leading-tight); }
+}
+  @media (max-height: 600px) {
+  .tiny\:text-5xl { font-size: var(--text-5xl); line-height: var(--tw-leading, var(--text-5xl--line-height)); }
+}
+  .\[\&_svg\]\:pointer-events-none svg { pointer-events: none; }
+  .\[\&_svg\]\:shrink-0 svg { flex-shrink: 0; }
+  .\[\&_svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-3 svg:not([class*="size-"]) { width: calc(var(--spacing) * 3); height: calc(var(--spacing) * 3); }
+  .\[\&_svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-3\.5 svg:not([class*="size-"]) { width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); }
+  .\[\&_svg\:not\(\[class\*\=\'size-\'\]\)\]\:size-4 svg:not([class*="size-"]) { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
+  @media (hover: hover) {
+  .\[a\]\:hover\:bg-primary\/80:is(a):hover { background-color: var(--primary); }
+  @supports (color: color-mix(in lab, red, red)) {
+  .\[a\]\:hover\:bg-primary\/80:is(a):hover { background-color: color-mix(in oklab, var(--primary) 80%, transparent); }
+}
+}
+}
+@property --tw-animation-delay { syntax: "*"; inherits: false; initial-value: 0s; }
+@property --tw-animation-direction { syntax: "*"; inherits: false; initial-value: normal; }
+@property --tw-animation-duration { syntax: "*"; inherits: false; }
+@property --tw-animation-fill-mode { syntax: "*"; inherits: false; initial-value: none; }
+@property --tw-animation-iteration-count { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-blur { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-opacity { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-rotate { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-scale { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-enter-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-enter-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-blur { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-opacity { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-exit-rotate { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-scale { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-exit-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-exit-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --scroll-fade-t { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-b { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-s { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-e { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --scroll-fade-mask { syntax: "*"; inherits: false; }
+@property --shimmer-angle { syntax: "<angle>"; inherits: true; initial-value: 20deg; }
+@property --shimmer-image { syntax: "*"; inherits: false; }
+@property --shimmer-text-fill { syntax: "*"; inherits: false; }
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: auto ease 0s 1 normal none running none; background-image: none; -webkit-text-fill-color: currentcolor; }
+}
+:root { color-scheme: light; --sky: #8fd6ff; --road: #23262d; --sidewalk: #d3d8df; --signal: #ffd400; --ink: #15171c; --deck: #ff7a45; --paper: #ffffff; --background: var(--sidewalk); --foreground: var(--ink); --primary: var(--signal); --primary-foreground: var(--ink); --border: var(--ink); --input: var(--ink); --ring: var(--ink); --muted: var(--sidewalk); --muted-foreground: var(--road); --radius: 0.875rem; }
+@layer base {
+  * { border-color: var(--border); }
+  html, body { overflow-x: hidden; }
+  body { background-color: var(--ink); font-family: var(--font-plex-kr), 'IBM Plex Sans KR', system-ui, sans-serif; color: var(--ink); word-break: keep-all; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  h1:focus { outline: none; }
+}
+:where(a, button):focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink) !important; }
+.bubble { position: relative; display: block; background: var(--paper); color: var(--ink); border-radius: 18px; padding: 7px 15px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: rgba(10, 42, 80, 0.25) 0px 5px 14px; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: var(--paper); transform: rotate(45deg); }
+.bubble-side::after { left: auto; right: -4px; bottom: 50%; margin: 0px 0px -6px; }
+.card { border-radius: 18px; background-color: var(--paper); box-shadow: rgba(27, 74, 122, 0.2) 0px 4px 12px; }
+.rounded-full.card { border-radius: 999px; }
+.toy-button { background: linear-gradient(rgb(255, 231, 105), rgb(255, 210, 31) 45%, rgb(255, 191, 0)); box-shadow: rgb(255, 251, 224) 0px 2px 2px inset, rgb(238, 155, 0) 0px -4px 5px inset, rgb(201, 122, 0) 0px 4px 0px; transition: 0.08s; }
+.toy-button:active:not(:disabled) { transform: translateY(3px); box-shadow: rgb(255, 251, 224) 0px 2px 2px inset, rgb(238, 155, 0) 0px -2px 3px inset, rgb(201, 122, 0) 0px 1px 0px; }
+.asphalt { background: linear-gradient(rgb(59, 66, 82), rgb(37, 42, 53)); }
+.day-page { background: linear-gradient(rgb(143, 216, 255), rgb(226, 245, 255) 420px, rgb(233, 237, 242)); }
+.logo { display: grid; justify-content: center; font-family: var(--font-logo), var(--font-display); font-weight: 400; line-height: 1.15; }
+.logo-layer { grid-area: 1 / 1; display: flex; }
+.logo-layer > span { transform: rotate(-5deg); }
+.logo-layer > span:nth-child(2) { transform: translateY(4%) rotate(3deg); }
+.logo-layer > span:nth-child(3) { transform: translateY(-3%) rotate(-3deg); }
+.logo-layer > span:nth-child(4) { transform: translateY(3%) rotate(5deg); }
+.logo-edge { color: rgb(11, 63, 125); -webkit-text-stroke: 0.16em rgb(11, 63, 125); filter: drop-shadow(rgb(11, 63, 125) 0px 0.07em 0px); }
+.logo-fill { color: var(--paper); }
+.stage { container-type: size; }
+.day-sky { background: linear-gradient(rgb(10, 134, 220), rgb(76, 188, 245) 45%, rgb(196, 236, 255) 75%); }
+.campus { background: var(--campus) center bottom / 100% no-repeat; }
+.cloud { position: absolute; width: 34%; aspect-ratio: 124 / 60; background: var(--cloud) center center / contain no-repeat; animation: 9s ease-in-out 0s infinite alternate none running drift; }
+.cloud-1 { left: -8%; top: 26%; }
+.cloud-2 { right: -3%; top: 19%; width: 28%; animation-duration: 12s; }
+@keyframes drift { 
+  100% { transform: translateX(22px); }
+}
+.night-sky { background: radial-gradient(2px 2px at 14% 12%, rgb(255, 255, 255) 50%, transparent 60%), radial-gradient(2px 2px at 38% 7%, rgb(255, 255, 255) 50%, transparent 60%), radial-gradient(3px 3px at 66% 5%, rgb(255, 228, 92) 50%, transparent 60%), radial-gradient(2px 2px at 88% 9%, rgb(255, 255, 255) 50%, transparent 60%), radial-gradient(2px 2px at 80% 33%, rgb(255, 255, 255) 50%, transparent 60%), radial-gradient(2px 2px at 8% 37%, rgb(255, 255, 255) 50%, transparent 60%), linear-gradient(rgb(10, 20, 64) 30%, rgba(20, 35, 94, 0.8) 60%, rgba(20, 35, 94, 0.6)); }
+.storm-sky { background: linear-gradient(rgba(75, 85, 99, 0.95) 20%, rgba(91, 102, 117, 0.72) 60%, rgba(75, 85, 99, 0.5)); }
+.rain { background: repeating-linear-gradient(102deg, transparent 0px, transparent 26px, rgba(255, 255, 255, 0.32) 26px, rgba(255, 255, 255, 0.32) 28px); animation: 0.5s linear 0s infinite normal none running rain; }
+@keyframes rain { 
+  100% { transform: translate(-13px, 60px); }
+}
+.spotlight { background: radial-gradient(closest-side at 50% 44%, #4a5468, var(--ink)); }
+.sunburst { background: repeating-conic-gradient(from 0deg at 50% 25%, rgb(255, 206, 10) 0deg, rgb(255, 206, 10) 15deg, rgb(255, 233, 138) 15deg, rgb(255, 233, 138) 30deg); }
+.gilmak-stage { width: min(300px, 84cqw, 57cqh); }
+.gilmak-art { transform-origin: 50% 92%; }
+.idle { animation: 1.6s ease-in-out 0s infinite normal none running idle; }
+.hop { animation: 0.55s cubic-bezier(0.3, 1.6, 0.6, 1) 0s 1 normal none running hop; }
+.idle.hop { animation: 0.55s cubic-bezier(0.3, 1.6, 0.6, 1) 0s 1 normal none running hop, 1.6s ease-in-out 0.55s infinite normal none running idle; }
+@keyframes idle { 
+  50% { transform: scale(1.025, 0.97); }
+}
+@keyframes hop { 
+  25% { transform: scale(1.1, 0.86); }
+  55% { transform: translateY(-26px) rotate(-5deg) scale(0.96, 1.06); }
+  80% { transform: scale(1.05, 0.94); }
+}
+.tear { animation: 1.5s ease-in 0s infinite normal none running tear; }
+@keyframes tear { 
+  0% { transform: translateY(-6px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0; }
+}
+.roll-in { animation: 0.6s cubic-bezier(0.2, 1.3, 0.5, 1) 0s 1 normal none running roll-in; }
+@keyframes roll-in { 
+  0% { transform: translateX(130px) rotate(8deg); }
+}
+.pop-in { animation: 0.3s ease 0.25s 1 normal both running pop-in; }
+@keyframes pop-in { 
+  0% { opacity: 0; transform: scale(0.6); }
+}
+.viewfinder { --corner: linear-gradient(var(--ink) 0 0) no-repeat; background: var(--corner) 12px 12px / 22px 3px,
+    var(--corner) 12px 12px / 3px 22px,
+    var(--corner) calc(100% - 12px) 12px / 22px 3px,
+    var(--corner) calc(100% - 12px) 12px / 3px 22px,
+    var(--corner) 12px calc(100% - 12px) / 22px 3px,
+    var(--corner) 12px calc(100% - 12px) / 3px 22px,
+    var(--corner) calc(100% - 12px) calc(100% - 12px) / 22px 3px,
+    var(--corner) calc(100% - 12px) calc(100% - 12px) / 3px 22px,
+    var(--paper); }
+.flight { container-type: inline-size; }
+.plane { position: absolute; left: 0px; top: 50%; animation: 2.2s linear 0s infinite normal none running fly; }
+@keyframes fly { 
+  0% { transform: translate(-110%, -50%) rotate(-6deg); }
+  50% { transform: translate(calc(-50% + 50cqw), -70%) rotate(4deg); }
+  100% { transform: translate(100cqw, -50%) rotate(-6deg); }
+}
+.shades { animation: 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) 0.4s 1 normal both running shades; }
+@keyframes shades { 
+  0% { transform: translateY(-60px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .rain, .gilmak-art, .tear, .roll-in, .pop-in, .shades, .plane { animation: auto ease 0s 1 normal none running none !important; }
+  .plane { left: 50%; transform: translate(-50%, -50%); }
+  .toy-button { transition: none; }
+}
+.kakao-map img { max-width: none; }
+@property --tw-rotate-x { syntax: "*"; inherits: false; }
+@property --tw-rotate-y { syntax: "*"; inherits: false; }
+@property --tw-rotate-z { syntax: "*"; inherits: false; }
+@property --tw-skew-x { syntax: "*"; inherits: false; }
+@property --tw-skew-y { syntax: "*"; inherits: false; }
+@property --tw-divide-y-reverse { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-border-style { syntax: "*"; inherits: false; initial-value: solid; }
+@property --tw-leading { syntax: "*"; inherits: false; }
+@property --tw-font-weight { syntax: "*"; inherits: false; }
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-inset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-inset-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-inset-ring-color { syntax: "*"; inherits: false; }
+@property --tw-inset-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-value: #fff; }
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-outline-style { syntax: "*"; inherits: false; initial-value: solid; }
+@property --tw-blur { syntax: "*"; inherits: false; }
+@property --tw-brightness { syntax: "*"; inherits: false; }
+@property --tw-contrast { syntax: "*"; inherits: false; }
+@property --tw-grayscale { syntax: "*"; inherits: false; }
+@property --tw-hue-rotate { syntax: "*"; inherits: false; }
+@property --tw-invert { syntax: "*"; inherits: false; }
+@property --tw-opacity { syntax: "*"; inherits: false; }
+@property --tw-saturate { syntax: "*"; inherits: false; }
+@property --tw-sepia { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow-color { syntax: "*"; inherits: false; }
+@property --tw-drop-shadow-alpha { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --tw-drop-shadow-size { syntax: "*"; inherits: false; }
+@property --tw-ease { syntax: "*"; inherits: false; }
+@property --tw-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-z { syntax: "*"; inherits: false; initial-value: 0; }
+@keyframes tw-shimmer { 
+  0% { background-position: 100% 0px; }
+  100% { background-position: 0px 0px; }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+  :root, :host { --shimmer-angle: 20deg; }
+  *, ::before, ::after, ::backdrop { --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-leading: initial; --tw-font-weight: initial; --tw-shadow: 0 0 #0000; --tw-shadow-color: initial; --tw-shadow-alpha: 100%; --tw-inset-shadow: 0 0 #0000; --tw-inset-shadow-color: initial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-shadow: 0 0 #0000; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: 0 0 #0000; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-offset-shadow: 0 0 #0000; --tw-outline-style: solid; --tw-blur: initial; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-size: initial; --tw-ease: initial; --tw-translate-x: 0; --tw-translate-y: 0; --tw-translate-z: 0; --tw-animation-delay: 0s; --tw-animation-direction: normal; --tw-animation-duration: initial; --tw-animation-fill-mode: none; --tw-animation-iteration-count: 1; --tw-enter-blur: 0; --tw-enter-opacity: 1; --tw-enter-rotate: 0; --tw-enter-scale: 1; --tw-enter-translate-x: 0; --tw-enter-translate-y: 0; --tw-exit-blur: 0; --tw-exit-opacity: 1; --tw-exit-rotate: 0; --tw-exit-scale: 1; --tw-exit-translate-x: 0; --tw-exit-translate-y: 0; --scroll-fade-t: 0px; --scroll-fade-b: 0px; --scroll-fade-s: 0px; --scroll-fade-e: 0px; --scroll-fade-mask: initial; --shimmer-image: initial; --shimmer-text-fill: initial; }
+}
+}
+</style>
+<style>
+/* ===== 예시 그림 ===== */
+:root{--font-do-hyeon:'Do Hyeon';--font-plex-kr:'IBM Plex Sans KR';--font-logo:'Jua';
+--campus:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22420%22%20viewBox%3D%220%200%20320%20420%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wl%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5e0ea%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gl%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238fdcf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232c7fb8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22ws%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b9c9d8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fa5b9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hz%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c9ebfc%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23c9ebfc%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9ebfc%22%20stop-opacity%3D%22.25%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22tr%22%20cx%3D%22.35%22%20cy%3D%22.28%22%20r%3D%22.85%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b5e86a%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%2362b944%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f8a3b%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22fl%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e9e4da%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cfc9bd%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%20127)%20scale(1%20.6)%22%3E%3Crect%20x%3D%2292%22%20y%3D%22196%22%20width%3D%2222%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%238fd0f2%22%2F%3E%3Crect%20x%3D%22118%22%20y%3D%22172%22%20width%3D%2226%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%238fd0f2%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22206%22%20width%3D%2220%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%238fd0f2%22%2F%3E%3Crect%20x%3D%22176%22%20y%3D%22184%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%238fd0f2%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%22204%22%20width%3D%2222%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%238fd0f2%22%2F%3E%3Crect%20x%3D%22104%22%20y%3D%22224%22%20width%3D%22112%22%20height%3D%2260%22%20rx%3D%224%22%20fill%3D%22url(%23wl)%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22234%22%20width%3D%2296%22%20height%3D%2213%22%20rx%3D%222%22%20fill%3D%22url(%23gl)%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22254%22%20width%3D%2296%22%20height%3D%2213%22%20rx%3D%222%22%20fill%3D%22url(%23gl)%22%2F%3E%3Crect%20x%3D%22104%22%20y%3D%22222%22%20width%3D%22112%22%20height%3D%225%22%20rx%3D%222%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M-4%20128L70%20160V318H-4Z%22%20fill%3D%22url(%23wl)%22%2F%3E%3Cpath%20d%3D%22M70%20160L112%20196V304L70%20318Z%22%20fill%3D%22url(%23ws)%22%2F%3E%3Cpath%20d%3D%22M-4%20118L72%20152L116%20192V200L70%20166L-4%20134Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M4%20156L60%20176V198L4%20180Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M23%20164V185M42%20170V191%22%20fill%3D%22none%22%20stroke%3D%22%23e8f6fd%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M76%20178L106%20203V217L76%20196Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M4%20193L60%20209V231L4%20217Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M23%20201V222M42%20207V228%22%20fill%3D%22none%22%20stroke%3D%22%23e8f6fd%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M76%20210L106%20228V241L76%20228Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M4%20230L60%20242V264L4%20254Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M23%20238V259M42%20244V265%22%20fill%3D%22none%22%20stroke%3D%22%23e8f6fd%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M76%20242L106%20253V265L76%20260Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M4%20267L60%20275V297L4%20291Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M23%20275V296M42%20281V302%22%20fill%3D%22none%22%20stroke%3D%22%23e8f6fd%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M76%20274L106%20278V289L76%20292Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M324%2096L246%20146V318H324Z%22%20fill%3D%22url(%23wl)%22%2F%3E%3Cpath%20d%3D%22M246%20146L206%20190V304L246%20318Z%22%20fill%3D%22url(%23ws)%22%2F%3E%3Cpath%20d%3D%22M324%2084L244%20136L202%20182V191L246%20152L324%20104Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M318%20132L256%20168V192L318%20160Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M322%20159L252%20192V198L322%20167Z%22%20fill%3D%22%23e79a3c%22%2F%3E%3Cpath%20d%3D%22M240%20172L212%20200V214L240%20190Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M318%20176L256%20204V228L318%20204Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M322%20203L252%20228V234L322%20211Z%22%20fill%3D%22%23e79a3c%22%2F%3E%3Cpath%20d%3D%22M240%20206L212%20226V239L240%20224Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M318%20220L256%20240V264L318%20248Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M322%20247L252%20264V270L322%20255Z%22%20fill%3D%22%23e79a3c%22%2F%3E%3Cpath%20d%3D%22M240%20240L212%20252V264L240%20258Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Cpath%20d%3D%22M318%20264L256%20276V300L318%20292Z%22%20fill%3D%22url(%23gl)%22%2F%3E%3Cpath%20d%3D%22M322%20291L252%20300V306L322%20299Z%22%20fill%3D%22%23e79a3c%22%2F%3E%3Cpath%20d%3D%22M240%20274L212%20278V289L240%20292Z%22%20fill%3D%22%234a90bd%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22274%22%20width%3D%2296%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22278%22%20width%3D%2296%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%22107%22%20y%3D%22281%22%20width%3D%22106%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%22107%22%20y%3D%22285%22%20width%3D%22106%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22288%22%20width%3D%22116%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%22102%22%20y%3D%22292%22%20width%3D%22116%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%2297%22%20y%3D%22295%22%20width%3D%22126%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%2297%22%20y%3D%22299%22%20width%3D%22126%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%22302%22%20width%3D%22136%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%22306%22%20width%3D%22136%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%2287%22%20y%3D%22309%22%20width%3D%22146%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%2287%22%20y%3D%22313%22%20width%3D%22146%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Crect%20x%3D%2282%22%20y%3D%22316%22%20width%3D%22156%22%20height%3D%224%22%20fill%3D%22%23eef2f6%22%2F%3E%3Crect%20x%3D%2282%22%20y%3D%22320%22%20width%3D%22156%22%20height%3D%223.5%22%20fill%3D%22%237f8c9b%22%2F%3E%3Cpath%20d%3D%22M108%20262L70%20312M212%20262L250%20312%22%20fill%3D%22none%22%20stroke%3D%22%23dfe7ef%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M108%20262V276M70%20312V326M212%20262V276M250%20312V326%22%20fill%3D%22none%22%20stroke%3D%22%23b4c1ce%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%22-4%22%20y%3D%2260%22%20width%3D%22328%22%20height%3D%22258%22%20fill%3D%22url(%23hz)%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22-4%22%20y%3D%22318%22%20width%3D%2284%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%234fa64a%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22318%22%20width%3D%2284%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%234fa64a%22%2F%3E%3Cg%20transform%3D%22translate(34%20300)%20scale(0.95)%22%3E%3Cellipse%20cx%3D%228%22%20cy%3D%2230%22%20rx%3D%2230%22%20ry%3D%226%22%20fill%3D%22%230c2140%22%20opacity%3D%22.18%22%2F%3E%3Crect%20x%3D%22-4%22%20y%3D%22-6%22%20width%3D%228%22%20height%3D%2236%22%20rx%3D%223%22%20fill%3D%22%238a6244%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-26%22%20rx%3D%2225%22%20ry%3D%2232%22%20fill%3D%22url(%23tr)%22%2F%3E%3Cellipse%20cx%3D%22-15%22%20cy%3D%22-8%22%20rx%3D%2217%22%20ry%3D%2217%22%20fill%3D%22url(%23tr)%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%2217%22%20fill%3D%22url(%23tr)%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(290%20300)%20scale(1)%22%3E%3Cellipse%20cx%3D%228%22%20cy%3D%2230%22%20rx%3D%2230%22%20ry%3D%226%22%20fill%3D%22%230c2140%22%20opacity%3D%22.18%22%2F%3E%3Crect%20x%3D%22-4%22%20y%3D%22-6%22%20width%3D%228%22%20height%3D%2236%22%20rx%3D%223%22%20fill%3D%22%238a6244%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-26%22%20rx%3D%2225%22%20ry%3D%2232%22%20fill%3D%22url(%23tr)%22%2F%3E%3Cellipse%20cx%3D%22-15%22%20cy%3D%22-8%22%20rx%3D%2217%22%20ry%3D%2217%22%20fill%3D%22url(%23tr)%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%2217%22%20fill%3D%22url(%23tr)%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%220%22%20y%3D%22324%22%20width%3D%22320%22%20height%3D%2296%22%20fill%3D%22url(%23fl)%22%2F%3E%3Cpath%20d%3D%22M-10%20325L-210%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%20325L-136%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M58%20325L-62%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M92%20325L12%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M126%20325L86%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M160%20325L160%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M194%20325L234%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M228%20325L308%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M262%20325L382%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M296%20325L456%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M330%20325L530%20402%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M0%20338H320M0%20356H320M0%20380H320%22%20fill%3D%22none%22%20stroke%3D%22%23b9b2a4%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%22350%22%20rx%3D%2260%22%20ry%3D%229%22%20fill%3D%22%235b6b8c%22%20opacity%3D%22.22%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22346%22%20rx%3D%2254%22%20ry%3D%229%22%20fill%3D%22%235b6b8c%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22402%22%20width%3D%22320%22%20height%3D%2218%22%20fill%3D%22%23f4f6f8%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22414%22%20width%3D%22320%22%20height%3D%226%22%20fill%3D%22%23a9b3bf%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%2288%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%22130%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%22214%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%22256%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3Crect%20x%3D%22298%22%20y%3D%22402%22%20width%3D%2224%22%20height%3D%2212%22%20fill%3D%22%23ffcb0a%22%2F%3E%3C%2Fsvg%3E");
+--cloud:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22124%22%20height%3D%2260%22%20viewBox%3D%22-6%20-8%20124%2060%22%3E%3Cg%20transform%3D%22translate(0%200)%20scale(1)%22%3E%3Cpath%20d%3D%22M6%2046Q-8%2028%2014%2022Q18%202%2040%208Q54%20-12%2076%204Q92%20-2%2096%2018Q118%2020%20110%2040Q106%2048%2096%2048H16Q10%2048%206%2046Z%22%20fill%3D%22%23fff%22%20%2F%3E%3Cpath%20d%3D%22M6%2046Q-2%2038%202%2030Q30%2044%2058%2034Q84%2042%20112%2032Q114%2048%2096%2048H16Q10%2048%206%2046Z%22%20fill%3D%22%23d3edfb%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.demo-photo{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22400%22%20height%3D%22150%22%20fill%3D%22%23b9d3df%22%2F%3E%3Cpath%20d%3D%22M0%2040H400V150H0Z%22%20fill%3D%22%23c8bfb0%22%2F%3E%3Cpath%20d%3D%22M30%2062H90V110H30ZM120%2062H180V110H120ZM210%2062H270V110H210ZM300%2062H360V110H300Z%22%20fill%3D%22%237f98a6%22%2F%3E%3Cpath%20d%3D%22M0%20130H400V160H0Z%22%20fill%3D%22%236f9a5a%22%2F%3E%3Cpath%20d%3D%22M0%20158H400V300H0Z%22%20fill%3D%22%23c9c6bf%22%2F%3E%3Cpath%20d%3D%22M0%20200H400M0%20250H400M120%20158L60%20300M210%20158L200%20300M300%20158L350%20300%22%20stroke%3D%22%23aba79e%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%20222H400V236H0Z%22%20fill%3D%22%23e8c12f%22%2F%3E%3Cg%20transform%3D%22translate(70%20130)%20scale(1)%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%22104%22%20rx%3D%2266%22%20ry%3D%227%22%20fill%3D%22%230003%22%2F%3E%3Cpath%20d%3D%22M22%2020L10%2086%22%20stroke%3D%22%232b3038%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M8%2020H38%22%20stroke%3D%22%2315171c%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M10%2088H104%22%20stroke%3D%22%233f8f7a%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2294%22%20r%3D%2210%22%20fill%3D%22%2322262d%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2294%22%20r%3D%2210%22%20fill%3D%22%2322262d%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(210%20150)%20scale(1.1)%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%22104%22%20rx%3D%2266%22%20ry%3D%227%22%20fill%3D%22%230003%22%2F%3E%3Cpath%20d%3D%22M22%2020L10%2086%22%20stroke%3D%22%232b3038%22%20stroke-width%3D%227%22%2F%3E%3Cpath%20d%3D%22M8%2020H38%22%20stroke%3D%22%2315171c%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M10%2088H104%22%20stroke%3D%22%233f8f7a%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2294%22%20r%3D%2210%22%20fill%3D%22%2322262d%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2294%22%20r%3D%2210%22%20fill%3D%22%2322262d%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.demo-map{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20270%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22360%22%20height%3D%22270%22%20fill%3D%22%23dfe9ee%22%2F%3E%3Cpath%20d%3D%22M0%200H150V84L60%20132H0ZM250%20150H360V270H250Z%22%20fill%3D%22%23cfe6c4%22%2F%3E%3Cpath%20d%3D%22M-10%20170L120%20120L200%2020V-10M120%20120L190%20180L370%20130M190%20180L170%20280%22%20fill%3D%22none%22%20stroke%3D%22%23c3cfd6%22%20stroke-width%3D%2222%22%2F%3E%3Cpath%20d%3D%22M-10%20170L120%20120L200%2020V-10M120%20120L190%20180L370%20130M190%20180L170%20280%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2218%22%2F%3E%3Cg%20fill%3D%22%23f6f3ec%22%20stroke%3D%22%23d3cec1%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M24%2028H98V66H24ZM230%2030L318%2014L330%2072L242%2088ZM36%20196L120%20170L134%20214L50%20240ZM232%20196H330V244H232Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%237fbf72%22%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2240%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%22138%22%20cy%3D%2260%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%22106%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%22342%22%20cy%3D%22176%22%20r%3D%228%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo-pin{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2244%22%20height%3D%2252%22%20viewBox%3D%220%200%2044%2052%22%3E%3Cpath%20d%3D%22M22%2049C13%2038%205%2030%205%2020a17%2017%200%200%201%2034%200c0%2010-8%2018-17%2029Z%22%20fill%3D%22%23ff7a45%22%20stroke%3D%22%2315171c%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2220%22%20r%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%2315171c%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E");position:absolute;left:50%;top:50%;margin:-49px 0 0 -22px}
+
+/* ===== 이 시안 페이지의 틀 ===== */
+html{scroll-padding-top:64px}html,body{overflow-x:clip}
+body{margin:0;background:#14235e;color:#fff;font:500 16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif}
+.wrap{max-width:1360px;margin:auto;padding-inline:max(16px,3vw)}
+.top{background:#ffd400;color:#15171c;padding:36px 0 28px}
+.top h1,.group h2{font-family:'Do Hyeon','IBM Plex Sans KR',sans-serif;font-weight:400;line-height:1.1}
+.top h1{font-size:clamp(34px,6vw,48px)}.top p{max-width:40em;margin-top:8px}
+.jump{position:sticky;top:0;z-index:50;background:#15171c}
+.jump .wrap{display:flex;gap:4px;overflow-x:auto}
+.jump a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 14px;color:#fff;font-weight:700}.jump a:hover{color:#ffd400}
+.group{padding:44px 0 52px}.group:nth-of-type(even){background:#0f1b4b}
+.group h2{font-size:34px}.group#next{background:#3b4252}
+.frames{display:flex;flex-wrap:wrap;align-items:flex-start;gap:36px 24px;margin-top:24px}
+figure{margin:0;width:300px;max-width:100%}
+figcaption{min-height:62px;font-weight:700;font-size:17px;line-height:1.4}figcaption b{color:#ffd400;margin-right:4px}
+figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
+.phone{width:406px;zoom:.739;border:8px solid #0b0c0f;border-radius:44px;overflow:hidden;background:#0b0c0f}
+.screen{position:relative;display:flex;flex-direction:column;width:390px;min-height:844px;overflow:hidden;font-family:var(--font-sans);font-weight:400;line-height:1.5}
+.phone-fixed .screen{height:844px}
+.screen dialog{position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:10}
+.screen .logo{font-size:66px}
+.rest *{animation-play-state:paused!important}
+@media(max-width:700px){.frames{justify-content:center}figcaption{min-height:0;margin-bottom:10px}}
+</style></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs><linearGradient id="art-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff08a"></stop><stop offset="0.35" stop-color="#ffd61f"></stop><stop offset="0.8" stop-color="#f7b500"></stop><stop offset="1" stop-color="#d98c00"></stop></linearGradient><linearGradient id="art-deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f6e"></stop><stop offset="1" stop-color="#f76a2c"></stop></linearGradient><linearGradient id="art-fork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8494"></stop><stop offset="0.35" stop-color="#4a515f"></stop><stop offset="1" stop-color="#22262e"></stop></linearGradient><linearGradient id="art-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcf7"></stop><stop offset="1" stop-color="#2c7fb8"></stop></linearGradient><linearGradient id="art-lens" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c4454"></stop><stop offset="1" stop-color="#14171d"></stop></linearGradient><radialGradient id="art-rubber" cx="0.35" cy="0.28" r="0.85"><stop offset="0" stop-color="#69717f"></stop><stop offset="0.5" stop-color="#383e49"></stop><stop offset="1" stop-color="#191c22"></stop></radialGradient><radialGradient id="art-hub" cx="0.35" cy="0.28" r="0.85"><stop offset="0" stop-color="#fff"></stop><stop offset="0.6" stop-color="#dbe2ea"></stop><stop offset="1" stop-color="#97a4b3"></stop></radialGradient><radialGradient id="art-face" cx="0.35" cy="0.28" r="0.85"><stop offset="0" stop-color="#fffdf5"></stop><stop offset="0.7" stop-color="#fff0cf"></stop><stop offset="1" stop-color="#f3cf8e"></stop></radialGradient></defs>
+<!-- 길막이 표정: smug -->
+<symbol id="gilmak-smug" viewBox="0 0 348 348">
+<g transform="translate(20 34)">
+<ellipse cx="172" cy="294" rx="136" ry="14" fill="#0c2140" opacity="0.25"></ellipse>
+<rect x="196" y="236" width="60" height="18" rx="9" fill="#2b303a"></rect>
+<ellipse cx="266" cy="245" rx="33" ry="39" fill="#14161b"></ellipse>
+<ellipse cx="258" cy="248" rx="33" ry="39" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="257" cy="249" rx="18.48" ry="21.840000000000003" fill="#15181d"></ellipse>
+<ellipse cx="256" cy="248" rx="16.5" ry="19.5" fill="url(#art-hub)"></ellipse>
+<path d="M168 236Q166 176 206 166H270Q306 172 312 216Q314 240 296 240Q286 206 258 206Q228 206 224 246Q196 256 168 236Z" fill="url(#art-body)"></path>
+<path d="M184 240Q180 190 212 182Q196 206 206 250Q194 250 184 240Z" fill="#e8a800" opacity="0.6"></path>
+<path d="M212 176H266" fill="none" stroke="#fff6b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="304" cy="196" rx="11" ry="15" fill="#c8261a"></ellipse>
+<ellipse cx="302" cy="193" rx="7" ry="10" fill="#ff5a48"></ellipse>
+<rect x="176" y="132" width="126" height="42" rx="21" fill="#101216"></rect>
+<rect x="176" y="130" width="126" height="36" rx="18" fill="url(#art-rubber)"></rect>
+<path d="M196 140H262" fill="none" stroke="#7d8695" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M112 226Q150 244 196 226L206 246Q170 274 124 260Z" fill="url(#art-deck)"></path>
+<path d="M118 250Q164 266 204 242L206 248Q170 278 124 262Z" fill="#b83c0d"></path>
+<ellipse cx="90" cy="249" rx="36" ry="42" fill="#14161b"></ellipse>
+<ellipse cx="82" cy="252" rx="36" ry="42" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="81" cy="253" rx="20.160000000000004" ry="23.520000000000003" fill="#15181d"></ellipse>
+<ellipse cx="80" cy="252" rx="18" ry="21" fill="url(#art-hub)"></ellipse>
+<path d="M76 130Q134 108 146 158Q152 206 184 226Q160 252 130 236Q104 214 78 204Z" fill="url(#art-body)"></path>
+<path d="M128 128Q140 134 146 158Q152 206 184 226Q172 240 156 240Q128 206 128 128Z" fill="#d98c00" opacity="0.4"></path>
+<path d="M92 142Q86 168 90 192" fill="none" stroke="#fff6b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M34 240Q34 188 84 184Q132 186 138 236Q128 246 118 236Q108 210 82 210Q56 212 50 240Q38 250 34 240Z" fill="url(#art-deck)"></path>
+<path d="M54 212Q66 198 86 197" fill="none" stroke="#ffc4a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="74" y="214" width="18" height="46" rx="9" fill="url(#art-fork)"></rect>
+<path d="M72 54L34 14" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="34" cy="16" r="20" fill="#101216"></circle>
+<circle cx="34" cy="14" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="34" cy="14" r="13" fill="url(#art-glass)"></circle>
+<path d="M28 11q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M136 54L176 12" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="176" cy="14" r="20" fill="#101216"></circle>
+<circle cx="176" cy="12" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="176" cy="12" r="13" fill="url(#art-glass)"></circle>
+<path d="M170 9q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(24 96) rotate(8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(186 92) rotate(-8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(104 92) scale(1.02)">
+<circle cy="4" r="56" fill="#b87300"></circle>
+<circle r="56" fill="url(#art-body)"></circle>
+<circle r="45" fill="#23262d"></circle>
+<circle r="42" fill="url(#art-face)"></circle>
+<path d="M-36 -34Q-22 -50 2 -51" fill="none" stroke="#fffbdc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(0 -5) scale(.82)">
+<ellipse cx="-22" cy="0" rx="16" ry="18" fill="#fff"></ellipse>
+<ellipse cx="-17" cy="5" rx="8" ry="9" fill="#15171c"></ellipse>
+<ellipse cx="-14" cy="2" rx="2.6" ry="3" fill="#fff"></ellipse>
+<path d="M-38.5 -1A16.5 18.5 0 0 1 -5.5 -1Q-22 -7 -38.5 -1Z" fill="#ffd9a0"></path>
+<path d="M-39 -2Q-22 -7 -5 -2" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="22" cy="0" rx="16" ry="18" fill="#fff"></ellipse>
+<ellipse cx="27" cy="5" rx="8" ry="9" fill="#15171c"></ellipse>
+<ellipse cx="30" cy="2" rx="2.6" ry="3" fill="#fff"></ellipse>
+<path d="M5.5 -1A16.5 18.5 0 0 1 38.5 -1Q22 -7 5.5 -1Z" fill="#ffd9a0"></path>
+<path d="M5 -2Q22 -7 39 -2" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M-12 30Q4 40 18 25" fill="none" stroke="#15171c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g></g></g>
+</symbol>
+<!-- 길막이 표정: what -->
+<symbol id="gilmak-what" viewBox="0 0 348 348">
+<g transform="translate(20 34)">
+<ellipse cx="172" cy="294" rx="136" ry="14" fill="#0c2140" opacity="0.25"></ellipse>
+<rect x="196" y="236" width="60" height="18" rx="9" fill="#2b303a"></rect>
+<ellipse cx="266" cy="245" rx="33" ry="39" fill="#14161b"></ellipse>
+<ellipse cx="258" cy="248" rx="33" ry="39" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="257" cy="249" rx="18.48" ry="21.840000000000003" fill="#15181d"></ellipse>
+<ellipse cx="256" cy="248" rx="16.5" ry="19.5" fill="url(#art-hub)"></ellipse>
+<path d="M168 236Q166 176 206 166H270Q306 172 312 216Q314 240 296 240Q286 206 258 206Q228 206 224 246Q196 256 168 236Z" fill="url(#art-body)"></path>
+<path d="M184 240Q180 190 212 182Q196 206 206 250Q194 250 184 240Z" fill="#e8a800" opacity="0.6"></path>
+<path d="M212 176H266" fill="none" stroke="#fff6b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="304" cy="196" rx="11" ry="15" fill="#c8261a"></ellipse>
+<ellipse cx="302" cy="193" rx="7" ry="10" fill="#ff5a48"></ellipse>
+<rect x="176" y="132" width="126" height="42" rx="21" fill="#101216"></rect>
+<rect x="176" y="130" width="126" height="36" rx="18" fill="url(#art-rubber)"></rect>
+<path d="M196 140H262" fill="none" stroke="#7d8695" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M112 226Q150 244 196 226L206 246Q170 274 124 260Z" fill="url(#art-deck)"></path>
+<path d="M118 250Q164 266 204 242L206 248Q170 278 124 262Z" fill="#b83c0d"></path>
+<ellipse cx="90" cy="249" rx="36" ry="42" fill="#14161b"></ellipse>
+<ellipse cx="82" cy="252" rx="36" ry="42" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="81" cy="253" rx="20.160000000000004" ry="23.520000000000003" fill="#15181d"></ellipse>
+<ellipse cx="80" cy="252" rx="18" ry="21" fill="url(#art-hub)"></ellipse>
+<path d="M76 130Q134 108 146 158Q152 206 184 226Q160 252 130 236Q104 214 78 204Z" fill="url(#art-body)"></path>
+<path d="M128 128Q140 134 146 158Q152 206 184 226Q172 240 156 240Q128 206 128 128Z" fill="#d98c00" opacity="0.4"></path>
+<path d="M92 142Q86 168 90 192" fill="none" stroke="#fff6b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M34 240Q34 188 84 184Q132 186 138 236Q128 246 118 236Q108 210 82 210Q56 212 50 240Q38 250 34 240Z" fill="url(#art-deck)"></path>
+<path d="M54 212Q66 198 86 197" fill="none" stroke="#ffc4a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="74" y="214" width="18" height="46" rx="9" fill="url(#art-fork)"></rect>
+<path d="M72 54L34 14" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="34" cy="16" r="20" fill="#101216"></circle>
+<circle cx="34" cy="14" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="34" cy="14" r="13" fill="url(#art-glass)"></circle>
+<path d="M28 11q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M136 54L176 12" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="176" cy="14" r="20" fill="#101216"></circle>
+<circle cx="176" cy="12" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="176" cy="12" r="13" fill="url(#art-glass)"></circle>
+<path d="M170 9q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(24 96) rotate(8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(186 92) rotate(-8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(104 92) scale(1.02)">
+<circle cy="4" r="56" fill="#b87300"></circle>
+<circle r="56" fill="url(#art-body)"></circle>
+<circle r="45" fill="#23262d"></circle>
+<circle r="42" fill="url(#art-face)"></circle>
+<path d="M-36 -34Q-22 -50 2 -51" fill="none" stroke="#fffbdc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(0 -5) scale(.82)">
+<ellipse cx="-22" cy="0" rx="16" ry="20" fill="#fff"></ellipse>
+<ellipse cx="-22" cy="1" rx="7" ry="8" fill="#15171c"></ellipse>
+<ellipse cx="-19" cy="-2" rx="2.4" ry="3" fill="#fff"></ellipse>
+<ellipse cx="22" cy="0" rx="16" ry="20" fill="#fff"></ellipse>
+<ellipse cx="22" cy="1" rx="7" ry="8" fill="#15171c"></ellipse>
+<ellipse cx="25" cy="-2" rx="2.4" ry="3" fill="#fff"></ellipse>
+<ellipse cx="0" cy="34" rx="6" ry="8" fill="#15171c"></ellipse></g></g></g>
+</symbol>
+<!-- 길막이 표정: sad -->
+<symbol id="gilmak-sad" viewBox="0 0 348 348">
+<g transform="translate(20 34)">
+<ellipse cx="172" cy="294" rx="136" ry="14" fill="#0c2140" opacity="0.25"></ellipse>
+<rect x="196" y="236" width="60" height="18" rx="9" fill="#2b303a"></rect>
+<ellipse cx="266" cy="245" rx="33" ry="39" fill="#14161b"></ellipse>
+<ellipse cx="258" cy="248" rx="33" ry="39" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="257" cy="249" rx="18.48" ry="21.840000000000003" fill="#15181d"></ellipse>
+<ellipse cx="256" cy="248" rx="16.5" ry="19.5" fill="url(#art-hub)"></ellipse>
+<path d="M168 236Q166 176 206 166H270Q306 172 312 216Q314 240 296 240Q286 206 258 206Q228 206 224 246Q196 256 168 236Z" fill="url(#art-body)"></path>
+<path d="M184 240Q180 190 212 182Q196 206 206 250Q194 250 184 240Z" fill="#e8a800" opacity="0.6"></path>
+<path d="M212 176H266" fill="none" stroke="#fff6b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="304" cy="196" rx="11" ry="15" fill="#c8261a"></ellipse>
+<ellipse cx="302" cy="193" rx="7" ry="10" fill="#ff5a48"></ellipse>
+<rect x="176" y="132" width="126" height="42" rx="21" fill="#101216"></rect>
+<rect x="176" y="130" width="126" height="36" rx="18" fill="url(#art-rubber)"></rect>
+<path d="M196 140H262" fill="none" stroke="#7d8695" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M112 226Q150 244 196 226L206 246Q170 274 124 260Z" fill="url(#art-deck)"></path>
+<path d="M118 250Q164 266 204 242L206 248Q170 278 124 262Z" fill="#b83c0d"></path>
+<ellipse cx="90" cy="249" rx="36" ry="42" fill="#14161b"></ellipse>
+<ellipse cx="82" cy="252" rx="36" ry="42" fill="url(#art-rubber)"></ellipse>
+<ellipse cx="81" cy="253" rx="20.160000000000004" ry="23.520000000000003" fill="#15181d"></ellipse>
+<ellipse cx="80" cy="252" rx="18" ry="21" fill="url(#art-hub)"></ellipse>
+<path d="M76 130Q134 108 146 158Q152 206 184 226Q160 252 130 236Q104 214 78 204Z" fill="url(#art-body)"></path>
+<path d="M128 128Q140 134 146 158Q152 206 184 226Q172 240 156 240Q128 206 128 128Z" fill="#d98c00" opacity="0.4"></path>
+<path d="M92 142Q86 168 90 192" fill="none" stroke="#fff6b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M34 240Q34 188 84 184Q132 186 138 236Q128 246 118 236Q108 210 82 210Q56 212 50 240Q38 250 34 240Z" fill="url(#art-deck)"></path>
+<path d="M54 212Q66 198 86 197" fill="none" stroke="#ffc4a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<rect x="74" y="214" width="18" height="46" rx="9" fill="url(#art-fork)"></rect>
+<path d="M72 54L34 14" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="34" cy="16" r="20" fill="#101216"></circle>
+<circle cx="34" cy="14" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="34" cy="14" r="13" fill="url(#art-glass)"></circle>
+<path d="M28 11q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M136 54L176 12" fill="none" stroke="#23262d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="176" cy="14" r="20" fill="#101216"></circle>
+<circle cx="176" cy="12" r="20" fill="url(#art-rubber)"></circle>
+<circle cx="176" cy="12" r="13" fill="url(#art-glass)"></circle>
+<path d="M170 9q3 -6 8 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(24 96) rotate(8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(186 92) rotate(-8)">
+<rect x="-32" y="-15" width="64" height="34" rx="17" fill="#15171c"></rect>
+<rect x="-32" y="-15" width="64" height="29" rx="15" fill="url(#art-rubber)"></rect>
+<path d="M-16 -7H12" fill="none" stroke="#8d96a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g transform="translate(104 92) scale(1.02)">
+<circle cy="4" r="56" fill="#b87300"></circle>
+<circle r="56" fill="url(#art-body)"></circle>
+<circle r="45" fill="#23262d"></circle>
+<circle r="42" fill="url(#art-face)"></circle>
+<path d="M-36 -34Q-22 -50 2 -51" fill="none" stroke="#fffbdc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<g transform="translate(0 -5) scale(.82)">
+<ellipse cx="-22" cy="0" rx="16" ry="18" fill="#fff"></ellipse>
+<ellipse cx="-22" cy="5" rx="8" ry="9" fill="#15171c"></ellipse>
+<ellipse cx="-19" cy="2" rx="3" ry="3" fill="#fff"></ellipse>
+<path d="M-36 -18L-10 -27" fill="none" stroke="#15171c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="-31" cy="25" rx="5" ry="8" fill="#6cc7f5" class="tear"></ellipse>
+<ellipse cx="22" cy="0" rx="16" ry="18" fill="#fff"></ellipse>
+<ellipse cx="22" cy="5" rx="8" ry="9" fill="#15171c"></ellipse>
+<ellipse cx="25" cy="2" rx="3" ry="3" fill="#fff"></ellipse>
+<path d="M36 -18L10 -27" fill="none" stroke="#15171c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+<ellipse cx="31" cy="25" rx="5" ry="8" fill="#6cc7f5" class="tear"></ellipse>
+<path d="M-12 38Q0 28 12 38" fill="none" stroke="#15171c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g></g></g>
+</symbol>
+</svg>
+<header class="top"><div class="wrap"><h1>아주길막 전체 화면</h1><p>화면과 상태 27개입니다. 1~6은 지금 앱의 모습이고, 7은 아직 쓰지 않는 화면입니다. 고치고 싶은 곳은 "2-3 대수 버튼"처럼 번호로 말해 주세요. 버튼은 눌리지 않고, 지도와 사진은 예시 그림입니다.</p></div></header>
+<nav class="jump" aria-label="화면 묶음"><div class="wrap"><a href="#start">1 시작</a><a href="#report">2 제보</a><a href="#send">3 보내기</a><a href="#trouble">4 빠뜨렸거나 막혔을 때</a><a href="#camera">5 카메라가 안 될 때</a><a href="#operator">6 운영자</a><a href="#next">7 두 번째 버전</a></div></nav>
+<main>
+<section class="group" id="start">
+<div class="wrap"><h2>시작</h2><p>링크를 열면 처음 보는 화면</p>
+<div class="frames">
+<!-- 1-1 시작 -->
+<figure>
+<figcaption><b>1-1</b> 시작</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
+        <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
+      </h1>
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">나 여기 서 있어도 되지?</span>
+        <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
+          <span aria-hidden="true" class="gilmak-art block idle">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+            <use href="#gilmak-smug"></use>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+<section class="asphalt flex flex-col items-center px-6 pt-4 pb-7 text-center short:pt-3 short:pb-5">
+  <p class="font-display text-5xl leading-tight text-signal short:text-4xl short:leading-tight">
+    응 안 돼.
+  </p>
+  <p class="mt-1 text-lg font-medium text-paper">
+    교내는 PM 주차 금지예요
+  </p>
+  <p class="text-[15px] text-sidewalk">
+    PM은 전동킥보드와 전기자전거예요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink mt-4 short:mt-3">
+    제보하기
+  </button>
+</section>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 1-2 길막이를 한 번 눌렀을 때 -->
+<figure>
+<figcaption><b>1-2</b> 길막이를 한 번 눌렀을 때<small>누를 때마다 "왜", "뭐", "안 비켜"로 바뀝니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
+        <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
+      </h1>
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">왜</span>
+        <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
+          <span aria-hidden="true" class="gilmak-art block idle hop">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+<section class="asphalt flex flex-col items-center px-6 pt-4 pb-7 text-center short:pt-3 short:pb-5">
+  <p class="font-display text-5xl leading-tight text-signal short:text-4xl short:leading-tight">
+    응 안 돼.
+  </p>
+  <p class="mt-1 text-lg font-medium text-paper">
+    교내는 PM 주차 금지예요
+  </p>
+  <p class="text-[15px] text-sidewalk">
+    PM은 전동킥보드와 전기자전거예요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink mt-4 short:mt-3">
+    제보하기
+  </button>
+</section>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 1-3 세 번 눌렀을 때 -->
+<figure>
+<figcaption><b>1-3</b> 세 번 눌렀을 때</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
+        <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
+      </h1>
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">안 비켜</span>
+        <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
+          <span aria-hidden="true" class="gilmak-art block idle hop">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+            <use href="#gilmak-smug"></use>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+<section class="asphalt flex flex-col items-center px-6 pt-4 pb-7 text-center short:pt-3 short:pb-5">
+  <p class="font-display text-5xl leading-tight text-signal short:text-4xl short:leading-tight">
+    응 안 돼.
+  </p>
+  <p class="mt-1 text-lg font-medium text-paper">
+    교내는 PM 주차 금지예요
+  </p>
+  <p class="text-[15px] text-sidewalk">
+    PM은 전동킥보드와 전기자전거예요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink mt-4 short:mt-3">
+    제보하기
+  </button>
+</section>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="report">
+<div class="wrap"><h2>제보</h2><p>사진, 위치, 대수를 한 화면에서 끝냅니다</p>
+<div class="frames">
+<!-- 2-1 처음 열었을 때 -->
+<figure>
+<figcaption><b>2-1</b> 처음 열었을 때<small>위치를 찾는 동안 길막이가 지도에서 말을 겁니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    위치를 찾고 있어요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-report">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-report">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-report">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 2-2 사진 찍기 -->
+<figure>
+<figcaption><b>2-2</b> 사진 찍기<small>앨범 없이 바로 찍습니다</small></figcaption>
+<div class="phone phone-fixed" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
+        <div class="flex h-full flex-col">
+          <div class="relative min-h-0 flex-1">
+            <img class="demo-photo size-full object-cover" alt="">
+          </div>
+          <div class="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
+            <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink disabled:opacity-50">
+              찍기
+            </button>
+            <button type="button" class="min-h-11 text-lg font-bold text-paper">
+              닫기
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5 ring-4 ring-deck">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">사진 없으면 안 믿을걸?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
+      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    위치를 찾고 있어요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-camera">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-camera">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-camera">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 2-3 다 채웠을 때 -->
+<figure>
+<figcaption><b>2-3</b> 다 채웠을 때<small>2~4대를 고른 모습</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      핀이 틀리면 옮겨 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-count-few">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-count-few" checked="">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-count-few">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+      <div class="flex items-center justify-end gap-3">
+        <span class="bubble bubble-side pop-in">친구 불렀어</span>
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+          <use href="#gilmak-smug"></use>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 2-4 1대를 골랐을 때 -->
+<figure>
+<figcaption><b>2-4</b> 1대를 골랐을 때</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      핀이 틀리면 옮겨 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-count-one" checked="">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-count-one">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-count-one">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+      <div class="flex items-center justify-end gap-3">
+        <span class="bubble bubble-side pop-in">나 혼자야</span>
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+          <use href="#gilmak-sad"></use>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 2-5 5대 이상을 골랐을 때 -->
+<figure>
+<figcaption><b>2-5</b> 5대 이상을 골랐을 때</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      핀이 틀리면 옮겨 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-count-many">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-count-many">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-count-many" checked="">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+      <div class="flex items-center justify-end gap-3">
+        <span class="bubble bubble-side pop-in">우리 정모 중</span>
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+          <use href="#gilmak-what"></use>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="send">
+<div class="wrap"><h2>보내기</h2><p>제보가 나간 뒤</p>
+<div class="frames">
+<!-- 3-1 보내는 중 -->
+<figure>
+<figcaption><b>3-1</b> 보내는 중</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+      <div class="night-sky absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <h1 class="mt-12 px-6 text-center font-display text-4xl text-paper short:mt-6">
+        보내는 중이에요
+      </h1>
+      <div aria-hidden="true" class="flight relative min-h-16 flex-1 overflow-hidden">
+        <svg aria-hidden="true" viewBox="0 0 110 76" class="plane w-28 short:w-20">
+          <path d="M4 34L106 6L62 70L46 46Z" fill="#fff"></path><path d="M106 6L46 46L62 70Z" fill="#c9dcee"></path><path d="M106 6L46 46L44 66L56 58Z" fill="#9db9d3"></path><path d="M4 34L106 6L46 46Z" fill="#fff"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col items-center pb-1">
+        <span class="bubble max-w-full text-pretty text-base">야 뭐 보내? 야 잠깐만</span><span aria-hidden="true" class="gilmak-art block idle">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+          <use href="#gilmak-what"></use>
+        </svg>
+      </span>
+    </div>
+  </div>
+</div>
+<div aria-hidden="true" class="asphalt h-20 short:h-10">
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 3-2 완료 -->
+<figure>
+<figcaption><b>3-2</b> 완료</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="sunburst flex flex-1 flex-col items-center overflow-hidden px-4 pt-10 pb-8 short:pt-5 short:pb-5">
+  <div class="flex flex-1 flex-col items-center justify-center gap-6 short:gap-3">
+    <svg aria-hidden="true" viewBox="0 0 214 92" class="w-56 short:w-44">
+      <path d="M34 8Q8 46 34 84M180 8Q206 46 180 84" fill="none" stroke="#15171c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="74" cy="42" r="9" fill="#15171c"></circle><circle cx="140" cy="42" r="9" fill="#15171c"></circle><path d="M94 68H120" fill="none" stroke="#15171c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><g class="shades"><path d="M44 26H170" fill="none" stroke="#15171c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path><path d="M46 24H101V46Q99 64 76 64Q48 64 46 40ZM113 24H168V40Q166 64 138 64Q115 64 113 46Z" fill="url(#art-lens)"></path><path d="M57 36h13M124 36h13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g>
+    </svg>
+    <h1 class="text-center font-display text-[40px] leading-tight text-balance text-ink short:text-4xl">
+      위치가 기록됐어요
+    </h1>
+  </div>
+  <div class="flex flex-col items-center mt-6">
+    <span class="bubble max-w-full text-pretty text-base">...봤어?</span><span aria-hidden="true" class="gilmak-art block">
+    <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-44 short:w-36">
+      <use href="#gilmak-sad"></use>
+    </svg>
+  </span>
+</div>
+<button type="button" class="mt-4 min-h-12 rounded-full bg-ink px-7 text-lg font-bold text-paper active:translate-y-0.5">
+  처음으로
+</button>
+</div>
+</div></div>
+</figure>
+<!-- 3-3 전송 실패 -->
+<figure>
+<figcaption><b>3-3</b> 전송 실패</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+      <div class="storm-sky absolute inset-0">
+      </div>
+      <div class="rain absolute inset-x-0 -inset-y-16">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        이전
+      </button>
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base">중요한 건 꺾이지 않는 와이파이~</span><span aria-hidden="true" class="gilmak-art block idle">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+          <use href="#gilmak-smug"></use>
+        </svg>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="asphalt flex flex-col px-5 pt-5 pb-7 text-paper short:pt-4 short:pb-5">
+  <h1 class="font-display text-[30px] leading-tight short:text-[26px] short:leading-tight">
+    <span class="inline-block">보내지 못했어요.</span> <span class="inline-block">다시 보내 주세요</span>
+  </h1>
+  <p class="mt-2 font-medium">
+    입력한 내용은 그대로 있어요
+  </p>
+  <ul class="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
+    <li class="flex items-center gap-2 text-lg font-bold">
+      <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span>사진<span class="sr-only">있음</span>
+  </li>
+  <li class="flex items-center gap-2 text-lg font-bold">
+    <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span>위치<span class="sr-only">있음</span>
+</li>
+<li class="flex items-center gap-2 text-lg font-bold">
+  <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5"></path>
+  </svg>
+</span>대수<span class="sr-only">있음</span>
+</li>
+</ul>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+다시 보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 3-4 두 번 넘게 실패했을 때 -->
+<figure>
+<figcaption><b>3-4</b> 두 번 넘게 실패했을 때<small>같은 농담이 반복되지 않게 대사를 숨깁니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+      <div class="storm-sky absolute inset-0">
+      </div>
+      <div class="rain absolute inset-x-0 -inset-y-16">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        이전
+      </button>
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span aria-hidden="true" class="gilmak-art block idle">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+          <use href="#gilmak-smug"></use>
+        </svg>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="asphalt flex flex-col px-5 pt-5 pb-7 text-paper short:pt-4 short:pb-5">
+  <h1 class="font-display text-[30px] leading-tight short:text-[26px] short:leading-tight">
+    <span class="inline-block">보내지 못했어요.</span> <span class="inline-block">다시 보내 주세요</span>
+  </h1>
+  <p class="mt-2 font-medium">
+    입력한 내용은 그대로 있어요
+  </p>
+  <ul class="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
+    <li class="flex items-center gap-2 text-lg font-bold">
+      <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span>사진<span class="sr-only">있음</span>
+  </li>
+  <li class="flex items-center gap-2 text-lg font-bold">
+    <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span>위치<span class="sr-only">있음</span>
+</li>
+<li class="flex items-center gap-2 text-lg font-bold">
+  <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5"></path>
+  </svg>
+</span>대수<span class="sr-only">있음</span>
+</li>
+</ul>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+다시 보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="trouble">
+<div class="wrap"><h2>빠뜨렸거나 막혔을 때</h2><p>제보 화면에서 생기는 문제</p>
+<div class="frames">
+<!-- 4-1 사진 없이 보냄 -->
+<figure>
+<figcaption><b>4-1</b> 사진 없이 보냄</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5 ring-4 ring-deck">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">사진 없으면 안 믿을걸?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
+      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    위치를 찾고 있어요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-no-photo">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-no-photo">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-no-photo">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-2 위치 없이 보냄 -->
+<figure>
+<figcaption><b>4-2</b> 위치 없이 보냄</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
+    <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-no-pin">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-no-pin">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-no-pin">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-3 대수 없이 보냄 -->
+<figure>
+<figcaption><b>4-3</b> 대수 없이 보냄</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      핀이 틀리면 옮겨 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-no-count">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-no-count">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-no-count">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+    </div>
+    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
+      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>몇 대인지 골라 주세요
+    </p>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-4 30초 안에 또 보냄 -->
+<figure>
+<figcaption><b>4-4</b> 30초 안에 또 보냄</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="card overflow-hidden">
+          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
+        </div>
+        <div class="flex items-end justify-between gap-3">
+          <div class="flex flex-col items-center">
+            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+              <use href="#gilmak-what"></use>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+          다시 찍기
+        </button>
+      </div>
+    </div>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      핀이 틀리면 옮겨 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-too-soon">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-too-soon" checked="">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-too-soon">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+      <div class="flex items-center justify-end gap-3">
+        <span class="bubble bubble-side pop-in">친구 불렀어</span>
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+          <use href="#gilmak-smug"></use>
+        </svg>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
+    <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>방금 보냈어요. 잠시 뒤에 다시 보내 주세요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-5 지도를 못 불러옴 -->
+<figure>
+<figcaption><b>4-5</b> 지도를 못 불러옴</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="img" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink" aria-hidden="true">
+      </div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <p role="alert" class="text-lg font-bold text-balance text-ink">
+          지도를 불러오지 못했어요. 다시 시도해 주세요
+        </p>
+        <button type="button" class="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold">
+          다시 시도
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-map-fail">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-map-fail">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-map-fail">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-6 지도는 안 되지만 위치는 찾음 -->
+<figure>
+<figcaption><b>4-6</b> 지도는 안 되지만 위치는 찾음</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="img" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink" aria-hidden="true">
+      </div>
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <p role="alert" class="text-lg font-bold text-balance text-ink">
+          지도를 불러오지 못했어요. 다시 시도해 주세요
+        </p>
+        <button type="button" class="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold">
+          다시 시도
+        </button>
+      </div>
+    </div>
+    <p role="status" class="leading-relaxed font-medium text-ink">
+      찾은 위치로 보낼 수 있어요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-3">
+        <h2 class="font-display text-[26px] leading-tight text-ink">
+          몇 대 있어요?
+        </h2>
+      </legend>
+      <div class="card grid grid-cols-3 overflow-hidden">
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="one" name="count-map-fail-pin">
+          1대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="few" name="count-map-fail-pin">
+          2~4대
+        </label>
+        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+          <input class="sr-only" type="radio" value="many" name="count-map-fail-pin">
+          5대 이상
+        </label>
+      </div>
+    </fieldset>
+    <div aria-live="polite" class="overflow-x-clip">
+    </div>
+  </section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+  <p class="text-[15px] leading-relaxed text-ink">
+    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    보내기
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-7 카카오톡 안에서 위치를 못 찾음 -->
+<figure>
+<figcaption><b>4-7</b> 카카오톡 안에서 위치를 못 찾음<small>다른 브라우저로 여는 버튼이 나옵니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+  <div class="flex flex-col gap-2">
+    <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+      다른 브라우저로 열기
+    </a>
+    <p class="text-center text-sm leading-relaxed">
+      안 열리면 카카오톡 메뉴에서 다른 브라우저로 열어 주세요
+    </p>
+  </div>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-in-kakao">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-in-kakao">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-in-kakao">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="camera">
+<div class="wrap"><h2>카메라가 안 될 때</h2><p>사진 찍기를 누른 뒤</p>
+<div class="frames">
+<!-- 5-1 카메라를 켜는 중 -->
+<figure>
+<figcaption><b>5-1</b> 카메라를 켜는 중</figcaption>
+<div class="phone phone-fixed" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
+        <div class="flex h-full flex-col">
+          <div class="relative min-h-0 flex-1">
+            <div class="spotlight absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 text-center">
+              <svg aria-hidden="true" viewBox="0 0 348 348" class="w-44 short:w-32">
+                <use href="#gilmak-what"></use>
+              </svg>
+              <p role="status" class="text-lg font-bold text-balance whitespace-pre-line">
+                카메라를 켜고 있어요
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
+            <button type="button" disabled="" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink disabled:opacity-50">
+              찍기
+            </button>
+            <button type="button" class="min-h-11 text-lg font-bold text-paper">
+              닫기
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-camera-wait">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-camera-wait">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-camera-wait">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 5-2 권한을 거부함 -->
+<figure>
+<figcaption><b>5-2</b> 권한을 거부함</figcaption>
+<div class="phone phone-fixed" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
+        <div class="flex h-full flex-col">
+          <div class="relative min-h-0 flex-1">
+            <div class="spotlight absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 text-center">
+              <svg aria-hidden="true" viewBox="0 0 348 348" class="w-44 short:w-32">
+                <use href="#gilmak-sad"></use>
+              </svg>
+              <p role="status" class="text-lg font-bold text-balance whitespace-pre-line">
+                카메라 권한이 필요해요.
+                브라우저 설정에서 카메라를 허용해 주세요
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
+            <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+              다시 시도
+            </button>
+            <button type="button" class="min-h-11 text-lg font-bold text-paper">
+              닫기
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-camera-denied">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-camera-denied">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-camera-denied">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 5-3 카메라를 못 엶 -->
+<figure>
+<figcaption><b>5-3</b> 카메라를 못 엶<small>카카오톡 안에서 본 모습</small></figcaption>
+<div class="phone phone-fixed" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
+        <div class="flex h-full flex-col">
+          <div class="relative min-h-0 flex-1">
+            <div class="spotlight absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 text-center">
+              <svg aria-hidden="true" viewBox="0 0 348 348" class="w-44 short:w-32">
+                <use href="#gilmak-sad"></use>
+              </svg>
+              <p role="status" class="text-lg font-bold text-balance whitespace-pre-line">
+                카메라를 열 수 없어요.
+                다른 브라우저로 열어 주세요
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
+            <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+              다시 시도
+            </button>
+            <div class="flex flex-col gap-2 pt-2">
+              <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+                다른 브라우저로 열기
+              </a>
+              <p class="text-center text-sm leading-relaxed">
+                안 열리면 카카오톡 메뉴에서 다른 브라우저로 열어 주세요
+              </p>
+            </div>
+            <button type="button" class="min-h-11 text-lg font-bold text-paper">
+              닫기
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+  <div class="flex flex-col gap-2">
+    <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+      다른 브라우저로 열기
+    </a>
+    <p class="text-center text-sm leading-relaxed">
+      안 열리면 카카오톡 메뉴에서 다른 브라우저로 열어 주세요
+    </p>
+  </div>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-camera-fail">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-camera-fail">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-camera-fail">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="operator">
+<div class="wrap"><h2>운영자</h2><p>카카오톡 메시지의 "지도 보기"로 엽니다</p>
+<div class="frames">
+<!-- 6-1 제보 위치 -->
+<figure>
+<figcaption><b>6-1</b> 제보 위치</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="day-page flex flex-1 flex-col">
+  <div class="flex flex-col gap-5 px-4 pt-8 pb-6">
+    <h1 class="font-display text-4xl text-ink">
+      제보 위치
+    </h1>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="img" aria-label="제보 위치가 찍힌 지도" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+    <a class="toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none">
+      카카오맵에서 열기
+    </a>
+  </div>
+  <div class="relative isolate mt-auto flex aspect-[32/25] flex-col items-center justify-end overflow-hidden pt-6 pb-1">
+    <div aria-hidden="true" class="campus absolute inset-0 -z-10">
+    </div>
+    <div class="flex flex-col items-center">
+      <span class="bubble max-w-full text-pretty text-base">또 나야</span><span aria-hidden="true" class="gilmak-art block">
+      <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-44 short:w-36">
+        <use href="#gilmak-smug"></use>
+      </svg>
+    </span>
+  </div>
+</div>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 6-2 링크가 잘못됐을 때 -->
+<figure>
+<figcaption><b>6-2</b> 링크가 잘못됐을 때</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="day-page flex flex-1 flex-col">
+  <div class="flex flex-col gap-5 px-4 pt-8 pb-6">
+    <h1 class="font-display text-4xl text-ink">
+      제보 위치
+    </h1>
+    <div role="alert" class="card px-5 py-5 text-ink">
+      <p class="text-lg font-bold">
+        제보 내용을 불러오지 못했어요
+      </p>
+      <p class="mt-1">
+        카카오톡 메시지에서 "지도 보기"를 다시 눌러 주세요
+      </p>
+    </div>
+  </div>
+  <div class="relative isolate mt-auto flex aspect-[32/25] flex-col items-center justify-end overflow-hidden pt-6 pb-1">
+    <div aria-hidden="true" class="campus absolute inset-0 -z-10">
+    </div>
+    <div class="flex flex-col items-center">
+      <span aria-hidden="true" class="gilmak-art block">
+      <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-44 short:w-36">
+        <use href="#gilmak-sad"></use>
+      </svg>
+    </span>
+  </div>
+</div>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+</div></div></section>
+
+<section class="group" id="next">
+<div class="wrap"><h2>두 번째 버전</h2><p>아직 쓰지 않는 화면</p>
+<div class="frames">
+<!-- 7-1 이미 제보된 곳 -->
+<figure>
+<figcaption><b>7-1</b> 이미 제보된 곳<small>새로 그린 제안입니다. 문구도 정하지 않았습니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">나 벌써 소문났어?</span>
+        <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
+          <span aria-hidden="true" class="gilmak-art block idle">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+            <use href="#gilmak-smug"></use>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+<section class="asphalt flex flex-col items-center px-6 pt-4 pb-7 text-center short:pt-3 short:pb-5">
+  <p class="font-display text-4xl leading-tight text-signal short:text-3xl short:leading-tight">
+    이미 제보된 곳이에요
+  </p>
+  <p class="mt-1 text-lg font-medium text-paper">
+    같은 곳의 제보가 남아 있어요
+  </p>
+  <p class="text-[15px] text-sidewalk">
+    PM이 더 늘었다면 대수를 바꿔 다시 보내 주세요
+  </p>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink mt-4 short:mt-3">
+    처음으로
+  </button>
+</section>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 7-2 총무팀에 전달 -->
+<figure>
+<figcaption><b>7-2</b> 총무팀에 전달<small>예시 값이 들어 있습니다</small></figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col gap-6 day-page px-4 pt-8 pb-10">
+  <header class="flex flex-col gap-2">
+    <h1 class="font-display text-4xl text-ink">
+      전달할 제보
+    </h1>
+    <p class="flex items-center gap-2 text-ink">
+      <svg aria-hidden="true" viewBox="0 0 348 348" class="w-12">
+        <use href="#gilmak-what"></use>
+      </svg>
+      <span class="font-medium">또 나야</span>
+    </p>
+  </header>
+  <div class="scroll-mt-4">
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="img" aria-label="제보 위치가 찍힌 지도" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+        <img class="demo-map" alt="">
+        <img class="demo-pin" alt="">
+      </div>
+      <div class="absolute top-2 left-2 flex flex-col gap-2">
+        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          +
+        </button>
+        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+          −
+        </button>
+      </div>
+    </div>
+  </div>
+  <dl class="flex flex-col divide-y-2 divide-sidewalk card">
+    <div class="flex min-h-14 items-center justify-between gap-4 px-5">
+      <dt class="font-medium">장소</dt><dd>
+      <a class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">
+        지도에서 보기
+      </a>
+    </dd>
+  </div>
+  <div class="flex min-h-14 items-center justify-between gap-4 px-5">
+    <dt class="font-medium">대수</dt><dd class="font-bold">2~4대</dd>
+  </div>
+  <div class="flex min-h-14 items-center justify-between gap-4 px-5">
+    <dt class="font-medium">제보 시간</dt><dd class="font-bold">12월 28일 12:10</dd>
+  </div>
+</dl>
+<div class="flex flex-col gap-3">
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-ink text-2xl">
+    카카오톡으로 보내기
+  </button>
+  <p class="text-center leading-relaxed text-ink">
+    사진은 총무팀에 보내지 않아요
+  </p>
+</div>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 7-3 전달할 내용을 못 불러옴 -->
+<figure>
+<figcaption><b>7-3</b> 전달할 내용을 못 불러옴</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col gap-6 day-page px-4 pt-8 pb-10">
+  <header class="flex flex-col gap-2">
+    <h1 class="font-display text-4xl text-ink">
+      전달할 제보
+    </h1>
+    <p class="flex items-center gap-2 text-ink">
+      <svg aria-hidden="true" viewBox="0 0 348 348" class="w-12">
+        <use href="#gilmak-what"></use>
+      </svg>
+      <span class="font-medium">또 나야</span>
+    </p>
+  </header>
+  <p role="alert" class="card px-5 py-6 text-lg font-bold text-ink">
+    제보 내용을 불러오지 못했어요
+  </p>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+</div></div></section>
+</main>
+<script>
+// 화면 밖의 움직임은 멈춰 두고, 보일 때 처음부터 움직인다.
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('rest',!e.isIntersecting)));document.querySelectorAll('.phone').forEach(p=>io.observe(p))}
+</script>
+</body></html>

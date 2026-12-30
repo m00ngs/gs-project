@@ -13,20 +13,13 @@ import { Moped } from '../Moped'
 import { BackButton } from '../BackButton'
 import { CameraCapture } from '../CameraCapture'
 import { CampusMap } from '../CampusMap'
+import { Notice } from '../Notice'
 import { OpenInBrowser } from '../OpenInBrowser'
 import { BigButton } from '../scene'
 
 type Field = 'photo' | 'pin' | 'count'
 
 const COUNTS: Count[] = ['one', 'few', 'many']
-
-function Notice({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <p id={id} role="alert" className="rounded-xl bg-signal px-4 py-2.5 font-bold text-ink">
-      {children}
-    </p>
-  )
-}
 
 function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -41,6 +34,7 @@ export function ReportScreen() {
   const [error, setError] = useState<Field | null>(null)
   const [cameraOpen, setCameraOpen] = useState(false)
   const [tooSoon, setTooSoon] = useState(false)
+  const [mapFailed, setMapFailed] = useState(false)
   useEffect(() => locate(), [locate])
 
   const sections = {
@@ -116,7 +110,7 @@ export function ReportScreen() {
               aria-describedby="photo-hint"
               className={cn(
                 'viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5',
-                shownError === 'photo' && 'ring-4 ring-signal',
+                shownError === 'photo' && 'ring-4 ring-deck',
               )}
             >
               <Gilmak face={FACES.report} line={photoLine} size="sm" />
@@ -137,6 +131,7 @@ export function ReportScreen() {
           <CampusMap
             pin={pin}
             onPick={setPin}
+            onFailedChange={setMapFailed}
             label={pin ? '지도에서 핀 옮기기' : '지도에서 PM이 있는 곳 고르기'}
           >
             {searching ? (
@@ -146,7 +141,14 @@ export function ReportScreen() {
             ) : null}
           </CampusMap>
           {shownError === 'pin' ? (
-            <Notice id="pin-error">지도에서 PM이 있는 곳을 눌러 주세요</Notice>
+            <Notice id="pin-error">
+              {mapFailed ? '지도를 다시 불러온 뒤 위치를 골라 주세요' : '지도에서 PM이 있는 곳을 눌러 주세요'}
+            </Notice>
+          ) : mapFailed ? (
+            // 지도가 없으면 "지도에서 눌러 주세요"를 따를 수 없다. 핀을 이미 찾았으면 그대로 보낼 수 있다고 알린다.
+            <p role="status" className="leading-relaxed font-medium text-ink">
+              {pin ? '찾은 위치로 보낼 수 있어요' : ''}
+            </p>
           ) : (
             <p role="status" className="leading-relaxed font-medium text-ink">
               {pin

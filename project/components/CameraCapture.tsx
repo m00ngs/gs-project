@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { takePhoto } from '@/lib/photo'
+import { Moped } from './Moped'
 import { OpenInBrowser } from './OpenInBrowser'
 import { BigButton } from './scene'
 
@@ -9,8 +10,8 @@ type Status = 'starting' | 'ready' | 'denied' | 'unavailable'
 
 const MESSAGES: Record<Exclude<Status, 'ready'>, string> = {
   starting: '카메라를 켜고 있어요',
-  denied: '카메라 권한이 필요해요. 브라우저 설정에서 카메라를 허용해 주세요',
-  unavailable: '카메라를 열 수 없어요. 다른 브라우저로 열어 주세요',
+  denied: '카메라 권한이 필요해요.\n브라우저 설정에서 카메라를 허용해 주세요',
+  unavailable: '카메라를 열 수 없어요.\n다른 브라우저로 열어 주세요',
 }
 
 /** 앨범 사진을 올릴 수 없도록 파일 선택 없이 카메라 화면에서 바로 찍는다. */
@@ -90,9 +91,12 @@ export function CameraCapture({ onCapture, onClose }: { onCapture: (photo: File)
         <div className="relative min-h-0 flex-1">
           <video ref={video} playsInline muted aria-hidden="true" className="size-full object-contain" />
           {status !== 'ready' ? (
-            <p role="status" className="absolute inset-0 flex items-center justify-center px-8 text-center text-lg font-bold">
-              {MESSAGES[status]}
-            </p>
+            <div className="spotlight absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 text-center">
+              <Moped face={status === 'starting' ? 'what' : 'sad'} className="w-44 short:w-32" />
+              <p role="status" className="text-lg font-bold text-balance whitespace-pre-line">
+                {MESSAGES[status]}
+              </p>
+            </div>
           ) : null}
         </div>
         <div className="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">

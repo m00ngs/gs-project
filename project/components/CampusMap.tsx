@@ -9,6 +9,7 @@ import { type KakaoMap, type KakaoMaps, type KakaoMarker, loadKakaoMaps } from '
 type CampusMapProps = {
   pin: Pin | null
   onPick?: (pin: Pin) => void
+  onFailedChange?: (failed: boolean) => void
   label: string
   className?: string
   children?: React.ReactNode
@@ -30,7 +31,7 @@ type View = { maps: KakaoMaps; map: KakaoMap; marker: KakaoMarker }
 const zoomButton =
   'card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink'
 
-export function CampusMap({ pin, onPick, label, className, children }: CampusMapProps) {
+export function CampusMap({ pin, onPick, onFailedChange, label, className, children }: CampusMapProps) {
   const container = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View | null>(null)
   const [failed, setFailed] = useState(false)
@@ -43,6 +44,8 @@ export function CampusMap({ pin, onPick, label, className, children }: CampusMap
   useEffect(() => {
     onPickRef.current = onPick
   })
+
+  useEffect(() => onFailedChange?.(failed), [failed, onFailedChange])
 
   const pick = (next: Pin) => {
     pickedHere.current = next
@@ -149,7 +152,7 @@ export function CampusMap({ pin, onPick, label, className, children }: CampusMap
       ) : null}
       {failed ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-          <p role="alert" className="text-lg font-bold text-ink">
+          <p role="alert" className="text-lg font-bold text-balance text-ink">
             지도를 불러오지 못했어요. 다시 시도해 주세요
           </p>
           <button

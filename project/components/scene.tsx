@@ -34,6 +34,16 @@ export function Stage({ tone = 'day', className, children }: { tone?: Tone; clas
   )
 }
 
+/** 내용이 짧은 화면의 아래를 채우는 광장. 하늘은 화면의 바탕을 그대로 쓴다. */
+export function Plaza({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate mt-auto flex aspect-[32/25] flex-col items-center justify-end overflow-hidden pt-6 pb-1">
+      <div aria-hidden="true" className="campus absolute inset-0 -z-10" />
+      {children}
+    </div>
+  )
+}
+
 const TITLE = [...'아주길막']
 
 /** 앱 이름. 글자를 하나씩 기울이므로 화면 낭독기에는 이어진 글자를 따로 준다. */
