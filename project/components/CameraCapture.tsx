@@ -95,7 +95,7 @@ export function CameraCapture({ onCapture, onClose }: { onCapture: (photo: File)
             </p>
           ) : null}
         </div>
-        <div className="flex flex-col gap-4 bg-road px-4 pt-4 pb-8">
+        <div className="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
           {status === 'denied' || status === 'unavailable' ? (
             <>
               <BigButton onClick={retry}>다시 시도</BigButton>

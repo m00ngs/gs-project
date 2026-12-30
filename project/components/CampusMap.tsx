@@ -28,7 +28,7 @@ const PIN_SVG =
 type View = { maps: KakaoMaps; map: KakaoMap; marker: KakaoMarker }
 
 const zoomButton =
-  'flex size-11 items-center justify-center rounded-lg border-[3px] border-ink bg-paper text-2xl leading-none font-bold text-ink'
+  'card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink'
 
 export function CampusMap({ pin, onPick, label, className, children }: CampusMapProps) {
   const container = useRef<HTMLDivElement>(null)
@@ -127,7 +127,7 @@ export function CampusMap({ pin, onPick, label, className, children }: CampusMap
   const interactive = editable && !failed
 
   return (
-    <div className={cn('relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-[3px] border-ink bg-paper', className)}>
+    <div className={cn('card relative aspect-[4/3] w-full overflow-hidden', className)}>
       <div
         ref={container}
         role={interactive ? 'application' : 'img'}
@@ -158,7 +158,7 @@ export function CampusMap({ pin, onPick, label, className, children }: CampusMap
               setFailed(false)
               setAttempt((n) => n + 1)
             }}
-            className="min-h-14 rounded-xl border-[3px] border-ink bg-signal px-5 text-lg font-bold"
+            className="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold"
           >
             다시 시도
           </button>

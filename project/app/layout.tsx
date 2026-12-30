@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Black_Han_Sans, IBM_Plex_Mono, IBM_Plex_Sans_KR } from 'next/font/google'
+import { Do_Hyeon, IBM_Plex_Sans_KR, Jua } from 'next/font/google'
 import { AppShell } from '@/components/AppShell'
 import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { AppStateProvider } from '@/lib/app-state'
 import './globals.css'
 
-const blackHan = Black_Han_Sans({
+/** 제목과 큰 버튼 */
+const doHyeon = Do_Hyeon({
   weight: '400',
   subsets: ['latin'],
-  variable: '--font-black-han',
+  variable: '--font-do-hyeon',
   display: 'swap',
 })
 const plexKr = IBM_Plex_Sans_KR({
@@ -17,10 +18,11 @@ const plexKr = IBM_Plex_Sans_KR({
   variable: '--font-plex-kr',
   display: 'swap',
 })
-const plexMono = IBM_Plex_Mono({
-  weight: ['400', '600'],
+/** 시작 화면의 앱 이름 */
+const logoFont = Jua({
+  weight: '400',
   subsets: ['latin'],
-  variable: '--font-plex-mono',
+  variable: '--font-logo',
   display: 'swap',
 })
 
@@ -45,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`bg-ink ${blackHan.variable} ${plexKr.variable} ${plexMono.variable}`}
+      className={`bg-ink ${doHyeon.variable} ${plexKr.variable} ${logoFont.variable}`}
     >
       <body className="antialiased">
         <AppStateProvider>

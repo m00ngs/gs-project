@@ -5,42 +5,51 @@ export function BigButton({ className, ...props }: React.ButtonHTMLAttributes<HT
     <button
       type="button"
       {...props}
-      className={cn(
-        'flex min-h-[72px] w-full items-center justify-center rounded-2xl border-[3px] border-ink bg-signal px-6 font-display text-3xl text-ink shadow-[0_6px_0_var(--ink)] transition-[transform,box-shadow] active:translate-y-1.5 active:shadow-[0_0_0_var(--ink)]',
-        className,
-      )}
+      className={cn('toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink', className)}
     />
   )
 }
 
-export function Clouds() {
+type Tone = 'day' | 'night' | 'storm'
+
+/** 길막이가 서 있는 캠퍼스. 남는 높이를 모두 쓰고, 안의 길막이는 이 크기에 맞춰진다. */
+export function Stage({ tone = 'day', className, children }: { tone?: Tone; className?: string; children: React.ReactNode }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <div className="absolute top-[18%] left-[-6%] h-9 w-32 rounded-full bg-paper" />
-      <div className="absolute top-[12%] left-[8%] h-12 w-16 rounded-full bg-paper" />
-      <div className="absolute top-[34%] right-[-4%] h-8 w-28 rounded-full bg-paper" />
-      <div className="absolute top-[28%] right-[6%] h-11 w-14 rounded-full bg-paper" />
+    <div className={cn('day-sky relative isolate min-h-[300px] flex-1 overflow-hidden', className)}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="cloud cloud-1" />
+        <div className="cloud cloud-2" />
+        <div className="campus absolute inset-0" />
+        {tone === 'night' ? <div className="night-sky absolute inset-0" /> : null}
+        {tone === 'storm' ? (
+          <>
+            <div className="storm-sky absolute inset-0" />
+            <div className="rain absolute inset-x-0 -inset-y-16" />
+          </>
+        ) : null}
+      </div>
+      {/* 크기 기준(cqh)은 높이가 정해진 칸에서만 계산되므로 absolute로 채운 칸을 따로 둔다. */}
+      <div className="stage absolute inset-0 flex flex-col">{children}</div>
     </div>
   )
 }
 
-export function Skyline({ tone = 'day', className }: { tone?: 'day' | 'night' | 'rain'; className?: string }) {
-  const block =
-    tone === 'day'
-      ? 'windows-grid border-ink'
-      : tone === 'night'
-        ? 'border-ink bg-road'
-        : 'border-ink bg-sidewalk'
-  return (
-    <div aria-hidden="true" className={cn('pointer-events-none flex h-28 items-end gap-2 px-3', className)}>
-      <div className={cn('h-[70%] flex-[3] rounded-t-md border-[3px] border-b-0', block)} />
-      <div className={cn('h-full flex-[2] rounded-t-md border-[3px] border-b-0', block)} />
-      <div className={cn('h-[48%] flex-[4] rounded-t-md border-[3px] border-b-0', block)} />
-      <div className={cn('h-[84%] flex-[2] rounded-t-md border-[3px] border-b-0', block)} />
-    </div>
-  )
-}
+const TITLE = [...'아주길막']
 
-export function Curb() {
-  return <div aria-hidden="true" className="h-2 bg-ink" />
+/** 앱 이름. 글자를 하나씩 기울이므로 화면 낭독기에는 이어진 글자를 따로 준다. */
+export function Logo({ className }: { className?: string }) {
+  const layer = (kind: string) => (
+    <span aria-hidden="true" className={cn('logo-layer', kind)}>
+      {TITLE.map((letter) => (
+        <span key={letter}>{letter}</span>
+      ))}
+    </span>
+  )
+  return (
+    <h1 tabIndex={-1} className={cn('logo', className)}>
+      <span className="sr-only">아주길막</span>
+      {layer('logo-edge')}
+      {layer('logo-fill')}
+    </h1>
+  )
 }

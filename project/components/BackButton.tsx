@@ -7,7 +7,7 @@ export function BackButton({ onClick, className }: { onClick: () => void; classN
       type="button"
       onClick={onClick}
       className={cn(
-        'flex min-h-11 items-center gap-1 rounded-xl border-[3px] border-ink bg-paper pr-4 pl-2 font-bold text-ink',
+        'card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5',
         className,
       )}
     >

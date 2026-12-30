@@ -1,55 +1,54 @@
+'use client'
+
+import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { DECK_LINES, type Face, gilmakArt } from '@/lib/ascii'
+import type { Face } from '@/lib/faces'
+import { Moped } from './Moped'
 
 type GilmakProps = {
   face: Face
   line?: string
-  size?: 'sm' | 'md' | 'lg'
-  tone?: 'ink' | 'light'
+  /** stage는 장면(Stage)의 크기에 맞춰 커지고 작아진다. */
+  size?: 'sm' | 'md' | 'stage'
   onPress?: () => void
   pressLabel?: string
   className?: string
 }
 
-const SIZE = {
-  sm: 'text-[11px] leading-[1.15]',
-  md: 'text-[15px] leading-[1.15]',
-  lg: 'text-[21px] leading-[1.12] short:text-[15px] short:leading-[1.15]',
-}
+const SIZE = { sm: 'w-24', md: 'w-44 short:w-36', stage: 'gilmak-stage' }
 
-const BUBBLE_SIZE = {
-  sm: 'text-sm',
-  md: 'text-base',
-  lg: 'text-lg',
-}
-
-export function Gilmak({ face, line, size = 'md', tone = 'ink', onPress, pressLabel, className }: GilmakProps) {
+export function Gilmak({ face, line, size = 'md', onPress, pressLabel, className }: GilmakProps) {
+  const [presses, setPresses] = useState(0)
+  // key가 바뀌면 튀어 오르는 동작이 처음부터 다시 나온다.
   const art = (
-    <div
+    <span
+      key={presses}
       aria-hidden="true"
-      className={cn('ascii font-semibold', SIZE[size], tone === 'light' ? 'text-paper' : 'text-ink')}
+      className={cn('gilmak-art block', size === 'stage' && 'idle', presses > 0 && 'hop')}
     >
-      {gilmakArt(face).map((row, i) => (
-        <div key={i} className={DECK_LINES.has(i) ? 'text-deck' : undefined}>
-          {row}
-        </div>
-      ))}
-    </div>
+      <Moped face={face} className={cn('block h-auto', SIZE[size])} />
+    </span>
   )
 
   return (
-    <div className={cn('flex flex-col items-center gap-4', className)}>
+    <div className={cn('flex flex-col items-center', className)}>
       {line ? (
-        <p className={cn('bubble max-w-full text-pretty', BUBBLE_SIZE[size])} aria-live={onPress ? 'polite' : undefined}>
+        <span
+          className={cn('bubble max-w-full text-pretty', size === 'sm' ? 'text-sm' : 'text-base')}
+          aria-live={onPress ? 'polite' : undefined}
+        >
           {line}
-        </p>
+        </span>
       ) : null}
       {onPress ? (
         <button
           type="button"
-          onClick={onPress}
+          onClick={() => {
+            setPresses((n) => n + 1)
+            onPress()
+          }}
           aria-label={pressLabel}
-          className="min-h-11 min-w-11 cursor-pointer rounded-xl transition-transform active:scale-95"
+          className="min-h-11 min-w-11 cursor-pointer rounded-3xl"
         >
           {art}
         </button>

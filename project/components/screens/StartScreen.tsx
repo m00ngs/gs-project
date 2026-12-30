@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { FACES } from '@/lib/ascii'
+import { FACES } from '@/lib/faces'
 import { LINES } from '@/lib/lines'
 import { useAppState } from '@/lib/app-state'
 import { Gilmak } from '../Gilmak'
-import { BigButton, Clouds, Curb, Skyline } from '../scene'
+import { BigButton, Logo, Stage } from '../scene'
 
 export function StartScreen() {
   const { goTo } = useAppState()
@@ -13,33 +13,25 @@ export function StartScreen() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <section className="relative flex flex-1 flex-col justify-between bg-sky pt-6 short:pt-4">
-        <Clouds />
-        <h1 tabIndex={-1} className="relative px-6 text-center font-display text-5xl text-ink short:text-4xl">아주길막</h1>
-        <Skyline className="relative mt-4 h-20 short:mt-2 short:h-12 tiny:h-8" />
-      </section>
-
-      <section className="flex justify-center bg-sidewalk px-4 pt-4 pb-3 short:pt-3 short:pb-2">
+      <Stage>
+        <Logo className="mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl" />
         <Gilmak
-          face={FACES.start}
+          face={FACES.start[lineIndex]}
           line={LINES.start[lineIndex]}
-          size="lg"
+          size="stage"
           onPress={() => setLineIndex((i) => (i + 1) % LINES.start.length)}
           pressLabel="길막이 누르기"
+          className="mt-auto pb-1"
         />
-      </section>
-      <Curb />
+      </Stage>
 
-      <section className="flex flex-col gap-4 bg-road px-5 pt-5 pb-6 short:gap-3 short:pt-4 short:pb-4">
-        <div aria-hidden="true" className="lane-dashes h-1.5 w-full" />
-        <div className="flex flex-col items-center gap-1 text-center">
-          <p className="font-display text-5xl text-signal short:text-4xl">응 안 돼.</p>
-          <p className="text-lg font-medium text-sidewalk">교내는 PM 주차 금지예요</p>
-        </div>
-        <BigButton onClick={() => goTo('report')} className="min-h-20 text-4xl short:min-h-16 short:text-3xl">
+      <section className="asphalt flex flex-col items-center px-6 pt-4 pb-7 text-center short:pt-3 short:pb-5">
+        <p className="font-display text-5xl leading-tight text-signal short:text-4xl short:leading-tight">응 안 돼.</p>
+        <p className="mt-1 text-lg font-medium text-paper">교내는 PM 주차 금지예요</p>
+        <p className="text-[15px] text-sidewalk">PM은 전동킥보드와 전기자전거예요</p>
+        <BigButton onClick={() => goTo('report')} className="mt-4 short:mt-3">
           제보하기
         </BigButton>
-        <p className="text-center text-sm whitespace-pre text-sidewalk">{'설치 X  로그인 X  사진 1장 O'}</p>
       </section>
     </div>
   )

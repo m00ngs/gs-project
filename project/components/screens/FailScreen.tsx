@@ -2,12 +2,12 @@
 
 import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { FACES } from '@/lib/ascii'
+import { FACES } from '@/lib/faces'
 import { LINES } from '@/lib/lines'
 import { useAppState } from '@/lib/app-state'
 import { BackButton } from '../BackButton'
 import { Gilmak } from '../Gilmak'
-import { BigButton, Curb, Skyline } from '../scene'
+import { BigButton, Stage } from '../scene'
 
 export function FailScreen() {
   const { photoUrl, pin, count, failCount, send, goTo } = useAppState()
@@ -18,42 +18,39 @@ export function FailScreen() {
   ]
 
   return (
-    <div className="flex flex-1 flex-col bg-storm">
-      <div className="rain flex flex-1 flex-col justify-end">
-        <BackButton onClick={() => goTo('report')} className="mt-3 mb-auto ml-3 self-start" />
-        <div className="flex justify-center px-4 pb-4">
-          <Gilmak face={FACES.fail} line={failCount >= 2 ? undefined : LINES.fail} size="md" tone="light" />
-        </div>
-        <Skyline tone="rain" className="h-16 short:h-10 tiny:h-6" />
-      </div>
-      <Curb />
+    <div className="flex flex-1 flex-col">
+      <Stage tone="storm">
+        <BackButton onClick={() => goTo('report')} className="mt-4 ml-4 self-start" />
+        <Gilmak
+          face={FACES.fail}
+          line={failCount >= 2 ? undefined : LINES.fail}
+          size="stage"
+          className="mt-auto pb-1"
+        />
+      </Stage>
 
-      <div className="wet-road flex flex-col gap-5 px-4 pt-6 pb-8 short:gap-4 short:pt-4 short:pb-5">
-        <div className="flex flex-col gap-4 rounded-2xl border-[3px] border-ink bg-paper p-5 short:gap-3 short:p-4">
-          <h1 tabIndex={-1} className="font-display text-3xl leading-snug short:text-2xl short:leading-snug text-balance text-ink">
-            보내지 못했어요. 다시 보내 주세요
-          </h1>
-          <div className="flex flex-col gap-3">
-            <p className="font-medium text-ink">입력한 내용은 그대로 있어요</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {items.map((item) => (
-                <li key={item.label} className="flex items-center gap-2 text-lg font-bold text-ink">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'flex size-7 items-center justify-center rounded-md border-[3px] border-ink',
-                      item.ok ? 'bg-signal' : 'bg-paper',
-                    )}
-                  >
-                    {item.ok ? <Check className="size-4" strokeWidth={4} /> : null}
-                  </span>
-                  {item.label}
-                  <span className="sr-only">{item.ok ? '있음' : '없음'}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="asphalt flex flex-col px-5 pt-5 pb-7 text-paper short:pt-4 short:pb-5">
+        <h1 tabIndex={-1} className="font-display text-[30px] leading-tight short:text-[26px] short:leading-tight">
+          <span className="inline-block">보내지 못했어요.</span> <span className="inline-block">다시 보내 주세요</span>
+        </h1>
+        <p className="mt-2 font-medium">입력한 내용은 그대로 있어요</p>
+        <ul className="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
+          {items.map((item) => (
+            <li key={item.label} className="flex items-center gap-2 text-lg font-bold">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'flex size-6 items-center justify-center rounded-lg text-ink',
+                  item.ok ? 'bg-signal' : 'border-2 border-sidewalk',
+                )}
+              >
+                {item.ok ? <Check className="size-4" strokeWidth={4} /> : null}
+              </span>
+              {item.label}
+              <span className="sr-only">{item.ok ? '있음' : '없음'}</span>
+            </li>
+          ))}
+        </ul>
         <BigButton onClick={send}>다시 보내기</BigButton>
       </div>
     </div>

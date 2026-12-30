@@ -5,7 +5,7 @@ const g = path.join(__dirname, '../project/node_modules/next/dist/compiled/@next
 const { getFontAxes } = require(g + 'get-font-axes.js')
 const { getGoogleFontsUrl } = require(g + 'get-google-fonts-url.js')
 const UA = { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36' }
-const FONTS = [['Black Han Sans', ['400']], ['IBM Plex Sans KR', ['400', '500', '700']], ['IBM Plex Mono', ['400', '600']]]
+const FONTS = [['Do Hyeon', ['400']], ['Jua', ['400']], ['IBM Plex Sans KR', ['400', '500', '700']]]
 const dir = path.join(__dirname, 'fonts')
 async function get(url) {
   for (let i = 0; ; i++) {
