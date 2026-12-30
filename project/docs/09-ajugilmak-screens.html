@@ -108,6 +108,7 @@
 }
   .m-auto { margin: auto; }
   .mx-auto { margin-inline: auto; }
+  .-mt-3 { margin-top: calc(var(--spacing) * -3); }
   .mt-1 { margin-top: var(--spacing); }
   .mt-2 { margin-top: calc(var(--spacing) * 2); }
   .mt-3 { margin-top: calc(var(--spacing) * 3); }
@@ -148,6 +149,7 @@
   .h-full { height: 100%; }
   .max-h-none { max-height: none; }
   .min-h-0 { min-height: 0px; }
+  .min-h-7 { min-height: calc(var(--spacing) * 7); }
   .min-h-11 { min-height: calc(var(--spacing) * 11); }
   .min-h-12 { min-height: calc(var(--spacing) * 12); }
   .min-h-13 { min-height: calc(var(--spacing) * 13); }
@@ -242,10 +244,10 @@
   .bg-notice { background-color: var(--notice); }
   .bg-notice-mark { background-color: var(--notice-mark); }
   .bg-paper { background-color: var(--paper); }
-  .bg-paper\/90 {
+  .bg-paper\/35 {
   background-color: var(--paper);
   @supports (color: color-mix(in lab, red, red)) {
-  & { background-color: color-mix(in oklab, var(--paper) 90%, transparent); }
+  & { background-color: color-mix(in oklab, var(--paper) 35%, transparent); }
 }
 }
   .bg-primary { background-color: var(--primary); }
@@ -265,6 +267,7 @@
   .px-6 { padding-inline: calc(var(--spacing) * 6); }
   .px-7 { padding-inline: calc(var(--spacing) * 7); }
   .px-8 { padding-inline: calc(var(--spacing) * 8); }
+  .py-0 { padding-block: 0px; }
   .py-1 { padding-block: var(--spacing); }
   .py-2 { padding-block: calc(var(--spacing) * 2); }
   .py-2\.5 { padding-block: calc(var(--spacing) * 2.5); }
@@ -300,6 +303,7 @@
   .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
   .text-\[0\.8rem\] { font-size: 0.8rem; }
   .text-\[15px\] { font-size: 15px; }
+  .text-\[17px\] { font-size: 17px; }
   .text-\[22px\] { font-size: 22px; }
   .text-\[26px\] { font-size: 26px; }
   .text-\[30px\] { font-size: 30px; }
@@ -316,6 +320,12 @@
   .whitespace-nowrap { white-space: nowrap; }
   .whitespace-pre-line { white-space: pre-line; }
   .text-ink { color: var(--ink); }
+  .text-ink\/75 {
+  color: var(--ink);
+  @supports (color: color-mix(in lab, red, red)) {
+  & { color: color-mix(in oklab, var(--ink) 75%, transparent); }
+}
+}
   .text-paper { color: var(--paper); }
   .text-primary { color: var(--primary); }
   .text-primary-foreground { color: var(--primary-foreground); }
@@ -402,6 +412,7 @@
 }
 }
   @media (max-height: 720px) {
+  .short\:-mt-1 { margin-top: calc(var(--spacing) * -1); }
   .short\:mt-3 { margin-top: calc(var(--spacing) * 3); }
   .short\:mt-6 { margin-top: calc(var(--spacing) * 6); }
   .short\:mb-4 { margin-bottom: calc(var(--spacing) * 4); }
@@ -872,9 +883,6 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
       <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
-      <p class="pop-in mx-auto mt-2 rounded-full bg-paper/90 px-4 py-1 text-[15px] font-bold text-ink tiny:mt-0">
-        이번 주에 12대 치웠어요
-      </p>
       <div class="flex flex-col items-center mt-auto pb-1">
         <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">나 여기 서 있어도 되지?</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
@@ -923,9 +931,6 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
       <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
-      <p class="pop-in mx-auto mt-2 rounded-full bg-paper/90 px-4 py-1 text-[15px] font-bold text-ink tiny:mt-0">
-        이번 주에 12대 치웠어요
-      </p>
       <div class="flex flex-col items-center mt-auto pb-1">
         <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">왜</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
@@ -974,9 +979,6 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
       <h1 class="logo mt-6 text-[clamp(52px,17vw,68px)] short:mt-3 tiny:text-5xl">
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
-      <p class="pop-in mx-auto mt-2 rounded-full bg-paper/90 px-4 py-1 text-[15px] font-bold text-ink tiny:mt-0">
-        이번 주에 12대 치웠어요
-      </p>
       <div class="flex flex-col items-center mt-auto pb-1">
         <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">안 비켜</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
@@ -1657,6 +1659,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     <h1 class="text-center font-display text-[40px] leading-tight text-balance text-ink short:text-4xl">
       위치가 기록됐어요
     </h1>
+    <p class="-mt-3 min-h-7 text-center text-lg font-medium text-ink short:-mt-1">
+      이번 주에 12대 치웠어요
+    </p>
   </div>
   <div class="flex flex-col items-center mt-6">
     <span class="bubble max-w-full text-pretty text-base">...봤어?</span><span aria-hidden="true" class="gilmak-art block">
