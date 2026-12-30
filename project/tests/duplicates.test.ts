@@ -1,7 +1,8 @@
 // 실행: node --test tests/duplicates.test.ts
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { type StoredReport, distanceMeters, expiresAt, judge } from '../lib/duplicates.ts'
+import { type StoredReport, REMIND_AFTER_MS, distanceMeters, judge } from '../lib/duplicates.ts'
+import { weekStart } from '../lib/week.ts'
 
 const kst = (text: string) => Date.parse(`${text}+09:00`)
 const now = kst('2026-12-30T12:00:00')
@@ -32,16 +33,15 @@ test('가장 가까운 곳과 비교한다', () => {
   assert.ok(verdict.kind === 'duplicate' && verdict.existing.id === 'near')
 })
 
-test('24시간은 평일만 센다', () => {
-  assert.equal(expiresAt(kst('2026-12-29T10:00:00')), kst('2026-12-30T10:00:00'))
-  // 금요일 저녁 -> 월요일 저녁
-  assert.equal(expiresAt(kst('2027-01-08T18:00:00')), kst('2027-01-11T18:00:00'))
-  // 주말 제보는 월요일 0시부터 센다
-  assert.equal(expiresAt(kst('2027-01-09T15:00:00')), kst('2027-01-12T00:00:00'))
+test('3시간이 지나도 치우지 않았으면 다시 알린다', () => {
+  const at = now - REMIND_AFTER_MS
+  assert.equal(judge({ ...place, count: 'one' }, [stored({ at: at + 1 })], now).kind, 'duplicate')
+  const verdict = judge({ ...place, count: 'one' }, [stored({ at })], now)
+  assert.ok(verdict.kind === 'reminder' && verdict.existing.id === 'a')
 })
 
-test('끝난 제보와는 비교하지 않는다', () => {
-  const at = kst('2026-12-29T12:00:00')
-  assert.equal(judge({ ...place, count: 'few' }, [stored({ at })], now - 1).kind, 'duplicate')
-  assert.equal(judge({ ...place, count: 'few' }, [stored({ at })], now).kind, 'new')
+test('한 주는 한국 시간으로 월요일 0시에 시작한다', () => {
+  assert.equal(weekStart(kst('2026-12-30T12:00:00')), kst('2026-12-28T00:00:00'))
+  assert.equal(weekStart(kst('2026-12-28T00:00:00')), kst('2026-12-28T00:00:00'))
+  assert.equal(weekStart(kst('2027-01-03T23:59:59')), kst('2026-12-28T00:00:00'))
 })

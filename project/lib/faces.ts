@@ -6,6 +6,7 @@ export const FACES = {
   sending: 'what',
   done: 'sad',
   fail: 'smug',
+  duplicate: 'smug',
   map: 'smug',
   mapBad: 'sad',
   lost: 'what',

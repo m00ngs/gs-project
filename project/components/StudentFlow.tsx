@@ -6,6 +6,7 @@ import { StartScreen } from './screens/StartScreen'
 import { ReportScreen } from './screens/ReportScreen'
 import { SendingScreen } from './screens/SendingScreen'
 import { DoneScreen } from './screens/DoneScreen'
+import { DuplicateScreen } from './screens/DuplicateScreen'
 import { FailScreen } from './screens/FailScreen'
 
 export function StudentFlow() {
@@ -28,6 +29,8 @@ export function StudentFlow() {
       return <SendingScreen />
     case 'done':
       return <DoneScreen />
+    case 'duplicate':
+      return <DuplicateScreen />
     case 'fail':
       return <FailScreen />
   }

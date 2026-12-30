@@ -6,9 +6,9 @@ import type { Count } from './count'
 import { markSent } from './send-limit'
 import { sendReport } from './send-report'
 
-export type Screen = 'start' | 'report' | 'sending' | 'done' | 'fail'
+export type Screen = 'start' | 'report' | 'sending' | 'done' | 'duplicate' | 'fail'
 /** real만 카카오로 보낸다. 나머지는 개발 서버의 검토용 패널에서 화면만 볼 때 쓴다. */
-export type SendResult = 'real' | 'success' | 'fail'
+export type SendResult = 'real' | 'success' | 'duplicate' | 'fail'
 /** manual은 권한 거부, 시간 초과처럼 지도를 눌러 직접 찍어야 하는 상태다. */
 export type LocationMode = 'found' | 'locating' | 'manual'
 export type Pin = { lat: number; lng: number }
@@ -71,21 +71,22 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setScreen('sending')
     window.scrollTo({ top: 0 })
 
-    let ok = sendResult === 'success'
+    let next: Screen = sendResult === 'success' ? 'done' : sendResult === 'duplicate' ? 'duplicate' : 'fail'
     if (sendResult !== 'real') {
       await new Promise((resolve) => setTimeout(resolve, FAKE_SEND_MS))
     } else if (photo && pin && count) {
-      ok = await sendReport(photo, { ...pin, count }).then(
-        () => true,
-        () => false,
+      next = await sendReport(photo, { ...pin, count }).then(
+        (result): Screen => (result === 'sent' ? 'done' : 'duplicate'),
+        (): Screen => 'fail',
       )
-      if (ok) markSent()
+      // 겹쳐서 보내지 않은 제보는 대수를 고쳐 바로 다시 보낼 수 있게 한다.
+      if (next === 'done') markSent()
     }
 
     if (sendRun.current !== run) return
     sendRun.current = 0
-    if (!ok) setFailCount((n) => n + 1)
-    setScreen(ok ? 'done' : 'fail')
+    if (next === 'fail') setFailCount((n) => n + 1)
+    setScreen(next)
   }, [sendResult, photo, pin, count])
 
   const setPhoto = useCallback((file: File | null) => {

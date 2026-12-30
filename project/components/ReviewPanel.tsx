@@ -11,6 +11,7 @@ const SCREENS: { id: Screen | 'forward'; label: string }[] = [
   { id: 'done', label: '4 완료' },
   { id: 'fail', label: '5 전송 실패' },
   { id: 'forward', label: '6 전달' },
+  { id: 'duplicate', label: '7 이미 제보된 곳' },
 ]
 
 function Segmented<T extends string | boolean>({
@@ -100,6 +101,7 @@ export function ReviewPanel() {
         options={[
           { value: 'success', label: '성공 흉내' },
           { value: 'fail', label: '실패 흉내' },
+          { value: 'duplicate', label: '겹침 흉내' },
           { value: 'real', label: '진짜 전송' },
         ]}
       />

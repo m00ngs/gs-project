@@ -6,7 +6,8 @@ import { SITE_URL } from './config'
 
 const TIMEOUT_MS = 8_000
 
-export type Report = { imageUrl: string; lat: number; lng: number; count: string; at: Date }
+/** id는 "지도 보기"에서 수거 완료를 누를 제보의 번호다. note는 제목 뒤에 붙는다. */
+export type Report = { id: string; imageUrl: string; lat: number; lng: number; count: string; at: Date; note?: string }
 
 async function getAccessToken() {
   const { KAKAO_REST_API_KEY, KAKAO_CLIENT_SECRET, KAKAO_REFRESH_TOKEN } = process.env
@@ -27,8 +28,8 @@ async function getAccessToken() {
   return body.access_token as string
 }
 
-export function mapLink(lat: number, lng: number) {
-  return `${SITE_URL}/map?lat=${lat.toFixed(6)}&lng=${lng.toFixed(6)}`
+export function mapLink(id: string, lat: number, lng: number) {
+  return `${SITE_URL}/map?lat=${lat.toFixed(6)}&lng=${lng.toFixed(6)}&id=${id}`
 }
 
 const formatTime = (at: Date) =>
@@ -41,13 +42,13 @@ const formatTime = (at: Date) =>
     hourCycle: 'h23',
   }).format(at)
 
-export async function sendToOperator({ imageUrl, lat, lng, count, at }: Report) {
-  const url = mapLink(lat, lng)
+export async function sendToOperator({ id, imageUrl, lat, lng, count, at, note }: Report) {
+  const url = mapLink(id, lat, lng)
   const link = { web_url: url, mobile_web_url: url }
   const template = {
     object_type: 'feed',
     content: {
-      title: '교내 PM 제보',
+      title: note ? `교내 PM 제보 (${note})` : '교내 PM 제보',
       // 설명은 두 줄까지만 보인다. 장소는 "지도 보기" 버튼으로 알린다.
       description: `대수: ${count}\n제보 시간: ${formatTime(at)}`,
       image_url: imageUrl,

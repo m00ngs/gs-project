@@ -1,17 +1,23 @@
 import type { Metadata } from 'next'
 import { CampusMap } from '@/components/CampusMap'
+import { ClearReport } from '@/components/ClearReport'
 import { Gilmak } from '@/components/Gilmak'
+import { Notice } from '@/components/Notice'
 import { BIG_LINK, Plaza } from '@/components/scene'
 import { FACES } from '@/lib/faces'
 import { LINES } from '@/lib/lines'
-import { isLatLng } from '@/lib/validate'
+import { findReport } from '@/lib/report-store'
+import { isLatLng, isReportId } from '@/lib/validate'
 
 export const metadata: Metadata = {
   title: '제보 위치 | 아주길막',
   robots: { index: false, follow: false },
 }
 
-/** 운영자 메시지의 "지도 보기"가 여는 화면. 위치는 링크 안에만 있고 저장하지 않는다. (R-22) */
+/** 제보된 대수의 가장 작은 값. 운영자가 고쳐서 누른다. */
+const SUGGESTED = { one: 1, few: 2, many: 5 }
+
+/** 운영자 메시지의 "지도 보기"가 여는 화면. 지도의 위치는 링크에서 읽어 DB가 안 돼도 나온다. (R-22) */
 export default async function MapPage({
   searchParams,
 }: {
@@ -22,6 +28,8 @@ export default async function MapPage({
   const lng = typeof query.lng === 'string' && query.lng ? Number(query.lng) : NaN
 
   const ok = isLatLng(lat, lng)
+  const id = isReportId(query.id) ? query.id : null
+  const report = ok && id ? await findReport(id) : null
 
   return (
     <div className="day-page flex flex-1 flex-col">
@@ -32,10 +40,19 @@ export default async function MapPage({
             <CampusMap pin={{ lat, lng }} label="제보 위치가 찍힌 지도" />
             <a
               href={`https://map.kakao.com/link/map/${encodeURIComponent('제보 위치')},${lat},${lng}`}
-              className={BIG_LINK}
+              className={
+                report
+                  ? 'card flex min-h-12 items-center justify-center px-5 text-lg font-bold text-ink active:translate-y-0.5'
+                  : BIG_LINK
+              }
             >
               카카오맵에서 열기
             </a>
+            {report === 'error' ? (
+              <Notice>지금은 수거 완료를 누를 수 없어요. 잠시 뒤에 다시 열어 주세요</Notice>
+            ) : report && id ? (
+              <ClearReport id={id} suggested={SUGGESTED[report.count]} cleared={report.clearedCount} />
+            ) : null}
           </>
         ) : (
           <div role="alert" className="card px-5 py-5 text-ink">
