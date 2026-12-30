@@ -12,6 +12,7 @@ import { Gilmak } from '../Gilmak'
 import { Moped } from '../Moped'
 import { BackButton } from '../BackButton'
 import { CameraCapture } from '../CameraCapture'
+import { CheckMark } from '../CheckMark'
 import { CampusMap } from '../CampusMap'
 import { Notice } from '../Notice'
 import { OpenInBrowser } from '../OpenInBrowser'
@@ -21,10 +22,11 @@ type Field = 'photo' | 'pin' | 'count'
 
 const COUNTS: Count[] = ['one', 'few', 'many']
 
-function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+function SectionTitle({ id, done, children }: { id: string; done: boolean; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="font-display text-[26px] leading-tight text-ink">
+    <h2 id={id} className="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       {children}
+      {done ? <CheckMark ok /> : null}
     </h2>
   )
 }
@@ -74,7 +76,7 @@ export function ReportScreen() {
 
       <div className="flex flex-col gap-7 px-4 pt-5 pb-6">
         <section ref={sections.photo} aria-labelledby="photo-title" className="flex scroll-mt-4 flex-col gap-3">
-          <SectionTitle id="photo-title">길막 인증샷</SectionTitle>
+          <SectionTitle id="photo-title" done={Boolean(photoUrl)}>길막 인증샷</SectionTitle>
           {cameraOpen ? (
             <CameraCapture
               onCapture={(photo) => {
@@ -87,9 +89,10 @@ export function ReportScreen() {
 
           {photoUrl ? (
             <div className="flex flex-col gap-3">
+              {/* 잘린 곳에 사람이 있어도 알 수 있도록 보낼 사진 전체를 보여준다. */}
               <div className="card overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
-                <img src={photoUrl} alt="찍은 사진 미리보기" className="aspect-[4/3] w-full object-cover" />
+                <img src={photoUrl} alt="찍은 사진 미리보기" className="aspect-[4/3] w-full bg-ink object-contain" />
               </div>
               <div className="flex items-end justify-between gap-3">
                 <Gilmak face={FACES.report} line={photoLine} size="sm" />
@@ -127,7 +130,7 @@ export function ReportScreen() {
         </section>
 
         <section ref={sections.pin} aria-labelledby="map-title" className="flex scroll-mt-4 flex-col gap-3">
-          <SectionTitle id="map-title">길막 위치</SectionTitle>
+          <SectionTitle id="map-title" done={Boolean(pin)}>길막 위치</SectionTitle>
           <CampusMap
             pin={pin}
             onPick={setPin}
@@ -164,7 +167,7 @@ export function ReportScreen() {
         <section ref={sections.count} aria-labelledby="count-title" className="flex scroll-mt-4 flex-col gap-3">
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3">
-              <SectionTitle id="count-title">몇 대 있어요?</SectionTitle>
+              <SectionTitle id="count-title" done={Boolean(count)}>몇 대 있어요?</SectionTitle>
             </legend>
             <div className="card grid grid-cols-3 overflow-hidden">
               {COUNTS.map((value) => (

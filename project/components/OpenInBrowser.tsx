@@ -12,7 +12,7 @@ export function OpenInBrowser({ className }: { className?: string }) {
     <div className={cn('flex flex-col gap-2', className)}>
       <a
         href={`kakaotalk://web/openExternal?url=${encodeURIComponent(window.location.origin)}`}
-        className="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink"
+        className="flex min-h-14 items-center justify-center rounded-[18px] bg-paper px-5 text-lg font-bold text-ink"
       >
         다른 브라우저로 열기
       </a>

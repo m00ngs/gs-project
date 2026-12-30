@@ -97,7 +97,14 @@ export function CameraCapture({ onCapture, onClose }: { onCapture: (photo: File)
                 {MESSAGES[status]}
               </p>
             </div>
-          ) : null}
+          ) : (
+            // 화면에만 겹쳐 보인다. 사진은 video에서 바로 만들므로 틀과 글자가 들어가지 않는다.
+            <div className="viewfinder viewfinder-live pointer-events-none absolute inset-3 flex justify-center px-8 pt-3">
+              <p className="self-start rounded-2xl bg-ink/75 px-4 py-2 text-center font-bold text-balance">
+                PM이 보이게, 사람은 나오지 않게 찍어 주세요
+              </p>
+            </div>
+          )}
         </div>
         <div className="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
           {status === 'denied' || status === 'unavailable' ? (

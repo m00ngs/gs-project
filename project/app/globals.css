@@ -17,6 +17,8 @@
   --color-ink: var(--ink);
   --color-deck: var(--deck);
   --color-paper: var(--paper);
+  --color-notice: var(--notice);
+  --color-notice-mark: var(--notice-mark);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -37,10 +39,16 @@
 
 :root {
   color-scheme: light;
-  --sky: #8fd6ff;
-  --road: #23262d;
+  /* 이름과 값은 docs/08-ajugilmak-design.md 맨 위의 표와 같다. */
+  --sky: #0a86dc;
+  --road: #3b4252;
   --sidewalk: #d3d8df;
   --signal: #ffd400;
+  --signal-light: #ffe769;
+  --signal-deep: #c97a00;
+  --logo-edge: #0b3f7d;
+  --notice: #ffe1d4;
+  --notice-mark: #c8420d;
   --ink: #15171c;
   --deck: #ff7a45;
   --paper: #ffffff;
@@ -129,11 +137,11 @@
 
 /* 장난감처럼 볼록한 노란 버튼 */
 .toy-button {
-  background: linear-gradient(#ffe769, #ffd21f 45%, #ffbf00);
+  background: linear-gradient(var(--signal-light), #ffd21f 45%, #ffbf00);
   box-shadow:
     inset 0 2px 2px #fffbe0,
     inset 0 -4px 5px #ee9b00,
-    0 4px 0 #c97a00;
+    0 4px 0 var(--signal-deep);
   transition: 0.08s;
 }
 .toy-button:active:not(:disabled) {
@@ -141,11 +149,11 @@
   box-shadow:
     inset 0 2px 2px #fffbe0,
     inset 0 -2px 3px #ee9b00,
-    0 1px 0 #c97a00;
+    0 1px 0 var(--signal-deep);
 }
 
 .asphalt {
-  background: linear-gradient(#3b4252, #252a35);
+  background: linear-gradient(var(--road), #252a35);
 }
 .day-page {
   background: linear-gradient(#8fd8ff, #e2f5ff 420px, #e9edf2);
@@ -176,9 +184,9 @@
   transform: translateY(3%) rotate(5deg);
 }
 .logo-edge {
-  color: #0b3f7d;
-  -webkit-text-stroke: 0.16em #0b3f7d;
-  filter: drop-shadow(0 0.07em 0 #0b3f7d);
+  color: var(--logo-edge);
+  -webkit-text-stroke: 0.16em var(--logo-edge);
+  filter: drop-shadow(0 0.07em 0 var(--logo-edge));
 }
 .logo-fill {
   color: var(--paper);
@@ -189,7 +197,7 @@
   container-type: size;
 }
 .day-sky {
-  background: linear-gradient(#0a86dc, #4cbcf5 45%, #c4ecff 75%);
+  background: linear-gradient(var(--sky), #4cbcf5 45%, #c4ecff 75%);
 }
 .campus {
   background: url('/campus.svg') bottom center / 100% auto no-repeat;
@@ -327,6 +335,12 @@
     var(--corner) calc(100% - 12px) calc(100% - 12px) / 22px 3px,
     var(--corner) calc(100% - 12px) calc(100% - 12px) / 3px 22px,
     var(--paper);
+}
+
+/* 카메라 화면 위에 겹치는 틀 */
+.viewfinder-live {
+  --corner: linear-gradient(var(--paper) 0 0) no-repeat;
+  background-color: transparent;
 }
 
 /* 종이비행기 */

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><title>아주길막 전체 화면 시안</title>
-<meta name="claude:search" content="아주길막 웹앱의 전체 화면 시안. 시작, 제보, 보내기, 오류, 카메라, 운영자 지도, 두 번째 버전까지 27개 화면과 상태를 휴대폰 틀에 담아 번호순으로 보여준다. 노란 스쿠터 캐릭터와 3D 장난감 느낌의 디자인 보드.">
+<meta name="claude:search" content="아주길막 웹앱의 전체 화면 시안. 시작, 제보, 보내기, 오류, 카메라, 잘못된 주소, 운영자 지도, 두 번째 버전까지 30개 화면과 상태를 휴대폰 틀에 담아 번호순으로 보여준다. 노란 스쿠터 캐릭터와 3D 장난감 느낌의 디자인 보드.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--
   아주길막 전체 화면 시안
@@ -78,8 +78,10 @@
   .absolute { position: absolute; }
   .relative { position: relative; }
   .inset-0 { inset: 0px; }
+  .inset-3 { inset: calc(var(--spacing) * 3); }
   .inset-x-0 { inset-inline: 0px; }
   .-inset-y-16 { inset-block: calc(var(--spacing) * -16); }
+  .top-0 { top: 0px; }
   .top-2 { top: calc(var(--spacing) * 2); }
   .right-2 { right: calc(var(--spacing) * 2); }
   .bottom-2 { bottom: calc(var(--spacing) * 2); }
@@ -232,6 +234,14 @@
   .bg-\[\#ffe1d4\] { background-color: rgb(255, 225, 212); }
   .bg-background { background-color: var(--background); }
   .bg-ink { background-color: var(--ink); }
+  .bg-ink\/75 {
+  background-color: var(--ink);
+  @supports (color: color-mix(in lab, red, red)) {
+  & { background-color: color-mix(in oklab, var(--ink) 75%, transparent); }
+}
+}
+  .bg-notice { background-color: var(--notice); }
+  .bg-notice-mark { background-color: var(--notice-mark); }
   .bg-paper { background-color: var(--paper); }
   .bg-primary { background-color: var(--primary); }
   .bg-sidewalk { background-color: var(--sidewalk); }
@@ -255,6 +265,7 @@
   .py-5 { padding-block: calc(var(--spacing) * 5); }
   .py-6 { padding-block: calc(var(--spacing) * 6); }
   .pt-2 { padding-top: calc(var(--spacing) * 2); }
+  .pt-3 { padding-top: calc(var(--spacing) * 3); }
   .pt-4 { padding-top: calc(var(--spacing) * 4); }
   .pt-5 { padding-top: calc(var(--spacing) * 5); }
   .pt-6 { padding-top: calc(var(--spacing) * 6); }
@@ -281,6 +292,7 @@
   .text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
   .text-\[0\.8rem\] { font-size: 0.8rem; }
   .text-\[15px\] { font-size: 15px; }
+  .text-\[22px\] { font-size: 22px; }
   .text-\[26px\] { font-size: 26px; }
   .text-\[30px\] { font-size: 30px; }
   .text-\[40px\] { font-size: 40px; }
@@ -442,7 +454,7 @@
 @media (prefers-reduced-motion: reduce) {
   .shimmer { animation: auto ease 0s 1 normal none running none; background-image: none; -webkit-text-fill-color: currentcolor; }
 }
-:root { color-scheme: light; --sky: #8fd6ff; --road: #23262d; --sidewalk: #d3d8df; --signal: #ffd400; --ink: #15171c; --deck: #ff7a45; --paper: #ffffff; --background: var(--sidewalk); --foreground: var(--ink); --primary: var(--signal); --primary-foreground: var(--ink); --border: var(--ink); --input: var(--ink); --ring: var(--ink); --muted: var(--sidewalk); --muted-foreground: var(--road); --radius: 0.875rem; }
+:root { color-scheme: light; --sky: #0a86dc; --road: #3b4252; --sidewalk: #d3d8df; --signal: #ffd400; --signal-light: #ffe769; --signal-deep: #c97a00; --logo-edge: #0b3f7d; --notice: #ffe1d4; --notice-mark: #c8420d; --ink: #15171c; --deck: #ff7a45; --paper: #ffffff; --background: var(--sidewalk); --foreground: var(--ink); --primary: var(--signal); --primary-foreground: var(--ink); --border: var(--ink); --input: var(--ink); --ring: var(--ink); --muted: var(--sidewalk); --muted-foreground: var(--road); --radius: 0.875rem; }
 @layer base {
   * { border-color: var(--border); }
   html, body { overflow-x: hidden; }
@@ -456,9 +468,13 @@
 .bubble-side::after { left: auto; right: -4px; bottom: 50%; margin: 0px 0px -6px; }
 .card { border-radius: 18px; background-color: var(--paper); box-shadow: rgba(27, 74, 122, 0.2) 0px 4px 12px; }
 .rounded-full.card { border-radius: 999px; }
-.toy-button { background: linear-gradient(rgb(255, 231, 105), rgb(255, 210, 31) 45%, rgb(255, 191, 0)); box-shadow: rgb(255, 251, 224) 0px 2px 2px inset, rgb(238, 155, 0) 0px -4px 5px inset, rgb(201, 122, 0) 0px 4px 0px; transition: 0.08s; }
-.toy-button:active:not(:disabled) { transform: translateY(3px); box-shadow: rgb(255, 251, 224) 0px 2px 2px inset, rgb(238, 155, 0) 0px -2px 3px inset, rgb(201, 122, 0) 0px 1px 0px; }
-.asphalt { background: linear-gradient(rgb(59, 66, 82), rgb(37, 42, 53)); }
+.toy-button { background: linear-gradient(var(--signal-light), #ffd21f 45%, #ffbf00); box-shadow: inset 0 2px 2px #fffbe0,
+    inset 0 -4px 5px #ee9b00,
+    0 4px 0 var(--signal-deep); transition: 0.08s; }
+.toy-button:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 2px 2px #fffbe0,
+    inset 0 -2px 3px #ee9b00,
+    0 1px 0 var(--signal-deep); }
+.asphalt { background: linear-gradient(var(--road), #252a35); }
 .day-page { background: linear-gradient(rgb(143, 216, 255), rgb(226, 245, 255) 420px, rgb(233, 237, 242)); }
 .logo { display: grid; justify-content: center; font-family: var(--font-logo), var(--font-display); font-weight: 400; line-height: 1.15; }
 .logo-layer { grid-area: 1 / 1; display: flex; }
@@ -466,10 +482,10 @@
 .logo-layer > span:nth-child(2) { transform: translateY(4%) rotate(3deg); }
 .logo-layer > span:nth-child(3) { transform: translateY(-3%) rotate(-3deg); }
 .logo-layer > span:nth-child(4) { transform: translateY(3%) rotate(5deg); }
-.logo-edge { color: rgb(11, 63, 125); -webkit-text-stroke: 0.16em rgb(11, 63, 125); filter: drop-shadow(rgb(11, 63, 125) 0px 0.07em 0px); }
+.logo-edge { color: var(--logo-edge); -webkit-text-stroke: 0.16em var(--logo-edge); filter: drop-shadow(0 0.07em 0 var(--logo-edge)); }
 .logo-fill { color: var(--paper); }
 .stage { container-type: size; }
-.day-sky { background: linear-gradient(rgb(10, 134, 220), rgb(76, 188, 245) 45%, rgb(196, 236, 255) 75%); }
+.day-sky { background: linear-gradient(var(--sky), #4cbcf5 45%, #c4ecff 75%); }
 .campus { background: var(--campus) center bottom / 100% no-repeat; }
 .cloud { position: absolute; width: 34%; aspect-ratio: 124 / 60; background: var(--cloud) center center / contain no-repeat; animation: 9s ease-in-out 0s infinite alternate none running drift; }
 .cloud-1 { left: -8%; top: 26%; }
@@ -521,6 +537,7 @@
     var(--corner) calc(100% - 12px) calc(100% - 12px) / 22px 3px,
     var(--corner) calc(100% - 12px) calc(100% - 12px) / 3px 22px,
     var(--paper); }
+.viewfinder-live { --corner: linear-gradient(var(--paper) 0 0) no-repeat; background-color: transparent; }
 .flight { container-type: inline-size; }
 .plane { position: absolute; left: 0px; top: 50%; animation: 2.2s linear 0s infinite normal none running fly; }
 @keyframes fly { 
@@ -821,8 +838,8 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <path d="M-12 38Q0 28 12 38" fill="none" stroke="#15171c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g></g></g>
 </symbol>
 </svg>
-<header class="top"><div class="wrap"><h1>아주길막 전체 화면</h1><p>화면과 상태 27개입니다. 1~6은 지금 앱의 모습이고, 7은 아직 쓰지 않는 화면입니다. 고치고 싶은 곳은 "2-3 대수 버튼"처럼 번호로 말해 주세요. 버튼은 눌리지 않고, 지도와 사진은 예시 그림입니다.</p></div></header>
-<nav class="jump" aria-label="화면 묶음"><div class="wrap"><a href="#start">1 시작</a><a href="#report">2 제보</a><a href="#send">3 보내기</a><a href="#trouble">4 빠뜨렸거나 막혔을 때</a><a href="#camera">5 카메라가 안 될 때</a><a href="#operator">6 운영자</a><a href="#next">7 두 번째 버전</a></div></nav>
+<header class="top"><div class="wrap"><h1>아주길막 전체 화면</h1><p>화면과 상태 30개입니다. 1~7은 지금 앱의 모습이고, 8은 아직 쓰지 않는 화면입니다. 고치고 싶은 곳은 "2-3 대수 버튼"처럼 번호로 말해 주세요. 버튼은 눌리지 않고, 지도와 사진은 예시 그림입니다.</p></div></header>
+<nav class="jump" aria-label="화면 묶음"><div class="wrap"><a href="#start">1 시작</a><a href="#report">2 제보</a><a href="#send">3 보내기</a><a href="#trouble">4 빠뜨렸거나 막혔을 때</a><a href="#camera">5 카메라가 안 될 때</a><a href="#lost">6 막다른 화면</a><a href="#operator">7 운영자</a><a href="#next">8 두 번째 버전</a></div></nav>
 <main>
 <section class="group" id="start">
 <div class="wrap"><h2>시작</h2><p>링크를 열면 처음 보는 화면</p>
@@ -846,13 +863,13 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">나 여기 서 있어도 되지?</span>
+        <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">나 여기 서 있어도 되지?</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
-          <span aria-hidden="true" class="gilmak-art block idle">
+          <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
           <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
             <use href="#gilmak-smug"></use>
           </svg>
-        </span>
+        </span></span>
       </button>
     </div>
   </div>
@@ -894,13 +911,13 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">왜</span>
+        <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">왜</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
-          <span aria-hidden="true" class="gilmak-art block idle hop">
+          <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle hop">
           <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
             <use href="#gilmak-what"></use>
           </svg>
-        </span>
+        </span></span>
       </button>
     </div>
   </div>
@@ -942,13 +959,13 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         <span class="sr-only">아주길막</span><span aria-hidden="true" class="logo-layer logo-edge"><span>아</span><span>주</span><span>길</span><span>막</span></span><span aria-hidden="true" class="logo-layer logo-fill"><span>아</span><span>주</span><span>길</span><span>막</span></span>
       </h1>
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">안 비켜</span>
+        <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">안 비켜</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
-          <span aria-hidden="true" class="gilmak-art block idle hop">
+          <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle hop">
           <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
             <use href="#gilmak-smug"></use>
           </svg>
-        </span>
+        </span></span>
       </button>
     </div>
   </div>
@@ -993,7 +1010,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
@@ -1015,7 +1032,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -1047,7 +1064,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -1098,13 +1115,18 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
         <div class="flex h-full flex-col">
           <div class="relative min-h-0 flex-1">
             <img class="demo-photo size-full object-cover" alt="">
+            <div class="viewfinder viewfinder-live pointer-events-none absolute inset-3 flex justify-center px-8 pt-3">
+              <p class="self-start rounded-2xl bg-ink/75 px-4 py-2 text-center font-bold text-balance">
+                PM이 보이게, 사람은 나오지 않게 찍어 주세요
+              </p>
+            </div>
           </div>
           <div class="flex flex-col gap-4 asphalt px-4 pt-4 pb-8">
             <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink disabled:opacity-50">
@@ -1133,12 +1155,12 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     <p class="leading-relaxed text-ink">
       PM이 보이게, 사람은 나오지 않게 찍어 주세요
     </p>
-    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
-      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
+    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink">
+      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -1170,7 +1192,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -1221,91 +1243,103 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
-    </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
-        <img class="demo-pin" alt="">
-      </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
-      </div>
-    </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      핀이 틀리면 옮겨 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-count-few">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-count-few" checked="">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-count-few">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
-      <div class="flex items-center justify-end gap-3">
-        <span class="bubble bubble-side pop-in">친구 불렀어</span>
-        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
-          <use href="#gilmak-smug"></use>
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
         </svg>
+      </span><span class="sr-only">있음</span>
+    </h2>
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
-  </section>
+  </div>
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span><span class="sr-only">있음</span>
+</h2>
+<div class="card relative aspect-[4/3] w-full overflow-hidden">
+  <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+    <img class="demo-map" alt="">
+    <img class="demo-pin" alt="">
+  </div>
+  <div class="absolute top-2 left-2 flex flex-col gap-2">
+    <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      +
+    </button>
+    <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      −
+    </button>
+  </div>
+</div>
+<p role="status" class="leading-relaxed font-medium text-ink">
+  핀이 틀리면 옮겨 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span><span class="sr-only">있음</span>
+  </h2>
+</legend>
+<div class="card grid grid-cols-3 overflow-hidden">
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="one" name="count-count-few">
+    1대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="few" name="count-count-few" checked="">
+    2~4대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="many" name="count-count-few">
+    5대 이상
+  </label>
+</div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+<div class="flex items-center justify-end gap-3">
+  <span class="bubble bubble-side pop-in">친구 불렀어</span>
+  <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+    <use href="#gilmak-smug"></use>
+  </svg>
+</div>
+</div>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+보내기
+</button>
 </div>
 </div>
 </div></div>
@@ -1327,91 +1361,103 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
-    </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
-        <img class="demo-pin" alt="">
-      </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
-      </div>
-    </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      핀이 틀리면 옮겨 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-count-one" checked="">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-count-one">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-count-one">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
-      <div class="flex items-center justify-end gap-3">
-        <span class="bubble bubble-side pop-in">나 혼자야</span>
-        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
-          <use href="#gilmak-sad"></use>
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
         </svg>
+      </span><span class="sr-only">있음</span>
+    </h2>
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
-  </section>
+  </div>
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span><span class="sr-only">있음</span>
+</h2>
+<div class="card relative aspect-[4/3] w-full overflow-hidden">
+  <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+    <img class="demo-map" alt="">
+    <img class="demo-pin" alt="">
+  </div>
+  <div class="absolute top-2 left-2 flex flex-col gap-2">
+    <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      +
+    </button>
+    <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      −
+    </button>
+  </div>
+</div>
+<p role="status" class="leading-relaxed font-medium text-ink">
+  핀이 틀리면 옮겨 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span><span class="sr-only">있음</span>
+  </h2>
+</legend>
+<div class="card grid grid-cols-3 overflow-hidden">
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="one" name="count-count-one" checked="">
+    1대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="few" name="count-count-one">
+    2~4대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="many" name="count-count-one">
+    5대 이상
+  </label>
+</div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+<div class="flex items-center justify-end gap-3">
+  <span class="bubble bubble-side pop-in">나 혼자야</span>
+  <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+    <use href="#gilmak-sad"></use>
+  </svg>
+</div>
+</div>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+보내기
+</button>
 </div>
 </div>
 </div></div>
@@ -1433,91 +1479,103 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
-    </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
-        <img class="demo-pin" alt="">
-      </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
-      </div>
-    </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      핀이 틀리면 옮겨 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-count-many">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-count-many">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-count-many" checked="">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
-      <div class="flex items-center justify-end gap-3">
-        <span class="bubble bubble-side pop-in">우리 정모 중</span>
-        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
-          <use href="#gilmak-what"></use>
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
         </svg>
+      </span><span class="sr-only">있음</span>
+    </h2>
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
-  </section>
+  </div>
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span><span class="sr-only">있음</span>
+</h2>
+<div class="card relative aspect-[4/3] w-full overflow-hidden">
+  <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+    <img class="demo-map" alt="">
+    <img class="demo-pin" alt="">
+  </div>
+  <div class="absolute top-2 left-2 flex flex-col gap-2">
+    <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      +
+    </button>
+    <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      −
+    </button>
+  </div>
+</div>
+<p role="status" class="leading-relaxed font-medium text-ink">
+  핀이 틀리면 옮겨 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span><span class="sr-only">있음</span>
+  </h2>
+</legend>
+<div class="card grid grid-cols-3 overflow-hidden">
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="one" name="count-count-many">
+    1대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="few" name="count-count-many">
+    2~4대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="many" name="count-count-many" checked="">
+    5대 이상
+  </label>
+</div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+<div class="flex items-center justify-end gap-3">
+  <span class="bubble bubble-side pop-in">우리 정모 중</span>
+  <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+    <use href="#gilmak-what"></use>
+  </svg>
+</div>
+</div>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+보내기
+</button>
 </div>
 </div>
 </div></div>
@@ -1554,11 +1612,11 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         </svg>
       </div>
       <div class="flex flex-col items-center pb-1">
-        <span class="bubble max-w-full text-pretty text-base">야 뭐 보내? 야 잠깐만</span><span aria-hidden="true" class="gilmak-art block idle">
+        <span class="bubble max-w-full text-pretty text-base pop-in">야 뭐 보내? 야 잠깐만</span><span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
         <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
           <use href="#gilmak-what"></use>
         </svg>
-      </span>
+      </span></span>
     </div>
   </div>
 </div>
@@ -1621,11 +1679,11 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         이전
       </button>
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span class="bubble max-w-full text-pretty text-base">중요한 건 꺾이지 않는 와이파이~</span><span aria-hidden="true" class="gilmak-art block idle">
+        <span class="bubble max-w-full text-pretty text-base pop-in">중요한 건 꺾이지 않는 와이파이~</span><span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
         <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
           <use href="#gilmak-smug"></use>
         </svg>
-      </span>
+      </span></span>
     </div>
   </div>
 </div>
@@ -1638,25 +1696,25 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </p>
   <ul class="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
     <li class="flex items-center gap-2 text-lg font-bold">
-      <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+      <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
         <path d="M20 6 9 17l-5-5"></path>
       </svg>
-    </span>사진<span class="sr-only">있음</span>
+    </span><span class="sr-only">있음</span>사진
   </li>
   <li class="flex items-center gap-2 text-lg font-bold">
-    <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+    <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
       <path d="M20 6 9 17l-5-5"></path>
     </svg>
-  </span>위치<span class="sr-only">있음</span>
+  </span><span class="sr-only">있음</span>위치
 </li>
 <li class="flex items-center gap-2 text-lg font-bold">
-  <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+  <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
     <path d="M20 6 9 17l-5-5"></path>
   </svg>
-</span>대수<span class="sr-only">있음</span>
+</span><span class="sr-only">있음</span>대수
 </li>
 </ul>
 <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
@@ -1693,11 +1751,11 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         이전
       </button>
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span aria-hidden="true" class="gilmak-art block idle">
+        <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
         <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
           <use href="#gilmak-smug"></use>
         </svg>
-      </span>
+      </span></span>
     </div>
   </div>
 </div>
@@ -1710,25 +1768,25 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </p>
   <ul class="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
     <li class="flex items-center gap-2 text-lg font-bold">
-      <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+      <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
         <path d="M20 6 9 17l-5-5"></path>
       </svg>
-    </span>사진<span class="sr-only">있음</span>
+    </span><span class="sr-only">있음</span>사진
   </li>
   <li class="flex items-center gap-2 text-lg font-bold">
-    <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+    <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
       <path d="M20 6 9 17l-5-5"></path>
     </svg>
-  </span>위치<span class="sr-only">있음</span>
+  </span><span class="sr-only">있음</span>위치
 </li>
 <li class="flex items-center gap-2 text-lg font-bold">
-  <span aria-hidden="true" class="flex size-6 items-center justify-center rounded-lg text-ink bg-signal">
+  <span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
     <path d="M20 6 9 17l-5-5"></path>
   </svg>
-</span>대수<span class="sr-only">있음</span>
+</span><span class="sr-only">있음</span>대수
 </li>
 </ul>
 <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
@@ -1760,7 +1818,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5 ring-4 ring-deck">
@@ -1780,12 +1838,12 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     <p class="leading-relaxed text-ink">
       PM이 보이게, 사람은 나오지 않게 찍어 주세요
     </p>
-    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
-      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
+    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink">
+      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper">!</span>사진이 한 장 필요해요
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -1817,7 +1875,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -1868,92 +1926,96 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span><span class="sr-only">있음</span>
     </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
-      </div>
-      <div class="pointer-events-none absolute right-2 bottom-2">
+      <div class="flex items-end justify-between gap-3">
         <div class="flex flex-col items-center">
-          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
           <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
             <use href="#gilmak-what"></use>
           </svg>
         </span>
       </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
   </div>
-  <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
-    <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>지도에서 PM이 있는 곳을 눌러 주세요
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
   </p>
 </section>
 <section class="flex scroll-mt-4 flex-col gap-3">
-  <fieldset class="flex flex-col gap-3">
-    <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        몇 대 있어요?
-      </h2>
-    </legend>
-    <div class="card grid grid-cols-3 overflow-hidden">
-      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-        <input class="sr-only" type="radio" value="one" name="count-no-pin">
-        1대
-      </label>
-      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-        <input class="sr-only" type="radio" value="few" name="count-no-pin">
-        2~4대
-      </label>
-      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-        <input class="sr-only" type="radio" value="many" name="count-no-pin">
-        5대 이상
-      </label>
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치
+  </h2>
+  <div class="card relative aspect-[4/3] w-full overflow-hidden">
+    <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+      <img class="demo-map" alt="">
     </div>
-  </fieldset>
-  <div aria-live="polite" class="overflow-x-clip">
+    <div class="absolute top-2 left-2 flex flex-col gap-2">
+      <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+        +
+      </button>
+      <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+        −
+      </button>
+    </div>
+    <div class="pointer-events-none absolute right-2 bottom-2">
+      <div class="flex flex-col items-center">
+        <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+          <use href="#gilmak-what"></use>
+        </svg>
+      </span>
+    </div>
   </div>
+</div>
+<p role="alert" class="flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink">
+  <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper">!</span>지도에서 PM이 있는 곳을 눌러 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?
+    </h2>
+  </legend>
+  <div class="card grid grid-cols-3 overflow-hidden">
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="one" name="count-no-pin">
+      1대
+    </label>
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="few" name="count-no-pin">
+      2~4대
+    </label>
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="many" name="count-no-pin">
+      5대 이상
+    </label>
+  </div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+</div>
 </section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
 <p class="text-[15px] leading-relaxed text-ink">
-  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
 </p>
 <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-  보내기
+보내기
 </button>
 </div>
 </div>
@@ -1976,88 +2038,96 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </span><span class="sr-only">있음</span>
     </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
-        <img class="demo-pin" alt="">
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
+      <div class="flex items-end justify-between gap-3">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
       </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      핀이 틀리면 옮겨 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-no-count">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-no-count">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-no-count">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
-    </div>
-    <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
-      <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>몇 대인지 골라 주세요
-    </p>
-  </section>
+  </div>
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span><span class="sr-only">있음</span>
+</h2>
+<div class="card relative aspect-[4/3] w-full overflow-hidden">
+  <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+    <img class="demo-map" alt="">
+    <img class="demo-pin" alt="">
+  </div>
+  <div class="absolute top-2 left-2 flex flex-col gap-2">
+    <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      +
+    </button>
+    <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      −
+    </button>
+  </div>
+</div>
+<p role="status" class="leading-relaxed font-medium text-ink">
+  핀이 틀리면 옮겨 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?
+    </h2>
+  </legend>
+  <div class="card grid grid-cols-3 overflow-hidden">
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="one" name="count-no-count">
+      1대
+    </label>
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="few" name="count-no-count">
+      2~4대
+    </label>
+    <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+      <input class="sr-only" type="radio" value="many" name="count-no-count">
+      5대 이상
+    </label>
+  </div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+</div>
+<p role="alert" class="flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink">
+  <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper">!</span>몇 대인지 골라 주세요
+</p>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+보내기
+</button>
 </div>
 </div>
 </div></div>
@@ -2079,101 +2149,113 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
-        길막 인증샷
-      </h2>
-      <div class="flex flex-col gap-3">
-        <div class="card overflow-hidden">
-          <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full object-cover">
-        </div>
-        <div class="flex items-end justify-between gap-3">
-          <div class="flex flex-col items-center">
-            <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
-            <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
-              <use href="#gilmak-what"></use>
-            </svg>
-          </span>
-        </div>
-        <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
-          다시 찍기
-        </button>
-      </div>
-    </div>
-    <p class="leading-relaxed text-ink">
-      PM이 보이게, 사람은 나오지 않게 찍어 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
-    </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
-        <img class="demo-map" alt="">
-        <img class="demo-pin" alt="">
-      </div>
-      <div class="absolute top-2 left-2 flex flex-col gap-2">
-        <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          +
-        </button>
-        <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
-          −
-        </button>
-      </div>
-    </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      핀이 틀리면 옮겨 주세요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-too-soon">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-too-soon" checked="">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-too-soon">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
-      <div class="flex items-center justify-end gap-3">
-        <span class="bubble bubble-side pop-in">친구 불렀어</span>
-        <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
-          <use href="#gilmak-smug"></use>
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
         </svg>
+      </span><span class="sr-only">있음</span>
+    </h2>
+    <div class="flex flex-col gap-3">
+      <div class="card overflow-hidden">
+        <img alt="찍은 사진 미리보기" class="demo-photo aspect-[4/3] w-full bg-ink object-contain">
       </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 잘 나왔어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <button type="button" class="card min-h-12 shrink-0 px-5 text-lg font-bold active:translate-y-0.5">
+        다시 찍기
+      </button>
     </div>
-  </section>
+  </div>
+  <p class="leading-relaxed text-ink">
+    PM이 보이게, 사람은 나오지 않게 찍어 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+    길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </span><span class="sr-only">있음</span>
+</h2>
+<div class="card relative aspect-[4/3] w-full overflow-hidden">
+  <div role="application" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+    <img class="demo-map" alt="">
+    <img class="demo-pin" alt="">
+  </div>
+  <div class="absolute top-2 left-2 flex flex-col gap-2">
+    <button type="button" aria-label="지도 확대" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      +
+    </button>
+    <button type="button" aria-label="지도 축소" class="card flex size-11 items-center justify-center rounded-xl text-2xl leading-none font-bold text-ink">
+      −
+    </button>
+  </div>
+</div>
+<p role="status" class="leading-relaxed font-medium text-ink">
+  핀이 틀리면 옮겨 주세요
+</p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+<fieldset class="flex flex-col gap-3">
+  <legend class="mb-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      몇 대 있어요?<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span><span class="sr-only">있음</span>
+  </h2>
+</legend>
+<div class="card grid grid-cols-3 overflow-hidden">
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="one" name="count-too-soon">
+    1대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="few" name="count-too-soon" checked="">
+    2~4대
+  </label>
+  <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+    <input class="sr-only" type="radio" value="many" name="count-too-soon">
+    5대 이상
+  </label>
+</div>
+</fieldset>
+<div aria-live="polite" class="overflow-x-clip">
+<div class="flex items-center justify-end gap-3">
+  <span class="bubble bubble-side pop-in">친구 불렀어</span>
+  <svg aria-hidden="true" viewBox="0 0 348 348" class="roll-in w-26">
+    <use href="#gilmak-smug"></use>
+  </svg>
+</div>
+</div>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <p role="alert" class="flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink">
-    <span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper">!</span>방금 보냈어요. 잠시 뒤에 다시 보내 주세요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<p role="alert" class="flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink">
+<span aria-hidden="true" class="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper">!</span>방금 보냈어요. 잠시 뒤에 다시 보내 주세요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+보내기
+</button>
 </div>
 </div>
 </div></div>
 </figure>
-<!-- 4-5 지도를 못 불러옴 -->
+<!-- 4-5 지도를 불러오는 중 -->
 <figure>
-<figcaption><b>4-5</b> 지도를 못 불러옴</figcaption>
+<figcaption><b>4-5</b> 지도를 불러오는 중</figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <!--$--><!--/$-->
 <div class="day-page flex flex-1 flex-col">
@@ -2188,7 +2270,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
@@ -2210,7 +2292,106 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      길막 위치
+    </h2>
+    <div class="card relative aspect-[4/3] w-full overflow-hidden">
+      <div role="application" aria-label="지도에서 PM이 있는 곳 고르기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink">
+      </div>
+      <p class="absolute inset-x-0 top-0 px-4 pt-5 text-center font-medium text-ink">
+        지도를 불러오고 있어요
+      </p>
+      <div class="pointer-events-none absolute right-2 bottom-2">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">나 어디게?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    지도에서 PM이 있는 곳을 눌러 주세요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-map-wait">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-map-wait">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-map-wait">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
+</div>
+<div class="mt-auto flex flex-col gap-4 px-4 pb-8">
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
+</div>
+</div>
+</div></div>
+</figure>
+<!-- 4-6 지도를 못 불러옴 -->
+<figure>
+<figcaption><b>4-6</b> 지도를 못 불러옴</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<!--$--><!--/$-->
+<div class="day-page flex flex-1 flex-col">
+  <h1 class="sr-only">
+    제보하기
+  </h1>
+  <button type="button" class="card flex min-h-11 items-center gap-1 rounded-full pr-5 pl-3 font-bold text-ink active:translate-y-0.5 mt-4 ml-4 self-start">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left size-5" aria-hidden="true">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+    이전
+  </button>
+  <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
+    <section class="flex scroll-mt-4 flex-col gap-3">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        길막 인증샷
+      </h2>
+      <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
+        <div class="flex flex-col items-center">
+          <span class="bubble max-w-full text-pretty text-sm">어? 나 찍어?</span><span aria-hidden="true" class="gilmak-art block">
+          <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto w-24">
+            <use href="#gilmak-what"></use>
+          </svg>
+        </span>
+      </div>
+      <span class="mt-1 flex items-center gap-2 text-xl font-bold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-camera size-6" aria-hidden="true">
+        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle>
+      </svg>
+      사진 찍기</span>
+    </button>
+    <p class="leading-relaxed text-ink">
+      PM이 보이게, 사람은 나오지 않게 찍어 주세요
+    </p>
+  </section>
+  <section class="flex scroll-mt-4 flex-col gap-3">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -2220,7 +2401,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         <p role="alert" class="text-lg font-bold text-balance text-ink">
           지도를 불러오지 못했어요. 다시 시도해 주세요
         </p>
-        <button type="button" class="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold">
+        <button type="button" class="toy-button min-h-12 rounded-[18px] px-6 font-display text-[22px] leading-none">
           다시 시도
         </button>
       </div>
@@ -2231,7 +2412,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   <section class="flex scroll-mt-4 flex-col gap-3">
     <fieldset class="flex flex-col gap-3">
       <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
+        <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
           몇 대 있어요?
         </h2>
       </legend>
@@ -2265,9 +2446,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 </div>
 </div></div>
 </figure>
-<!-- 4-6 지도는 안 되지만 위치는 찾음 -->
+<!-- 4-7 지도는 안 되지만 위치는 찾음 -->
 <figure>
-<figcaption><b>4-6</b> 지도는 안 되지만 위치는 찾음</figcaption>
+<figcaption><b>4-7</b> 지도는 안 되지만 위치는 찾음</figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <!--$--><!--/$-->
 <div class="day-page flex flex-1 flex-col">
@@ -2282,7 +2463,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
@@ -2304,65 +2485,69 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
-      길막 위치
-    </h2>
-    <div class="card relative aspect-[4/3] w-full overflow-hidden">
-      <div role="img" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink" aria-hidden="true">
-      </div>
-      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <p role="alert" class="text-lg font-bold text-balance text-ink">
-          지도를 불러오지 못했어요. 다시 시도해 주세요
-        </p>
-        <button type="button" class="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold">
-          다시 시도
-        </button>
-      </div>
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+      길막 위치<span aria-hidden="true" class="flex size-6 shrink-0 items-center justify-center rounded-lg text-ink bg-signal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-4" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span><span class="sr-only">있음</span>
+  </h2>
+  <div class="card relative aspect-[4/3] w-full overflow-hidden">
+    <div role="img" aria-label="지도에서 핀 옮기기" class="kakao-map absolute inset-0 isolate focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-ink" aria-hidden="true">
     </div>
-    <p role="status" class="leading-relaxed font-medium text-ink">
-      찾은 위치로 보낼 수 있어요
-    </p>
-  </section>
-  <section class="flex scroll-mt-4 flex-col gap-3">
-    <fieldset class="flex flex-col gap-3">
-      <legend class="mb-3">
-        <h2 class="font-display text-[26px] leading-tight text-ink">
-          몇 대 있어요?
-        </h2>
-      </legend>
-      <div class="card grid grid-cols-3 overflow-hidden">
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="one" name="count-map-fail-pin">
-          1대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="few" name="count-map-fail-pin">
-          2~4대
-        </label>
-        <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
-          <input class="sr-only" type="radio" value="many" name="count-map-fail-pin">
-          5대 이상
-        </label>
-      </div>
-    </fieldset>
-    <div aria-live="polite" class="overflow-x-clip">
+    <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <p role="alert" class="text-lg font-bold text-balance text-ink">
+        지도를 불러오지 못했어요. 다시 시도해 주세요
+      </p>
+      <button type="button" class="toy-button min-h-12 rounded-[18px] px-6 font-display text-[22px] leading-none">
+        다시 시도
+      </button>
     </div>
-  </section>
+  </div>
+  <p role="status" class="leading-relaxed font-medium text-ink">
+    찾은 위치로 보낼 수 있어요
+  </p>
+</section>
+<section class="flex scroll-mt-4 flex-col gap-3">
+  <fieldset class="flex flex-col gap-3">
+    <legend class="mb-3">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
+        몇 대 있어요?
+      </h2>
+    </legend>
+    <div class="card grid grid-cols-3 overflow-hidden">
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="one" name="count-map-fail-pin">
+        1대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="few" name="count-map-fail-pin">
+        2~4대
+      </label>
+      <label class="flex min-h-13 cursor-pointer items-center justify-center text-lg font-bold whitespace-nowrap has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-[3px] has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#2467d6]">
+        <input class="sr-only" type="radio" value="many" name="count-map-fail-pin">
+        5대 이상
+      </label>
+    </div>
+  </fieldset>
+  <div aria-live="polite" class="overflow-x-clip">
+  </div>
+</section>
 </div>
 <div class="mt-auto flex flex-col gap-4 px-4 pb-8">
-  <p class="text-[15px] leading-relaxed text-ink">
-    사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
-  </p>
-  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
-    보내기
-  </button>
+<p class="text-[15px] leading-relaxed text-ink">
+  사진은 운영자에게만 보내고, 카카오 서버에 최대 100일 남을 수 있어요
+</p>
+<button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+  보내기
+</button>
 </div>
 </div>
 </div></div>
 </figure>
-<!-- 4-7 카카오톡 안에서 위치를 못 찾음 -->
+<!-- 4-8 카카오톡 안에서 위치를 못 찾음 -->
 <figure>
-<figcaption><b>4-7</b> 카카오톡 안에서 위치를 못 찾음<small>다른 브라우저로 여는 버튼이 나옵니다</small></figcaption>
+<figcaption><b>4-8</b> 카카오톡 안에서 위치를 못 찾음<small>다른 브라우저로 여는 버튼이 나옵니다</small></figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <!--$--><!--/$-->
 <div class="day-page flex flex-1 flex-col">
@@ -2377,7 +2562,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <button type="button" aria-label="사진 찍기" class="viewfinder card flex flex-col items-center px-4 pt-5 pb-5 active:translate-y-0.5">
@@ -2399,7 +2584,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -2428,7 +2613,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     지도에서 PM이 있는 곳을 눌러 주세요
   </p>
   <div class="flex flex-col gap-2">
-    <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+    <a class="flex min-h-14 items-center justify-center rounded-[18px] bg-paper px-5 text-lg font-bold text-ink">
       다른 브라우저로 열기
     </a>
     <p class="text-center text-sm leading-relaxed">
@@ -2439,7 +2624,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -2495,7 +2680,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
@@ -2539,7 +2724,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -2571,7 +2756,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -2622,7 +2807,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
@@ -2667,7 +2852,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -2699,7 +2884,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -2750,7 +2935,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
   </button>
   <div class="flex flex-col gap-7 px-4 pt-5 pb-6">
     <section class="flex scroll-mt-4 flex-col gap-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         길막 인증샷
       </h2>
       <dialog aria-label="사진 찍기" class="m-auto h-dvh max-h-none w-full max-w-[480px] lg:max-w-[390px] bg-ink text-paper" open="">
@@ -2771,7 +2956,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
               다시 시도
             </button>
             <div class="flex flex-col gap-2 pt-2">
-              <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+              <a class="flex min-h-14 items-center justify-center rounded-[18px] bg-paper px-5 text-lg font-bold text-ink">
                 다른 브라우저로 열기
               </a>
               <p class="text-center text-sm leading-relaxed">
@@ -2803,7 +2988,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     </p>
   </section>
   <section class="flex scroll-mt-4 flex-col gap-3">
-    <h2 class="font-display text-[26px] leading-tight text-ink">
+    <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
       길막 위치
     </h2>
     <div class="card relative aspect-[4/3] w-full overflow-hidden">
@@ -2832,7 +3017,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     지도에서 PM이 있는 곳을 눌러 주세요
   </p>
   <div class="flex flex-col gap-2">
-    <a class="flex min-h-14 items-center justify-center rounded-2xl bg-paper px-5 text-lg font-bold text-ink">
+    <a class="flex min-h-14 items-center justify-center rounded-[18px] bg-paper px-5 text-lg font-bold text-ink">
       다른 브라우저로 열기
     </a>
     <p class="text-center text-sm leading-relaxed">
@@ -2843,7 +3028,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="flex scroll-mt-4 flex-col gap-3">
   <fieldset class="flex flex-col gap-3">
     <legend class="mb-3">
-      <h2 class="font-display text-[26px] leading-tight text-ink">
+      <h2 class="flex items-center gap-2 font-display text-[26px] leading-tight text-ink">
         몇 대 있어요?
       </h2>
     </legend>
@@ -2879,12 +3064,92 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 </figure>
 </div></div></section>
 
+<section class="group" id="lost">
+<div class="wrap"><h2>막다른 화면</h2><p>제보 밖에서 생기는 문제</p>
+<div class="frames">
+<!-- 6-1 잘못된 주소로 들어옴 -->
+<figure>
+<figcaption><b>6-1</b> 잘못된 주소로 들어옴</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="bubble max-w-full text-pretty text-base pop-in">여긴 어디야?</span><span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+          <use href="#gilmak-what"></use>
+        </svg>
+      </span></span>
+    </div>
+  </div>
+</div>
+<div class="asphalt flex flex-col gap-5 px-6 pt-6 pb-7 text-center text-paper short:pt-4 short:pb-5">
+  <h1 class="font-display text-[30px] leading-tight text-balance">
+    페이지를 찾을 수 없어요
+  </h1>
+  <a class="toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none text-ink">
+    처음으로
+  </a>
+</div>
+</div>
+<!--$--><!--/$-->
+</div></div>
+</figure>
+<!-- 6-2 앱에 문제가 생김 -->
+<figure>
+<figcaption><b>6-2</b> 앱에 문제가 생김</figcaption>
+<div class="phone" inert><div class="screen bg-sidewalk text-ink">
+<div class="flex flex-1 flex-col">
+  <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="cloud cloud-1">
+      </div>
+      <div class="cloud cloud-2">
+      </div>
+      <div class="campus absolute inset-0">
+      </div>
+      <div class="storm-sky absolute inset-0">
+      </div>
+      <div class="rain absolute inset-x-0 -inset-y-16">
+      </div>
+    </div>
+    <div class="stage absolute inset-0 flex flex-col">
+      <div class="flex flex-col items-center mt-auto pb-1">
+        <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
+        <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
+          <use href="#gilmak-sad"></use>
+        </svg>
+      </span></span>
+    </div>
+  </div>
+</div>
+<div class="asphalt flex flex-col gap-5 px-6 pt-6 pb-7 text-center text-paper short:pt-4 short:pb-5">
+  <h1 class="font-display text-[30px] leading-tight text-balance">
+    화면을 열지 못했어요
+  </h1>
+  <button type="button" class="toy-button min-h-14 w-full rounded-[18px] px-6 font-display text-[26px] leading-none text-ink">
+    다시 시도
+  </button>
+</div>
+</div>
+</div></div>
+</figure>
+</div></div></section>
+
 <section class="group" id="operator">
 <div class="wrap"><h2>운영자</h2><p>카카오톡 메시지의 "지도 보기"로 엽니다</p>
 <div class="frames">
-<!-- 6-1 제보 위치 -->
+<!-- 7-1 제보 위치 -->
 <figure>
-<figcaption><b>6-1</b> 제보 위치</figcaption>
+<figcaption><b>7-1</b> 제보 위치</figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <div class="day-page flex flex-1 flex-col">
   <div class="flex flex-col gap-5 px-4 pt-8 pb-6">
@@ -2905,7 +3170,7 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
         </button>
       </div>
     </div>
-    <a class="toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none">
+    <a class="toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none text-ink">
       카카오맵에서 열기
     </a>
   </div>
@@ -2924,9 +3189,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <!--$--><!--/$-->
 </div></div>
 </figure>
-<!-- 6-2 링크가 잘못됐을 때 -->
+<!-- 7-2 링크가 잘못됐을 때 -->
 <figure>
-<figcaption><b>6-2</b> 링크가 잘못됐을 때</figcaption>
+<figcaption><b>7-2</b> 링크가 잘못됐을 때</figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <div class="day-page flex flex-1 flex-col">
   <div class="flex flex-col gap-5 px-4 pt-8 pb-6">
@@ -2962,9 +3227,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <section class="group" id="next">
 <div class="wrap"><h2>두 번째 버전</h2><p>아직 쓰지 않는 화면</p>
 <div class="frames">
-<!-- 7-1 이미 제보된 곳 -->
+<!-- 8-1 이미 제보된 곳 -->
 <figure>
-<figcaption><b>7-1</b> 이미 제보된 곳<small>새로 그린 제안입니다. 문구도 정하지 않았습니다</small></figcaption>
+<figcaption><b>8-1</b> 이미 제보된 곳<small>새로 그린 제안입니다. 문구도 정하지 않았습니다</small></figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <div class="flex flex-1 flex-col">
   <div class="day-sky relative isolate min-h-[300px] flex-1 overflow-hidden">
@@ -2979,13 +3244,13 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
     <div class="stage absolute inset-0 flex flex-col">
       
       <div class="flex flex-col items-center mt-auto pb-1">
-        <span class="bubble max-w-full text-pretty text-base" aria-live="polite">나 벌써 소문났어?</span>
+        <span class="bubble max-w-full text-pretty text-base pop-in" aria-live="polite">나 벌써 소문났어?</span>
         <button type="button" aria-label="길막이 누르기" class="min-h-11 min-w-11 cursor-pointer rounded-3xl">
-          <span aria-hidden="true" class="gilmak-art block idle">
+          <span class="roll-in block"><span aria-hidden="true" class="gilmak-art block idle">
           <svg aria-hidden="true" viewBox="0 0 348 348" class="block h-auto gilmak-stage">
             <use href="#gilmak-smug"></use>
           </svg>
-        </span>
+        </span></span>
       </button>
     </div>
   </div>
@@ -3008,9 +3273,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <!--$--><!--/$-->
 </div></div>
 </figure>
-<!-- 7-2 총무팀에 전달 -->
+<!-- 8-2 총무팀에 전달 -->
 <figure>
-<figcaption><b>7-2</b> 총무팀에 전달<small>예시 값이 들어 있습니다</small></figcaption>
+<figcaption><b>8-2</b> 총무팀에 전달<small>예시 값이 들어 있습니다</small></figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <div class="flex flex-1 flex-col gap-6 day-page px-4 pt-8 pb-10">
   <header class="flex flex-col gap-2">
@@ -3067,9 +3332,9 @@ figcaption small{display:block;font-size:14px;font-weight:500;color:#d3d8df}
 <!--$--><!--/$-->
 </div></div>
 </figure>
-<!-- 7-3 전달할 내용을 못 불러옴 -->
+<!-- 8-3 전달할 내용을 못 불러옴 -->
 <figure>
-<figcaption><b>7-3</b> 전달할 내용을 못 불러옴</figcaption>
+<figcaption><b>8-3</b> 전달할 내용을 못 불러옴</figcaption>
 <div class="phone" inert><div class="screen bg-sidewalk text-ink">
 <div class="flex flex-1 flex-col gap-6 day-page px-4 pt-8 pb-10">
   <header class="flex flex-col gap-2">

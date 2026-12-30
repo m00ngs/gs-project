@@ -30,11 +30,14 @@ export function Gilmak({ face, line, size = 'md', onPress, pressLabel, className
     </span>
   )
 
+  // 장면이 열릴 때 옆에서 굴러 들어온다. 눌러서 튀어 오를 때 다시 나오지 않도록 key 바깥을 감싼다.
+  const actor = size === 'stage' ? <span className="roll-in block">{art}</span> : art
+
   return (
     <div className={cn('flex flex-col items-center', className)}>
       {line ? (
         <span
-          className={cn('bubble max-w-full text-pretty', size === 'sm' ? 'text-sm' : 'text-base')}
+          className={cn('bubble max-w-full text-pretty', size === 'sm' ? 'text-sm' : 'text-base', size === 'stage' && 'pop-in')}
           aria-live={onPress ? 'polite' : undefined}
         >
           {line}
@@ -50,10 +53,10 @@ export function Gilmak({ face, line, size = 'md', onPress, pressLabel, className
           aria-label={pressLabel}
           className="min-h-11 min-w-11 cursor-pointer rounded-3xl"
         >
-          {art}
+          {actor}
         </button>
       ) : (
-        art
+        actor
       )}
     </div>
   )

@@ -8,6 +8,8 @@ export const FACES = {
   fail: 'smug',
   map: 'smug',
   mapBad: 'sad',
+  lost: 'what',
+  broken: 'sad',
   /** LINES.start의 대사와 순서가 같다. */
   start: ['smug', 'what', 'what', 'smug'],
   count: { one: 'sad', few: 'smug', many: 'what' },

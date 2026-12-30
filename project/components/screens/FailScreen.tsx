@@ -1,11 +1,10 @@
 'use client'
 
-import { Check } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { FACES } from '@/lib/faces'
 import { LINES } from '@/lib/lines'
 import { useAppState } from '@/lib/app-state'
 import { BackButton } from '../BackButton'
+import { CheckMark } from '../CheckMark'
 import { Gilmak } from '../Gilmak'
 import { BigButton, Stage } from '../scene'
 
@@ -37,17 +36,8 @@ export function FailScreen() {
         <ul className="mt-3 mb-5 flex flex-wrap gap-x-5 gap-y-2 short:mb-4">
           {items.map((item) => (
             <li key={item.label} className="flex items-center gap-2 text-lg font-bold">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'flex size-6 items-center justify-center rounded-lg text-ink',
-                  item.ok ? 'bg-signal' : 'border-2 border-sidewalk',
-                )}
-              >
-                {item.ok ? <Check className="size-4" strokeWidth={4} /> : null}
-              </span>
+              <CheckMark ok={item.ok} />
               {item.label}
-              <span className="sr-only">{item.ok ? '있음' : '없음'}</span>
             </li>
           ))}
         </ul>

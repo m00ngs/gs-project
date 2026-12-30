@@ -150,6 +150,11 @@ export function CampusMap({ pin, onPick, onFailedChange, label, className, child
           </button>
         </div>
       ) : null}
+      {!view && !failed ? (
+        <p className="absolute inset-x-0 top-0 px-4 pt-5 text-center font-medium text-ink">
+          지도를 불러오고 있어요
+        </p>
+      ) : null}
       {failed ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
           <p role="alert" className="text-lg font-bold text-balance text-ink">
@@ -161,7 +166,7 @@ export function CampusMap({ pin, onPick, onFailedChange, label, className, child
               setFailed(false)
               setAttempt((n) => n + 1)
             }}
-            className="toy-button min-h-12 rounded-2xl px-6 text-lg font-bold"
+            className="toy-button min-h-12 rounded-[18px] px-6 font-display text-[22px] leading-none"
           >
             다시 시도
           </button>

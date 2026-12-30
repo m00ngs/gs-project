@@ -6,11 +6,11 @@ export function Notice({ id, className, children }: { id?: string; className?: s
     <p
       id={id}
       role="alert"
-      className={cn('flex items-start gap-2.5 rounded-xl bg-[#ffe1d4] px-3.5 py-2.5 font-bold text-ink', className)}
+      className={cn('flex items-start gap-2.5 rounded-xl bg-notice px-3.5 py-2.5 font-bold text-ink', className)}
     >
       <span
         aria-hidden="true"
-        className="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#c8420d] text-sm leading-none text-paper"
+        className="mt-px flex size-[22px] shrink-0 items-center justify-center rounded-full bg-notice-mark text-sm leading-none text-paper"
       >
         !
       </span>

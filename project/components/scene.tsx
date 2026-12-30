@@ -10,6 +10,10 @@ export function BigButton({ className, ...props }: React.ButtonHTMLAttributes<HT
   )
 }
 
+/** 버튼과 같은 모양의 링크 */
+export const BIG_LINK =
+  'toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none text-ink'
+
 type Tone = 'day' | 'night' | 'storm'
 
 /** 길막이가 서 있는 캠퍼스. 남는 높이를 모두 쓰고, 안의 길막이는 이 크기에 맞춰진다. */

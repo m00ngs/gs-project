@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { CampusMap } from '@/components/CampusMap'
 import { Gilmak } from '@/components/Gilmak'
-import { Plaza } from '@/components/scene'
+import { BIG_LINK, Plaza } from '@/components/scene'
 import { FACES } from '@/lib/faces'
 import { LINES } from '@/lib/lines'
 import { isLatLng } from '@/lib/validate'
@@ -32,7 +32,7 @@ export default async function MapPage({
             <CampusMap pin={{ lat, lng }} label="제보 위치가 찍힌 지도" />
             <a
               href={`https://map.kakao.com/link/map/${encodeURIComponent('제보 위치')},${lat},${lng}`}
-              className="toy-button flex min-h-14 items-center justify-center rounded-[18px] px-5 font-display text-[26px] leading-none"
+              className={BIG_LINK}
             >
               카카오맵에서 열기
             </a>
